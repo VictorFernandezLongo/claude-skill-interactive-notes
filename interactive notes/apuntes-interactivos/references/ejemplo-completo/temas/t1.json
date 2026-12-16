@@ -1,0 +1,1439 @@
+{
+ "id": "t1",
+ "orden": 1,
+ "titulo": "Sampling and point estimation",
+ "resumen": "From the sample to a number for the parameter: sampling distributions (mean, proportion, variance, two populations, order statistics), properties of estimators and how they are built (method of moments and maximum likelihood).",
+ "objetivos": [
+  "Choose the statistic with the three questions (one or two populations? which parameter? what do you know?) and compute probabilities.",
+  "Prove \\(E[\\bar X]=\\mu\\), \\(\\operatorname{Var}(\\bar X)=\\sigma^2/n\\), \\(E[S^2]=\\sigma^2\\) and the MSE decomposition.",
+  "Compute the score, the Fisher information and the Cramér-Rao bound, and decide whether an estimator is efficient.",
+  "Estimate by the method of moments and by maximum likelihood.",
+  "Apply the delta method."
+ ],
+ "bloques": [
+  {
+   "tipo": "texto",
+   "contenido": "Part one: what a sample is and how statistics behave (their **sampling distribution**). Part two: what makes an estimator good (bias, MSE, consistency, efficiency) and how estimators are built (method of moments and maximum likelihood)."
+  },
+  {
+   "tipo": "texto",
+   "titulo": "A · Samples and statistics"
+  },
+  {
+   "tipo": "definicion",
+   "id": "mas",
+   "titulo": "Population, parameter and simple random sample",
+   "enunciado": "A **simple random sample** of size n is a set of variables \\(X_1,\\dots,X_n\\) that are **independent** and have the **same distribution** as X (i.i.d.). Before sampling they are random; afterwards you have the numbers \\(x_1,\\dots,x_n\\).",
+   "idea": "The **population** is everything you are interested in, modelled by a variable X. Its fixed, unknown numbers (μ, p…) are the **parameters**. Since you cannot look at all of it, you take a **sample**.",
+   "ejemplo": "A poll of 1000 people on whether they will vote for a party. Population: all voters; parameter: the true proportion p; each answer is a Bernoulli(p).",
+   "error": "Without replacement the draws are not independent (the number of successes is hypergeometric). If the population is much larger than the sample (\\(N\\gg n\\)), the difference is negligible and it is treated as i.i.d.",
+   "fuente": "Topic 1",
+   "numero": "1.1"
+  },
+  {
+   "tipo": "definicion",
+   "id": "estad",
+   "titulo": "Statistic, estimator and estimate",
+   "enunciado": "A **statistic** is \\(T=T(X_1,\\dots,X_n)\\), a function of the sample that **does not depend on unknown parameters**. Since it depends on random variables, it is a random variable. An **estimator** of θ (\\(\\hat\\theta\\)) is a statistic used to approximate θ; the **estimate** is the number \\(\\hat\\theta_{obs}=T(x_1,\\dots,x_n)\\).",
+   "idea": "Statistic: any calculation you do with the sample. Estimator: the formula you use to approximate a parameter. Estimate: the number you get.",
+   "ejemplo": "Heights 170, 180, 165, 175, 160. The estimator of μ is \\(\\bar X\\) (the formula); the estimate is \\(\\bar x=170\\) cm. With another 5 students you would get a different one: that is why \\(\\bar X\\) is random and μ is not.",
+   "no_ejemplo": "\\(\\frac1n\\sum(X_i-\\mu)^2\\) is **not** a statistic if μ is unknown.",
+   "usa": [
+    "mas"
+   ],
+   "fuente": "Topic 1",
+   "numero": "1.2",
+   "peso_examen": 1
+  },
+  {
+   "tipo": "texto",
+   "titulo": "The three \"variances\": the classic confusion",
+   "contenido": "| Name | Formula | When | Expectation |\n|---|---|---|---|\n| Sample variance (corrected) | \\(S^2=\\frac{1}{n-1}\\sum(X_i-\\bar X)^2\\) | The usual one, μ unknown | \\(\\sigma^2\\) (unbiased) |\n| Uncorrected variance | \\(S'^2=\\hat\\sigma^2=\\frac1n\\sum(X_i-\\bar X)^2\\) | Comes out of moments and MLE | \\(\\frac{n-1}{n}\\sigma^2\\) (biased) |\n| With known μ | \\(\\tilde S^2=\\frac1n\\sum(X_i-\\mu)^2\\) | Only if μ is given | \\(\\sigma^2\\) (unbiased) |\n\nQuick conversion: \\((n-1)S^2=nS'^2=\\sum(X_i-\\bar X)^2\\)."
+  },
+  {
+   "tipo": "proposicion",
+   "id": "dmuestral",
+   "titulo": "Sampling distribution of the mean",
+   "enunciado": "It is the distribution of the statistic as the sample varies. For a population with mean μ and variance σ²: \\[E[\\bar X]=\\mu,\\qquad\\operatorname{Var}(\\bar X)=\\frac{\\sigma^2}{n},\\qquad\\sigma_{\\bar X}=\\frac{\\sigma}{\\sqrt n}\\ \\text{(standard error)}.\\]",
+   "idea": "If you repeated the sampling many times, the estimator would give different values. The sampling distribution tells you where they are centred and how spread out they are: it is what lets you say how much you can trust them.",
+   "hipotesis": [
+    {
+     "texto": "i.i.d.",
+     "por_que": "Independence gives \\(\\operatorname{Var}(\\sum X_i)=\\sum\\operatorname{Var}(X_i)\\); the expectation does not need it.",
+     "contraejemplo": "If \\(X_1=\\dots=X_n\\), \\(\\bar X=X_1\\) and \\(\\operatorname{Var}(\\bar X)=\\sigma^2\\)."
+    },
+    {
+     "texto": "\\(\\sigma^2<\\infty\\)",
+     "por_que": "Otherwise \\(\\operatorname{Var}(\\bar X)\\) is not defined."
+    }
+   ],
+   "demostracion": {
+    "idea": "Linearity of expectation and variance of a sum of independent variables.",
+    "se_pide_entera": true,
+    "pasos": [
+     "\\(E[\\bar X]=\\frac1n\\sum E[X_i]=\\frac{n\\mu}{n}=\\mu\\).",
+     "\\(\\operatorname{Var}(\\bar X)=\\frac{1}{n^2}\\operatorname{Var}\\big(\\sum X_i\\big)=\\frac{1}{n^2}\\sum\\operatorname{Var}(X_i)=\\frac{\\sigma^2}{n}\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "A coffee machine fills cups with mean 250 ml and σ = 8. One cup can come out at 240 or 262 ml, but the mean of 16 cups has standard error \\(8/4=2\\) ml. To halve the error you need **4 times** as much data.",
+   "error": "\\(\\sigma/\\sqrt n\\) is the **standard deviation** of \\(\\bar X\\); the **variance** is \\(\\sigma^2/n\\), without the square root.",
+   "usa": [
+    "estad"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.3",
+   "peso_examen": 4
+  },
+  {
+   "tipo": "proposicion",
+   "id": "xbar",
+   "titulo": "The sample mean: exact or via the CLT",
+   "enunciado": "\\[X\\sim N(\\mu,\\sigma^2)\\Rightarrow\\bar X\\sim N\\Big(\\mu,\\frac{\\sigma^2}{n}\\Big)\\ \\text{(exact)};\\qquad X\\text{ any},\\ n\\text{ large}\\Rightarrow\\bar X\\approx N\\Big(\\mu,\\frac{\\sigma^2}{n}\\Big)\\ \\text{(CLT)}.\\]",
+   "idea": "If the population is normal, the mean is exactly normal for any n. If not, it is approximately normal for large n. You standardise the same way; only the justification changes.",
+   "demostracion": {
+    "idea": "MGF of the mean of independent normals.",
+    "pasos": [
+     "\\(M_{\\bar X}(t)=E\\big[e^{\\frac tn\\sum X_i}\\big]=\\big[M_X(t/n)\\big]^n\\) by independence.",
+     "\\(=\\big[e^{\\mu t/n+\\sigma^2t^2/(2n^2)}\\big]^n=e^{\\mu t+\\frac12\\frac{\\sigma^2}{n}t^2}\\), the MGF of \\(N(\\mu,\\sigma^2/n)\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "Weights of normally distributed parcels: exact with n = 5. Skewed delivery times: CLT, you need n ≥ 30. The formula \\(Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\) holds in both cases.",
+   "usa": [
+    "dmuestral"
+   ],
+   "fuente": "Topic 1",
+   "numero": "1.4",
+   "peso_examen": 3
+  },
+  {
+   "tipo": "definicion",
+   "id": "chitf",
+   "titulo": "χ², t and F: why they exist",
+   "enunciado": "With \\(Z,Z_i\\sim N(0,1)\\) independent:\n\\[\\chi^2_n=Z_1^2+\\dots+Z_n^2,\\qquad t_n=\\frac{Z}{\\sqrt{\\chi^2_n/n}},\\qquad F_{m,n}=\\frac{\\chi^2_m/m}{\\chi^2_n/n}\\ \\text{(independent χ²)}.\\]\n\\(\\chi^2_n\\): E = n, Var = 2n, positive and skewed. \\(t_n\\): symmetric, heavier tails than the normal, E = 0 (n > 1), Var = n/(n − 2) (n > 2), \\(t_n\\to N(0,1)\\). \\(F_{m,n}\\): positive, \\(E=\\frac{n}{n-2}\\) (n > 2), \\(1/F_{m,n}\\sim F_{n,m}\\), \\(t_n^2\\sim F_{1,n}\\).",
+   "idea": "Each one appears when you do a calculation with normal samples: the χ² when studying the **variance** (a sum of squares); the t when standardising the mean **with unknown σ** (you replace σ with S, which is also random); the F when **comparing two variances**.",
+   "error": "Some materials write \"∼ tₙ\" for the F; it is \\(F_{m,n}\\). And \\(E[F_{m,n}]=n/(n-2)\\) requires n > 2, not n > 1.",
+   "usa": [
+    "xbar"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.5",
+   "peso_examen": 2
+  },
+  {
+   "tipo": "teorema",
+   "id": "fisherth",
+   "titulo": "Fisher's theorem",
+   "enunciado": "If \\(X_1,\\dots,X_n\\) are i.i.d. \\(N(\\mu,\\sigma^2)\\): \\(\\bar X\\) and \\(S^2\\) are **independent** and \\[\\frac{(n-1)S^2}{\\sigma^2}=\\frac1{\\sigma^2}\\sum(X_i-\\bar X)^2\\sim\\chi^2_{n-1}.\\] With known μ: \\(\\frac{n\\tilde S^2}{\\sigma^2}\\sim\\chi^2_n\\). Consequence: \\(\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t_{n-1}\\).",
+   "idea": "With normal data, the suitably scaled sample variance follows a χ², and it is also independent of the mean. One degree of freedom is lost because the deviations from \\(\\bar x\\) always add up to 0: estimating μ \"uses up\" one degree.",
+   "hipotesis": [
+    {
+     "texto": "Normal population",
+     "por_que": "Outside the normal, \\(\\bar X\\) and \\(S^2\\) are not independent and \\((n-1)S^2/\\sigma^2\\) is not χ².",
+     "contraejemplo": "With Bernoulli: if \\(\\bar X=0\\) or 1, then necessarily \\(S^2=0\\): they are dependent."
+    },
+    {
+     "texto": "i.i.d. sample"
+    }
+   ],
+   "demostracion": {
+    "idea": "Build the t from Fisher's theorem (the χ² part is taken as given).",
+    "pasos": [
+     "\\(Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\sim N(0,1)\\) and \\(U=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2_{n-1}\\), independent.",
+     "\\(\\frac{Z}{\\sqrt{U/(n-1)}}=\\frac{(\\bar X-\\mu)/(\\sigma/\\sqrt n)}{S/\\sigma}=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t_{n-1}\\) by the definition of the t. \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "With 3 data points and \\(\\bar x=4\\): if two deviations are −2 and 0, the third one **has** to be +2. There are only 2 degrees of freedom. If you knew the true mean (a 1000 g reference weight), all 3 would be free: 3 df.",
+   "usa": [
+    "chitf"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.6",
+   "peso_examen": 3
+  },
+  {
+   "tipo": "widget",
+   "id": "w-fisher",
+   "titulo": "Simulation: χ² with n − 1 or with n?",
+   "contenido": "5000 samples from N(0, 1) are generated and the histogram of \\((n-1)S^2/\\sigma^2\\) is drawn. It matches \\(\\chi^2_{n-1}\\) (blue), not \\(\\chi^2_n\\) (dashed). You will also see that \\(E[S^2]\\approx1\\) and \\(E[\\hat\\sigma^2]\\approx(n-1)/n\\).",
+   "html": "<label>n = <b class='nv'>5</b> <input type='range' class='n' min='2' max='25' value='5'></label><canvas class='cv' height='200' style='width:100%;max-width:640px;display:block;margin:8px 0'></canvas><div class='out' style='font-family:var(--mono);font-size:13px'></div>",
+   "js": "const cv=root.querySelector('.cv'),N=root.querySelector('.n');\nfunction g(){let u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}\nfunction lg(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}\nconst chi=(x,k)=>x<=0?0:Math.exp((k/2-1)*Math.log(x)-x/2-(k/2)*Math.LN2-lg(k/2));\nfunction draw(){const n=+N.value;root.querySelector('.nv').textContent=n;const v=[];let A=0,Bm=0;for(let r=0;r<5000;r++){let s=0;const x=[];for(let i=0;i<n;i++){x.push(g());s+=x[i]}const m=s/n;let q=0;for(const y of x)q+=(y-m)**2;v.push(q);A+=q/(n-1);Bm+=q/n}\nconst hi=n+4*Math.sqrt(2*n)+2,nb=40,w=hi/nb,c=new Array(nb).fill(0);v.forEach(q=>{const b=Math.floor(q/w);if(b<nb)c[b]++});const d=c.map(x=>x/(5000*w));\nconst ym=Math.max(...d,chi(Math.max(n-3,0.3),n-1))*1.15,W=cv.width=cv.clientWidth||600,H=cv.height,ctx=cv.getContext('2d'),css=getComputedStyle(document.body);ctx.clearRect(0,0,W,H);\nconst X=x=>x/hi*W,Y=y=>H-16-Math.min(y,ym)/ym*(H-26);ctx.fillStyle=css.getPropertyValue('--acc-soft');d.forEach((y,i)=>ctx.fillRect(X(i*w),Y(y),Math.max(1,X(w)-1),Y(0)-Y(y)));\nconst line=(k,col,dash)=>{ctx.strokeStyle=col;ctx.setLineDash(dash);ctx.lineWidth=2;ctx.beginPath();for(let i=1;i<=300;i++){const x=hi*i/300;i>1?ctx.lineTo(X(x),Y(chi(x,k))):ctx.moveTo(X(x),Y(chi(x,k)))}ctx.stroke();ctx.setLineDash([])};\nline(n-1,css.getPropertyValue('--acc'),[]);line(n,css.getPropertyValue('--err'),[6,4]);\nroot.querySelector('.out').textContent='mean of S² ≈ '+(A/5000).toFixed(3)+' (theory 1) · mean of σ̂² ≈ '+(Bm/5000).toFixed(3)+' (theory '+((n-1)/n).toFixed(3)+')'}\nN.oninput=draw;draw();"
+  },
+  {
+   "tipo": "proposicion",
+   "id": "prop",
+   "titulo": "The sample proportion",
+   "enunciado": "\\[\\hat p=\\frac1n\\sum X_i,\\ X_i\\sim B(p):\\qquad E[\\hat p]=p,\\quad\\operatorname{Var}(\\hat p)=\\frac{p(1-p)}{n}.\\] **De Moivre-Laplace**: \\(\\hat p\\approx N\\big(p,\\frac{p(1-p)}{n}\\big)\\) if \\(np(1-p)\\ge18\\) (minimum: \\(np\\ge5\\) and \\(n(1-p)\\ge5\\)).",
+   "idea": "A proportion is a mean of ones and zeros: everything about the mean applies.",
+   "ejemplo": "If 40 % of a workforce was on sick leave and you look at 150 people, the observed proportion fluctuates around 40 % with standard deviation \\(\\sqrt{0.4\\cdot0.6/150}=0.04\\).",
+   "error": "If you are given p (not \\(\\hat p\\)), the denominator uses \\(p(1-p)\\) (as in the census example). Otherwise, \\(\\hat p(1-\\hat p)\\).",
+   "usa": [
+    "xbar"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.7",
+   "peso_examen": 3
+  },
+  {
+   "tipo": "proposicion",
+   "id": "dos",
+   "titulo": "Two populations: independent or paired",
+   "enunciado": "Independent and normal: \\(\\bar X_1-\\bar X_2\\sim N\\Big(\\mu_1-\\mu_2,\\ \\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}\\Big)\\). With unknown variances:\n- equal: \\(S_p^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\\) and \\(T=\\frac{(\\bar X_1-\\bar X_2)-(\\mu_1-\\mu_2)}{S_p\\sqrt{1/n_1+1/n_2}}\\sim t_{n_1+n_2-2}\\);\n- different (Welch): \\(T=\\frac{(\\bar X_1-\\bar X_2)-(\\mu_1-\\mu_2)}{\\sqrt{S_1^2/n_1+S_2^2/n_2}}\\approx t_\\nu\\), \\(\\nu=\\frac{(S_1^2/n_1+S_2^2/n_2)^2}{\\frac{(S_1^2/n_1)^2}{n_1-1}+\\frac{(S_2^2/n_2)^2}{n_2-1}}\\) rounded.\n\n**Paired**: \\(D_i=X_{1i}-X_{2i}\\), \\(T=\\frac{\\bar D-\\mu_D}{S_D/\\sqrt n}\\sim t_{n-1}\\). **Variances**: \\(F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F_{n_1-1,n_2-1}\\). **Proportions**: \\(Z=\\frac{(\\hat p_1-\\hat p_2)-(p_1-p_2)}{\\sqrt{\\bar p(1-\\bar p)(1/n_1+1/n_2)}}\\), with \\(\\bar p=\\frac{n_1\\hat p_1+n_2\\hat p_2}{n_1+n_2}\\).",
+   "idea": "The first thing is to check whether the data come **in pairs**. If the same people are measured twice, you subtract within each pair and remove the variability between people: paired designs detect smaller differences.",
+   "ejemplo": "Do new running shoes make you faster? With 8 different runners in each group, the differences between runners (20 vs 30 min) hide the effect. With the same 8 runners trying both, each one is compared with themselves and the 6 s improvement shows clearly.",
+   "error": "In paired data, n is the number of **pairs**, not 2n. And \\(\\operatorname{Var}(D)=\\sigma_1^2+\\sigma_2^2-2\\operatorname{Cov}\\), which is why the formulas for independent samples do not apply.",
+   "usa": [
+    "xbar",
+    "fisherth",
+    "prop"
+   ],
+   "fuente": "Topic 1 · two-sample statistics",
+   "numero": "1.8",
+   "peso_examen": 4
+  },
+  {
+   "tipo": "proposicion",
+   "id": "orden",
+   "titulo": "Order statistics: minimum and maximum",
+   "enunciado": "\\[F_{X_{(n)}}(t)=F(t)^n,\\qquad F_{X_{(1)}}(t)=1-\\big(1-F(t)\\big)^n,\\qquad F_{X_{(k)}}(t)=\\sum_{j=k}^n\\binom nj F(t)^j(1-F(t))^{n-j}.\\] Densities: \\(f_{(n)}=nF^{n-1}f\\), \\(f_{(1)}=n(1-F)^{n-1}f\\).",
+   "idea": "\"The maximum is ≤ t\" means \"**all** of them are ≤ t\", and with independence that is a product. The k-th ≤ t means \"at least k of the n are below t\": a binomial.",
+   "hipotesis": [
+    {
+     "texto": "i.i.d.",
+     "por_que": "The product \\(F(t)^n\\) is that of n independent events with the same probability."
+    }
+   ],
+   "demostracion": {
+    "idea": "Translate the event about the maximum into an event about all the variables.",
+    "pasos": [
+     "\\(\\{X_{(n)}\\le t\\}=\\{X_1\\le t,\\dots,X_n\\le t\\}\\), so \\(F_{(n)}(t)=\\prod P(X_i\\le t)=F(t)^n\\).",
+     "\\(\\{X_{(1)}>t\\}=\\{X_1>t,\\dots,X_n>t\\}\\), so \\(1-F_{(1)}(t)=(1-F(t))^n\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "5 components in series, exponential lifetimes with mean 100 h. \\(P(\\text{lasts}>50\\text{ h})=P(X_{(1)}>50)=(e^{-0.5})^5=e^{-2.5}\\approx8\\,\\%\\). Along the way: the minimum of n exponentials is Exp(nλ).",
+   "usa": [
+    "mas"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.9",
+   "peso_examen": 2
+  },
+  {
+   "tipo": "texto",
+   "titulo": "B · What makes an estimator good"
+  },
+  {
+   "tipo": "definicion",
+   "id": "sesgo",
+   "titulo": "Bias",
+   "enunciado": "\\[\\operatorname{Bias}(\\hat\\theta)=E[\\hat\\theta]-\\theta.\\] Unbiased if \\(\\operatorname{Bias}=0\\) **for every θ**. Asymptotically unbiased if \\(\\operatorname{Bias}\\to0\\) as \\(n\\to\\infty\\).",
+   "idea": "The **systematic** error: if you repeated the sample many times, would the mean of your estimates be right, or always off to the same side? In a specific sample you are always off by something; that is error, not bias.",
+   "ejemplo": "A scale that always reads 1 kg too much has bias +1 kg: averaging 100 weighings does not fix it. \\(E[S'^2]=\\frac{n-1}{n}\\sigma^2\\): bias \\(-\\sigma^2/n\\).",
+   "usa": [
+    "estad"
+   ],
+   "fuente": "Topic 1",
+   "numero": "1.10",
+   "peso_examen": 3
+  },
+  {
+   "tipo": "proposicion",
+   "id": "s2",
+   "titulo": "Unbiasedness of the sample variance",
+   "enunciado": "If the \\(X_i\\) are i.i.d. with variance \\(\\sigma^2<\\infty\\) and n ≥ 2: \\(E[S^2]=\\sigma^2\\) and \\(E[S'^2]=\\frac{n-1}{n}\\sigma^2\\).",
+   "idea": "The distances to \\(\\bar x\\) are slightly smaller than to μ, because \\(\\bar x\\) is \"glued\" to your data. Dividing by n − 1 corrects exactly that.",
+   "hipotesis": [
+    {
+     "texto": "n ≥ 2",
+     "por_que": "With n = 1 you divide by 0."
+    },
+    {
+     "texto": "Independence",
+     "por_que": "It uses \\(\\operatorname{Var}(\\bar X)=\\sigma^2/n\\)."
+    },
+    {
+     "texto": "Normality is not needed",
+     "por_que": "The result holds for any distribution with finite variance."
+    }
+   ],
+   "demostracion": {
+    "idea": "Decompose \\(\\sum(X_i-\\bar X)^2\\) and take expectations.",
+    "se_pide_entera": true,
+    "pasos": [
+     "\\(\\sum(X_i-\\bar X)^2=\\sum(X_i-\\mu)^2-n(\\bar X-\\mu)^2\\).",
+     "\\(E\\big[\\sum(X_i-\\mu)^2\\big]=n\\sigma^2\\) and \\(E\\big[n(\\bar X-\\mu)^2\\big]=n\\operatorname{Var}(\\bar X)=\\sigma^2\\).",
+     "\\(E\\big[\\sum(X_i-\\bar X)^2\\big]=(n-1)\\sigma^2\\).",
+     "Dividing by n − 1: \\(E[S^2]=\\sigma^2\\). By n: \\(E[S'^2]=\\frac{n-1}{n}\\sigma^2\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "With {2, 4, 9}: \\(\\bar x=5\\), \\(\\sum(x_i-5)^2=26\\), \\(s^2=13\\), \\(s'^2=26/3\\approx8.67\\).",
+   "usa": [
+    "sesgo",
+    "dmuestral"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.10b",
+   "peso_examen": 4
+  },
+  {
+   "tipo": "proposicion",
+   "id": "ecm",
+   "titulo": "Mean squared error",
+   "enunciado": "\\[\\operatorname{MSE}(\\hat\\theta)=E\\big[(\\hat\\theta-\\theta)^2\\big]=\\operatorname{Var}(\\hat\\theta)+\\operatorname{Bias}(\\hat\\theta)^2.\\] If it is unbiased, MSE = Var.",
+   "idea": "Besides being right on average, you want each estimate to land close: low variance. The MSE combines both errors. A little bias with much less variance can be better.",
+   "hipotesis": [
+    {
+     "texto": "\\(\\operatorname{Var}(\\hat\\theta)<\\infty\\)"
+    }
+   ],
+   "demostracion": {
+    "idea": "Add and subtract \\(E[\\hat\\theta]\\) inside the square; the cross term vanishes.",
+    "se_pide_entera": true,
+    "pasos": [
+     "\\(\\hat\\theta-\\theta=(\\hat\\theta-E\\hat\\theta)+(E\\hat\\theta-\\theta)\\).",
+     "Squared: \\((\\hat\\theta-E\\hat\\theta)^2+2(\\hat\\theta-E\\hat\\theta)(E\\hat\\theta-\\theta)+(E\\hat\\theta-\\theta)^2\\).",
+     "Expectations: the cross term is \\(2(E\\hat\\theta-\\theta)E[\\hat\\theta-E\\hat\\theta]=0\\).",
+     "What remains is \\(\\operatorname{Var}(\\hat\\theta)+\\operatorname{Bias}^2\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "With 20 data points, \\(\\frac{X_1+X_2}{2}\\) is unbiased but has variance \\(\\sigma^2/2\\), against \\(\\sigma^2/20\\) for \\(\\bar X\\): ten times worse.",
+   "usa": [
+    "sesgo"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.11",
+   "peso_examen": 4
+  },
+  {
+   "tipo": "definicion",
+   "id": "consist",
+   "titulo": "Consistency",
+   "enunciado": "\\(\\hat\\theta_n\\) is **consistent** if \\(\\hat\\theta_n\\xrightarrow{P}\\theta\\): \\(P\\big(|\\hat\\theta_n-\\theta|<\\varepsilon\\big)\\to1\\) for every ε > 0.",
+   "idea": "With enough data, the estimator ends up being right. It is the least you can ask of it.",
+   "ejemplo": "\\(\\bar X\\) is consistent (LLN). \\(\\frac{X_1+X_2}{2}\\) is not: even with a million data points, it only uses two.",
+   "usa": [
+    "sesgo"
+   ],
+   "fuente": "Topic 1",
+   "numero": "1.12",
+   "peso_examen": 2
+  },
+  {
+   "tipo": "proposicion",
+   "id": "ecm-consist",
+   "titulo": "MSE → 0 implies consistency",
+   "enunciado": "If \\(\\operatorname{MSE}(\\hat\\theta_n)\\to0\\) (equivalently, Bias → 0 and Var → 0), then \\(\\hat\\theta_n\\) is consistent.",
+   "demostracion": {
+    "idea": "Markov's inequality applied to \\((\\hat\\theta_n-\\theta)^2\\).",
+    "pasos": [
+     "\\(P(|\\hat\\theta_n-\\theta|\\ge\\varepsilon)=P\\big((\\hat\\theta_n-\\theta)^2\\ge\\varepsilon^2\\big)\\le\\frac{E[(\\hat\\theta_n-\\theta)^2]}{\\varepsilon^2}=\\frac{\\operatorname{MSE}}{\\varepsilon^2}\\to0\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "\\(S'^2\\) is biased but consistent: its bias \\(-\\sigma^2/n\\to0\\) and so does its variance.",
+   "usa": [
+    "consist",
+    "ecm"
+   ],
+   "fuente": "Topic 1",
+   "numero": "1.12b",
+   "peso_examen": 2
+  },
+  {
+   "tipo": "texto",
+   "titulo": "C · Likelihood and information"
+  },
+  {
+   "tipo": "definicion",
+   "id": "veros",
+   "titulo": "Likelihood",
+   "enunciado": "\\[L(\\theta)=\\prod_{i=1}^nf(x_i;\\theta),\\qquad\\ell(\\theta)=\\ln L(\\theta)=\\sum_{i=1}^n\\ln f(x_i;\\theta).\\] It is the joint probability read as a function of θ with the data fixed. It is **not** a density of θ (it does not integrate to 1).",
+   "idea": "You already have the data. For each value of the parameter you ask: \"if it were this, how likely was it to see exactly these data?\". Values with high likelihood are more plausible.",
+   "ejemplo": "Parts 1, 1, 0 with \\(X_i\\sim B(p)\\): \\(L(p)=p^2(1-p)\\). \\(L(0.1)=0.009\\), \\(L(0.66)\\approx0.148\\). The maximum is at \\(\\hat p=2/3\\).",
+   "usa": [
+    "mas"
+   ],
+   "fuente": "Topic 1",
+   "numero": "1.13",
+   "peso_examen": 2
+  },
+  {
+   "tipo": "teorema",
+   "id": "score",
+   "titulo": "Score: zero expectation",
+   "enunciado": "The **score** is \\(S(\\theta)=\\ell'(\\theta)=\\sum_i\\frac{\\partial}{\\partial\\theta}\\ln f(X_i;\\theta)\\). Under regularity, \\(E_\\theta[S(\\theta)]=0\\).",
+   "idea": "The slope of the log-likelihood: which way to move θ to make the data more plausible. On average, at the true value, it does not push either way.",
+   "hipotesis": [
+    {
+     "texto": "The support of f does not depend on θ",
+     "por_que": "It allows differentiating under the integral sign.",
+     "contraejemplo": "U(0, θ): \\(\\ln f=-\\ln\\theta\\) on the support, the score is \\(-1/\\theta\\neq0\\) on average."
+    },
+    {
+     "texto": "Derivative and integral can be swapped"
+    }
+   ],
+   "demostracion": {
+    "idea": "Differentiate the identity ∫f = 1 under the integral.",
+    "se_pide_entera": true,
+    "pasos": [
+     "\\(E[\\partial_\\theta\\ln f(X;\\theta)]=\\int\\frac{\\partial_\\theta f}{f}f\\,dx=\\int\\partial_\\theta f\\,dx\\).",
+     "\\(=\\partial_\\theta\\int f\\,dx=\\partial_\\theta1=0\\). Adding up the n observations, \\(E[S]=0\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "usa": [
+    "veros"
+   ],
+   "fuente": "Topic 1",
+   "numero": "1.14",
+   "peso_examen": 2
+  },
+  {
+   "tipo": "definicion",
+   "id": "fisher",
+   "titulo": "Fisher information",
+   "enunciado": "\\[I_1(\\theta)=\\operatorname{Var}(S_1)=E\\big[S_1^2\\big]=-E\\Big[\\frac{\\partial^2\\ln f(X;\\theta)}{\\partial\\theta^2}\\Big],\\qquad I_n(\\theta)=n\\,I_1(\\theta)\\ \\text{(i.i.d.)}.\\]",
+   "idea": "How sharply peaked the log-likelihood is around its maximum, on average. Very peaked: few values of θ fit the data, a lot of information.",
+   "ejemplo": "Poisson: \\(\\ln f=-\\lambda+x\\ln\\lambda-\\ln x!\\), second derivative \\(-x/\\lambda^2\\), so \\(I_1=\\frac{E[X]}{\\lambda^2}=\\frac1\\lambda\\). Exponential: \\(\\partial^2_\\lambda\\ln f=-1/\\lambda^2\\Rightarrow I_1=1/\\lambda^2\\).",
+   "error": "The form with the second derivative requires regularity. And \\(I_n=nI_1\\) because the data are independent: each one contributes the same.",
+   "usa": [
+    "score"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.14b",
+   "peso_examen": 4
+  },
+  {
+   "tipo": "teorema",
+   "id": "crlb",
+   "titulo": "Cramér-Rao bound and efficiency",
+   "enunciado": "Under regularity, if \\(\\hat\\theta\\) is **unbiased** for θ: \\[\\operatorname{Var}(\\hat\\theta)\\ge\\frac{1}{I_n(\\theta)}=\\frac{1}{n\\,I_1(\\theta)}.\\] \\(\\hat\\theta\\) is **efficient** if it is unbiased and attains the bound.",
+   "idea": "There is a **floor**: no unbiased estimator can have variance below 1 over the information. If you touch it, you are the best possible.",
+   "hipotesis": [
+    {
+     "texto": "Support independent of θ",
+     "por_que": "Used to differentiate under the integral.",
+     "contraejemplo": "U(0, θ): \\(\\frac{n+1}{n}X_{(n)}\\) has variance \\(\\frac{\\theta^2}{n(n+2)}\\), below any bound of order 1/n."
+    },
+    {
+     "texto": "\\(\\hat\\theta\\) unbiased",
+     "por_que": "For biased estimators the bound changes (a factor \\((1+b'(\\theta))^2\\) appears)."
+    },
+    {
+     "texto": "\\(0<I_n(\\theta)<\\infty\\)"
+    }
+   ],
+   "demostracion": {
+    "idea": "Cauchy-Schwarz between \\(\\hat\\theta\\) and the score S.",
+    "pasos": [
+     "\\(E[S]=0\\) and \\(\\operatorname{Var}(S)=I_n\\).",
+     "\\(\\operatorname{Cov}(\\hat\\theta,S)=E[\\hat\\theta S]=\\int\\hat\\theta\\,\\partial_\\theta L\\,dx=\\partial_\\theta E[\\hat\\theta]=\\partial_\\theta\\theta=1\\).",
+     "Cauchy-Schwarz: \\(1=\\operatorname{Cov}^2\\le\\operatorname{Var}(\\hat\\theta)\\operatorname{Var}(S)=\\operatorname{Var}(\\hat\\theta)I_n\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "Clicks on a website, Bernoulli(p): \\(I_1=\\frac{1}{p(1-p)}\\), bound \\(\\frac{p(1-p)}{n}\\), which is exactly \\(\\operatorname{Var}(\\hat p)\\): the observed proportion is efficient.",
+   "usa": [
+    "fisher",
+    "sesgo"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.15",
+   "peso_examen": 4
+  },
+  {
+   "tipo": "texto",
+   "titulo": "D · How estimators are built"
+  },
+  {
+   "tipo": "definicion",
+   "id": "mom",
+   "titulo": "Method of moments",
+   "enunciado": "Equate sample and population moments and solve: \\[\\frac1n\\sum x_i^r=E[X^r]=\\mu_r(\\theta),\\quad r=1,\\dots,k\\] (as many equations as parameters). It is justified by the LLN.",
+   "idea": "The sample mean resembles the population mean: you write the theoretical mean in terms of the parameter, set it equal to yours and solve.",
+   "ejemplo": "Normal: \\(\\hat\\mu=\\bar X\\), \\(\\hat\\sigma^2=\\frac1n\\sum x_i^2-\\bar X^2=S'^2\\). Exp(λ): \\(\\hat\\lambda=1/\\bar X\\). U(0, θ): \\(\\hat\\theta=2\\bar X\\).",
+   "error": "In U(0, θ), \\(2\\bar X\\) can give a θ smaller than the largest observed value (impossible). Maximum likelihood does not have that flaw.",
+   "usa": [
+    "veros"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.16",
+   "peso_examen": 3
+  },
+  {
+   "tipo": "definicion",
+   "id": "mle",
+   "titulo": "Maximum likelihood (MLE)",
+   "enunciado": "\\(\\hat\\theta_{MLE}=\\arg\\max_\\theta L(\\theta)\\). **Recipe**: (1) \\(L(\\theta)=\\prod f(x_i;\\theta)\\); (2) \\(\\ell=\\ln L\\); (3) \\(\\ell'(\\theta)=0\\); (4) solve; (5) check \\(\\ell''(\\hat\\theta)<0\\) and the endpoints.\n\nProperties: consistent, asymptotically normal and efficient, \\(\\sqrt n(\\hat\\theta-\\theta)\\xrightarrow{d}N(0,1/I_1)\\). **Invariance**: the MLE of \\(g(\\theta)\\) is \\(g(\\hat\\theta)\\).",
+   "idea": "Choose the parameter value that makes **the data you have seen most plausible**.",
+   "ejemplo": "Exp(λ): \\(\\ell=n\\ln\\lambda-\\lambda\\sum x_i\\), \\(\\ell'=\\frac n\\lambda-\\sum x_i=0\\Rightarrow\\hat\\lambda=1/\\bar x\\). Typos: of 60 pages, 45 have no typos; \\(e^{-\\hat\\lambda}=0.75\\Rightarrow\\hat\\lambda=0.29\\) by invariance.",
+   "error": "If the support depends on θ (U(0, θ)), you do not differentiate: \\(L=\\theta^{-n}\\) for \\(\\theta\\ge x_{(n)}\\) is decreasing, so \\(\\hat\\theta=x_{(n)}\\).",
+   "usa": [
+    "veros",
+    "score"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.17",
+   "peso_examen": 5
+  },
+  {
+   "tipo": "texto",
+   "titulo": "Table of MLE and moment estimators",
+   "contenido": "| Model | MLE | Moments | Comment |\n|---|---|---|---|\n| Bernoulli(p) | \\(\\bar X\\) | \\(\\bar X\\) | Unbiased and efficient |\n| Poisson(λ) | \\(\\bar X\\) | \\(\\bar X\\) | Unbiased and efficient |\n| Exp(λ) | \\(1/\\bar X\\) | \\(1/\\bar X\\) | Biased for finite n |\n| N(μ, σ²) | \\(\\bar X,\\ S'^2\\) | same | \\(S'^2\\) biased |\n| U(0, θ) | \\(X_{(n)}\\) | \\(2\\bar X\\) | Not found by differentiating |"
+  },
+  {
+   "tipo": "teorema",
+   "id": "delta",
+   "titulo": "Delta method",
+   "enunciado": "If \\(\\sqrt n(\\hat\\theta_n-\\theta)\\xrightarrow{d}N(0,\\sigma^2)\\) and g is differentiable with \\(g'(\\theta)\\neq0\\): \\[\\sqrt n\\big(g(\\hat\\theta_n)-g(\\theta)\\big)\\xrightarrow{d}N\\big(0,\\,g'(\\theta)^2\\sigma^2\\big).\\]",
+   "idea": "The uncertainty in \\(\\hat\\theta\\) propagates to \\(g(\\hat\\theta)\\) multiplied by the slope of g: where g is steep, errors are amplified. It amounts to approximating g by its tangent line.",
+   "hipotesis": [
+    {
+     "texto": "\\(g'(\\theta)\\neq0\\)",
+     "por_que": "Otherwise the linear term vanishes and you need to go to second order.",
+     "contraejemplo": "\\(g(p)=p(1-p)\\) at p = 1/2."
+    }
+   ],
+   "demostracion": {
+    "idea": "First-order Taylor expansion.",
+    "pasos": [
+     "\\(g(\\hat\\theta_n)\\approx g(\\theta)+g'(\\theta)(\\hat\\theta_n-\\theta)\\).",
+     "Multiplying by \\(\\sqrt n\\): \\(\\sqrt n(g(\\hat\\theta_n)-g(\\theta))\\approx g'(\\theta)\\sqrt n(\\hat\\theta_n-\\theta)\\to N(0,g'(\\theta)^2\\sigma^2)\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "Side of a tile: 30 cm with standard error 0.1. Area \\(g(x)=x^2\\), \\(g'(30)=60\\): error of the area \\(60\\cdot0.1=6\\) cm². Another example: \\(\\sqrt n(\\ln\\hat p-\\ln p)\\to N\\big(0,\\frac{1-p}{p}\\big)\\).",
+   "usa": [
+    "mle"
+   ],
+   "fuente": "Topic 1 · classic problem",
+   "numero": "1.18",
+   "peso_examen": 2
+  }
+ ],
+ "problemas": [
+  {
+   "dificultad": 1,
+   "fuente": "Classic problem",
+   "titulo": "Mean height",
+   "enunciado": "Height is normal with σ = 5 cm. 100 men are chosen. What is the probability that the sample mean differs from the true mean by less than 1.6 cm?",
+   "solucion": "\\(\\sigma_{\\bar X}=5/\\sqrt{100}=0.5\\).\n\n\\(P(|Z|<3.2)=2\\Phi(3.2)-1=0.9986\\).",
+   "respuesta": "≈ 0.9986",
+   "pistas": [
+    "Z row: you do not need to know μ."
+   ]
+  },
+  {
+   "dificultad": 1,
+   "fuente": "Classic problem",
+   "titulo": "Sick leave",
+   "enunciado": "40 % of the staff were on sick leave. We pick 150. What is the probability that at least 35 % were on sick leave?",
+   "solucion": "\\(np(1-p)=36\\ge18\\).\n\n\\(\\sqrt{0.24/150}=0.04\\).\n\n\\(P(Z\\ge-1.25)=\\Phi(1.25)=0.894\\).",
+   "respuesta": "≈ 0.894",
+   "pistas": [
+    "Proportion with known p."
+   ]
+  },
+  {
+   "dificultad": 1,
+   "fuente": "Classic problem",
+   "titulo": "Female offspring",
+   "enunciado": "Males and females are equally likely. Out of 1000 offspring, what is the probability that 475 or more are female?",
+   "solucion": "\\(Y\\sim B(1000,0.5)\\approx N(500,250)\\), σ = 15.81.\n\n\\(P(Z\\ge-1.58)=0.943\\). With continuity correction (474.5): 0.947.",
+   "respuesta": "≈ 0.943",
+   "pistas": [
+    "De Moivre-Laplace."
+   ]
+  },
+  {
+   "dificultad": 1,
+   "fuente": "Classic problem",
+   "titulo": "χ² table with 9 df",
+   "enunciado": "\\(X\\sim\\chi^2_9\\). a) \\(P(X\\le2.09)\\); b) \\(P(X\\ge16.92)\\); c) \\(P(16.92\\le X\\le19.02)\\); d) x with \\(P(X\\ge x)=0.025\\); e) x with \\(P(X\\le x)=0.01\\); f) \\(x_1,x_2\\) with equal tails and central probability 0.90.",
+   "solucion": "a) 0.01. b) 0.05. c) 0.05 − 0.025 = 0.025.\n\nd) 19.02. e) 2.088.\n\nf) \\(\\chi^2_{9;0.05}=3.325\\), \\(\\chi^2_{9;0.95}=16.92\\).",
+   "respuesta": "0.01 · 0.05 · 0.025 · 19.02 · 2.088 · (3.325, 16.92)",
+   "pistas": [
+    "In f) each tail leaves 0.05."
+   ]
+  },
+  {
+   "dificultad": 1,
+   "fuente": "Classic problem",
+   "titulo": "Lifetime χ²₇",
+   "enunciado": "The operating time (years) follows a \\(\\chi^2_7\\). What is the probability that it works for at least 2 years?",
+   "solucion": "From the table, \\(P(\\chi^2_7\\le2.17)=0.05\\), so \\(P(\\chi^2_7\\le2)\\approx0.04\\).\n\n\\(P(X\\ge2)\\approx0.96\\).",
+   "respuesta": "≈ 0.96"
+  },
+  {
+   "dificultad": 1,
+   "fuente": "Classic problem",
+   "titulo": "t table with 15 df",
+   "enunciado": "\\(T\\sim t_{15}\\). a) k with \\(P(T\\le k)=0.95\\); b) \\(P(T\\ge k)=0.025\\); c) \\(P(T\\le k)=0.05\\); d) \\(P(T\\ge k)=0.975\\); e) \\(P(T\\ge2.602)\\); f) \\(P(T\\le-1.341)\\); g) \\(P(|T|\\le1.753)\\); h) k with \\(P(|T|\\le k)=0.95\\); i) same with 0.99.",
+   "solucion": "a) 1.753. b) 2.131. c) −1.753. d) −2.131.\n\ne) 0.01. f) 0.10. g) 0.90.\n\nh) 2.131. i) 2.947.",
+   "respuesta": "1.753 · 2.131 · −1.753 · −2.131 · 0.01 · 0.10 · 0.90 · 2.131 · 2.947",
+   "pistas": [
+    "Symmetry: \\(t_{15;\\alpha}=-t_{15;1-\\alpha}\\)."
+   ]
+  },
+  {
+   "dificultad": 1,
+   "fuente": "Classic problem",
+   "titulo": "MSE decomposition",
+   "enunciado": "Prove that \\(\\operatorname{MSE}(\\hat\\theta)=\\operatorname{Var}(\\hat\\theta)+\\operatorname{Bias}(\\hat\\theta)^2\\).",
+   "solucion": "Add and subtract \\(E[\\hat\\theta]\\): \\(\\hat\\theta-\\theta=(\\hat\\theta-E\\hat\\theta)+(E\\hat\\theta-\\theta)\\).\n\nExpand the square and take expectations; the cross term is 0 because \\(E[\\hat\\theta-E\\hat\\theta]=0\\).",
+   "pistas": [
+    "Add and subtract \\(E[\\hat\\theta]\\)."
+   ],
+   "tipo": "Proof"
+  },
+  {
+   "dificultad": 1,
+   "fuente": "Own",
+   "titulo": "Use only two data points?",
+   "enunciado": "With n ≥ 3 i.i.d. data points with mean μ and variance σ², compare \\(\\hat\\theta_1=\\frac{X_1+X_2}{2}\\) and \\(\\bar X\\): bias, MSE and consistency.",
+   "solucion": "Both are unbiased.\n\n\\(\\operatorname{Var}(\\hat\\theta_1)=\\sigma^2/2\\), \\(\\operatorname{Var}(\\bar X)=\\sigma^2/n\\): \\(\\bar X\\) wins.\n\n\\(\\hat\\theta_1\\) is not consistent: its variance does not decrease with n.",
+   "respuesta": "Both unbiased; \\(\\bar X\\) has lower MSE and is consistent"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Bias of S² and of S'²",
+   "enunciado": "Compute the bias of \\(S^2=\\frac{1}{n-1}\\sum(X_i-\\bar X)^2\\) and of \\(S'^2=\\frac1n\\sum(X_i-\\bar X)^2\\).",
+   "solucion": "\\(E\\big[\\sum(X_i-\\bar X)^2\\big]=n\\sigma^2-n\\frac{\\sigma^2}{n}=(n-1)\\sigma^2\\).\n\n\\(\\operatorname{Bias}(S^2)=0\\); \\(\\operatorname{Bias}(S'^2)=-\\sigma^2/n\\).",
+   "respuesta": "0 · \\(-\\sigma^2/n\\)",
+   "pistas": [
+    "\\(\\sum(X_i-\\bar X)^2=\\sum(X_i-\\mu)^2-n(\\bar X-\\mu)^2\\)."
+   ]
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Fisher information for the normal with known σ₀",
+   "enunciado": "\\(X_i\\sim N(\\mu,\\sigma_0^2)\\). a) \\(I_1(\\mu)\\). b) Cramér-Rao bound. c) Does \\(\\bar X\\) attain it?",
+   "solucion": "\\(\\partial^2_\\mu\\ln f=-\\frac1{\\sigma_0^2}\\Rightarrow I_1=\\frac1{\\sigma_0^2}\\).\n\nBound \\(\\sigma_0^2/n\\).\n\n\\(\\operatorname{Var}(\\bar X)=\\sigma_0^2/n\\): efficient.",
+   "respuesta": "\\(1/\\sigma_0^2\\) · \\(\\sigma_0^2/n\\) · yes"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Score and Fisher information for the Bernoulli",
+   "enunciado": "\\(X_i\\sim B(p)\\). a) \\(S_1(p)\\), \\(I_1(p)\\). b) \\(I_n\\). c) Bound. d) Is \\(\\hat p=\\bar X\\) efficient?",
+   "solucion": "\\(S_1=\\frac xp-\\frac{1-x}{1-p}=\\frac{x-p}{p(1-p)}\\).\n\n\\(I_1=\\frac{\\operatorname{Var}X}{p^2(1-p)^2}=\\frac1{p(1-p)}\\); \\(I_n=\\frac{n}{p(1-p)}\\).\n\nBound \\(\\frac{p(1-p)}{n}=\\operatorname{Var}(\\bar X)\\): efficient.",
+   "respuesta": "\\(I_1=\\frac1{p(1-p)}\\), efficient",
+   "pistas": [
+    "\\(\\ln f=x\\ln p+(1-x)\\ln(1-p)\\)."
+   ]
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Score and Fisher information for the Poisson",
+   "enunciado": "\\(X_i\\sim\\text{Poisson}(\\lambda)\\). a) \\(S_1\\), \\(I_1\\). b) \\(I_n\\) and bound. c) Is \\(\\bar X\\) efficient?",
+   "solucion": "\\(S_1=\\frac x\\lambda-1\\); \\(\\partial^2=-\\frac{x}{\\lambda^2}\\Rightarrow I_1=\\frac1\\lambda\\).\n\n\\(I_n=\\frac n\\lambda\\), bound \\(\\frac\\lambda n=\\operatorname{Var}(\\bar X)\\): efficient.",
+   "respuesta": "\\(I_1=1/\\lambda\\), efficient"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Estimating λ of an exponential",
+   "enunciado": "Estimate λ of an exponential by the method of moments and by maximum likelihood.",
+   "solucion": "Moments: \\(\\bar X=1/\\lambda\\Rightarrow\\hat\\lambda=1/\\bar X\\).\n\nMLE: \\(\\ell'=\\frac n\\lambda-\\sum x_i=0\\Rightarrow\\hat\\lambda=1/\\bar X\\); \\(\\ell''<0\\).",
+   "respuesta": "\\(\\hat\\lambda=1/\\bar X\\) by both methods"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Exact distribution of X̄ with values {1, 3}",
+   "enunciado": "X equals 1 with prob. 0.3 and 3 with prob. 0.7. a) μ and σ². b) Distribution of \\(\\bar X\\) for samples of size 3 with replacement, its expectation and its variance.",
+   "solucion": "\\(\\mu=2.4\\), \\(E[X^2]=6.6\\), \\(\\sigma^2=0.84\\).\n\nK = number of threes \\(\\sim B(3,0.7)\\), \\(\\bar X=1+\\frac{2K}{3}\\in\\{1,\\frac53,\\frac73,3\\}\\) with prob. 0.027, 0.189, 0.441, 0.343.\n\n\\(E[\\bar X]=2.4\\), \\(\\operatorname{Var}(\\bar X)=0.28=\\sigma^2/3\\).",
+   "respuesta": "μ = 2.4, σ² = 0.84 · E = 2.4, Var = 0.28"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Minimum batch size",
+   "enunciado": "The shelf life of a drug is normal, μ = 1200 days, σ = 40. We want \\(P(\\bar X\\ge1180)\\ge0.95\\). Minimum size?",
+   "solucion": "\\(\\frac{-20\\sqrt n}{40}\\le-1.645\\Rightarrow\\sqrt n\\ge3.29\\Rightarrow n\\ge10.82\\).\n\nn = 11.",
+   "respuesta": "n = 11",
+   "pistas": [
+    "Always round up."
+   ]
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Drug with 400 guaranteed days",
+   "enunciado": "It surely lasts 400 days and then an extra time Exp(0.04). With 100 units, what is the probability that the mean lifetime exceeds 425 days?",
+   "solucion": "\\(E[X]=400+25=425\\), σ = 25.\n\n\\(P(\\bar X>425)\\approx P(Z>0)=0.5\\): a trick question.",
+   "respuesta": "≈ 0.5"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Defective components",
+   "enunciado": "Defective with prob. 0.01; we inspect 5000. Approximate probability of more than 50 defectives?",
+   "solucion": "\\(Y\\approx N(50,\\ 49.5)\\).\n\n\\(P(Y>50)\\approx0.5\\); with correction (50.5) 0.472; exact 0.462.",
+   "respuesta": "≈ 0.5"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Difference of two proportions",
+   "enunciado": "\\(X\\sim B(\\theta_1)\\), \\(Y\\sim B(\\theta_2)\\) independent, samples of sizes \\(n_1,n_2\\). a) Values of \\(\\bar X-\\bar Y\\). b) Expectation and variance.",
+   "solucion": "a) \\(\\frac{i}{n_1}-\\frac{j}{n_2}\\), between −1 and 1.\n\nb) \\(E=\\theta_1-\\theta_2\\), \\(\\operatorname{Var}=\\frac{\\theta_1(1-\\theta_1)}{n_1}+\\frac{\\theta_2(1-\\theta_2)}{n_2}\\)."
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Sample variance in a normal population",
+   "enunciado": "Population \\(N(5,\\,0.1^2)\\), n = 16. a) \\(P(S^2<0.02)\\). b) The same for \\(\\tilde S^2\\) with known μ = 5.",
+   "solucion": "a) \\(P(\\chi^2_{15}<30)=0.988\\).\n\nb) \\(P(\\chi^2_{16}<32)=0.990\\).",
+   "respuesta": "0.988 · 0.990"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Variance between 60 and 100",
+   "enunciado": "n = 70 from a normal with σ² = 85. What is \\(P(60\\le S^2\\le100)\\)?",
+   "solucion": "Endpoints in \\(\\chi^2_{69}\\): 48.71 and 81.18.\n\n\\(P\\approx0.82\\).",
+   "respuesta": "≈ 0.82"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Value K of the sample standard deviation",
+   "enunciado": "\\(N(1.7,\\,2^2)\\), n = 10. K such that \\(P(S>K)=0.99\\).",
+   "solucion": "\\(\\frac{9K^2}{4}=\\chi^2_{9;0.01}=2.088\\).\n\nK = 0.963.",
+   "respuesta": "K ≈ 0.963"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Classic problem",
+   "titulo": "Minimum and maximum of exponentials",
+   "enunciado": "Exponential with mean 0.5, n = 5. a) \\(P(X_{(1)}>0.03)\\). b) \\(P(X_{(5)}>0.7)\\).",
+   "solucion": "λ = 2. a) \\((e^{-0.06})^5=e^{-0.3}=0.741\\).\n\nb) \\(F(0.7)=0.7534\\), \\(1-0.7534^5=0.757\\).",
+   "respuesta": "0.741 · 0.757"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Own",
+   "titulo": "Coffee packets",
+   "enunciado": "Normal weights: 497, 502, 495, 499, 494, 500 g. If μ = 500, what is the probability of a mean equal to or below the one obtained?",
+   "solucion": "\\(\\bar x=497.83\\), \\(s=3.06\\).\n\n\\(T=-1.734\\), \\(P(t_5\\le-1.734)\\approx0.072\\).",
+   "respuesta": "≈ 0.072"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Own",
+   "titulo": "Two battery brands",
+   "enunciado": "Normal with equal variance. A: n = 8, s² = 2.6. B: n = 10, s² = 3.1. \\(\\bar x_A-\\bar x_B=1.3\\). If the means were equal, what is \\(P(\\text{diff}\\ge1.3)\\)?",
+   "solucion": "\\(S_p^2=2.881\\), \\(S_p=1.697\\).\n\n\\(T=1.615\\), \\(P(t_{16}\\ge1.615)\\approx0.063\\).",
+   "respuesta": "≈ 0.063"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Own",
+   "titulo": "Quantiles of the F",
+   "enunciado": "Normal with equal variance, \\(n_1=10\\), \\(n_2=8\\). k and k' with \\(P(S_1^2/S_2^2>k)=0.05\\) and \\(P(S_1^2/S_2^2<k')=0.05\\).",
+   "solucion": "\\(k=F_{9,7;0.95}=3.68\\).\n\n\\(k'=1/F_{7,9;0.95}=1/3.29=0.304\\).",
+   "respuesta": "3.68 · 0.304"
+  },
+  {
+   "dificultad": 2,
+   "fuente": "Own",
+   "titulo": "Cycle lanes in two cities",
+   "enunciado": "A: 180 out of 600. B: 150 out of 600. If the proportion were the same, what is \\(P(\\hat p_A-\\hat p_B\\ge0.05)\\)?",
+   "solucion": "\\(\\bar p=0.275\\), error 0.0258.\n\nZ = 1.94, P ≈ 0.026.",
+   "respuesta": "≈ 0.026"
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Classic problem",
+   "titulo": "Filaments: CLT vs Chebyshev",
+   "enunciado": "Mean 1500 m, σ = 500 m. a) \\(P(1425<\\bar X<1575)\\) with n = 100 by the CLT and by Chebyshev. b) n with Chebyshev for probability ≥ 0.95.",
+   "solucion": "a) CLT: \\(P(|Z|<1.5)=0.866\\). Chebyshev: \\(\\ge1-\\frac{50^2}{75^2}=0.556\\).\n\nb) \\(1-\\frac{250000}{5625n}\\ge0.95\\Rightarrow n\\ge888.9\\Rightarrow n=889\\) (CLT: 171).",
+   "respuesta": "0.866 · ≥ 0.556 · n = 889"
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Classic problem",
+   "titulo": "χ² with many degrees of freedom",
+   "enunciado": "Using \\(\\sqrt{2\\chi^2_\\nu}\\approx N(\\sqrt{2\\nu-1},1)\\): a) \\(P(1027\\le\\chi^2_{1000}\\le1061)\\); b) a such that \\(P(1432\\le\\chi^2_{1527}\\le a)=0.2047\\).",
+   "solucion": "a) Endpoints 0.611 and 1.355: \\(0.912-0.729=0.183\\).\n\nb) \\(\\Phi(-1.738)=0.0411\\); \\(\\Phi(z_a)=0.2458\\Rightarrow z_a=-0.688\\Rightarrow a\\approx1489\\).",
+   "respuesta": "0.183 · a ≈ 1489"
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Classic problem",
+   "titulo": "Maximum weekly demand",
+   "enunciado": "Density 1/8 on (0, 4] and (12 − x)/64 on (4, 12]. Check that it is a density and compute the probability that the maximum over 5 days exceeds 10 kg.",
+   "solucion": "Both parts integrate to 1/2.\n\n\\(F(10)=\\frac12+\\frac{30}{64}=0.96875\\).\n\n\\(1-0.96875^5=0.147\\).",
+   "respuesta": "≈ 0.147"
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Classic problem",
+   "titulo": "Delta method: odds",
+   "enunciado": "With \\(\\sqrt n(\\hat p-p)\\to N(0,p(1-p))\\), find the asymptotic distribution of a) \\(\\frac{\\hat p}{1-\\hat p}\\); b) \\(\\hat p(1-\\hat p)\\).",
+   "solucion": "a) \\(g'=\\frac1{(1-p)^2}\\): \\(N\\big(0,\\frac{p}{(1-p)^3}\\big)\\).\n\nb) \\(g'=1-2p\\): \\(N\\big(0,(1-2p)^2p(1-p)\\big)\\); at p = 1/2 it does not apply."
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Classic problem",
+   "titulo": "Power law",
+   "enunciado": "Power law (Pareto) with known \\(x_{\\min}\\): \\(f(x)=\\frac{\\alpha-1}{x_{\\min}}\\big(\\frac{x}{x_{\\min}}\\big)^{-\\alpha}\\), x ≥ x_min. Estimate α by moments and by MLE.",
+   "solucion": "Moments (α > 2): \\(\\hat\\alpha=\\frac{2\\bar X-x_{\\min}}{\\bar X-x_{\\min}}\\); with 1 < α ≤ 2 the mean is infinite.\n\nMLE: \\(\\hat\\alpha=1+\\frac{n}{\\sum\\ln(x_i/x_{\\min})}\\), valid for every α > 1."
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Classic problem",
+   "titulo": "MGF of the χ²",
+   "enunciado": "Prove that \\(M_{\\chi^2_n}(t)=(1-2t)^{-n/2}\\) (t < 1/2) and deduce E and Var.",
+   "solucion": "\\(E[e^{tZ^2}]=(1-2t)^{-1/2}\\).\n\nSum of n independent ones: \\((1-2t)^{-n/2}\\).\n\nE = n, Var = 2n.",
+   "respuesta": "E = n, Var = 2n",
+   "tipo": "Proof"
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Own",
+   "titulo": "First F, then Welch",
+   "enunciado": "A: n = 10, s² = 36. B: n = 16, s² = 4. \\(\\bar x_A-\\bar x_B=4\\). a) Equal variances? b) Probability of a difference ≥ 4 if the means are equal.",
+   "solucion": "a) F = 9, \\(P(F_{9,15}\\ge9)\\approx0.0001\\): no.\n\nb) Welch, ν = 10, T = 2.039, P ≈ 0.034.",
+   "respuesta": "Welch, P ≈ 0.034"
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Own",
+   "titulo": "Sleep app (paired, with data)",
+   "enunciado": "Before: 6.1, 5.8, 7.0, 6.4, 5.5, 6.9. After: 6.6, 6.0, 7.1, 7.0, 6.2, 7.0. If the app had no effect, what is the probability of a mean improvement this large or larger?",
+   "solucion": "\\(\\bar d=0.367\\), \\(s_D=0.266\\).\n\nT = 3.38, \\(P(t_5\\ge3.38)\\approx0.010\\).",
+   "respuesta": "≈ 0.010"
+  },
+  {
+   "dificultad": 3,
+   "fuente": "Own",
+   "titulo": "Uniform(0, θ): moments vs MLE",
+   "enunciado": "Compare \\(2\\bar X\\) and \\(X_{(n)}\\) in U(0, θ): bias, MSE and which is better with n = 10.",
+   "solucion": "\\(\\operatorname{MSE}(2\\bar X)=\\frac{\\theta^2}{3n}\\).\n\n\\(E[X_{(n)}]=\\frac{n}{n+1}\\theta\\), \\(\\operatorname{MSE}(X_{(n)})=\\frac{2\\theta^2}{(n+1)(n+2)}\\).\n\nn = 10: 0.0333θ² against 0.0152θ²: the MLE wins.",
+   "respuesta": "The MLE wins"
+  }
+ ],
+ "ejercicios_resueltos": [
+  {
+   "titulo": "Mean toxicity with known σ",
+   "fuente": "Slides 49–50",
+   "enunciado": "Toxicity \\(N(\\mu,\\sigma^2)\\), known σ = 10, n = 15. What is \\(P(|\\bar X-\\mu|<5)\\)?",
+   "pasos": [
+    "Normal and known σ: Z row. \\(\\sigma_{\\bar X}=10/\\sqrt{15}=2.582\\).",
+    "\\(P(|Z|<5/2.582)=P(|Z|<1.936)\\).",
+    "\\(=2\\Phi(1.936)-1\\approx0.947\\)."
+   ],
+   "resultado": "≈ 0.947",
+   "clave": "Erratum in the slides: they show \\(\\sigma_{\\bar X}=3.873\\); the correct value is 2.582, which is the one used in the calculation."
+  },
+  {
+   "titulo": "Mean toxicity with unknown σ",
+   "fuente": "Slides 54–55",
+   "enunciado": "Same data (n = 15), unknown σ, \\(s=12.315\\). What is \\(P(|\\bar X-\\mu|<5)\\)?",
+   "pasos": [
+    "T row with 14 df.",
+    "\\(P\\big(|T|<\\frac{5}{12.315/\\sqrt{15}}\\big)=P(|T|<1.572)\\).",
+    "\\(=2F_{t_{14}}(1.572)-1\\approx0.862\\): lower than with known σ."
+   ],
+   "resultado": "≈ 0.862",
+   "clave": "Erratum: the slides use s² = 162.5 in one place; with the data, s² = 151.67, T = 1.572 and P ≈ 0.86."
+  },
+  {
+   "titulo": "Padrón peppers",
+   "fuente": "Slide 61",
+   "enunciado": "p = 0.1 that a pepper is hot, n = 1000. What is \\(P(\\hat p>0.12)\\)?",
+   "pasos": [
+    "\\(np(1-p)=90\\ge18\\).",
+    "\\(Z=\\frac{0.02}{\\sqrt{0.09/1000}}=2.108\\).",
+    "\\(1-\\Phi(2.108)\\approx0.0175\\)."
+   ],
+   "resultado": "≈ 0.0175",
+   "clave": "You are given p: the denominator uses \\(p(1-p)\\)."
+  },
+  {
+   "titulo": "Two training programmes (equal variances)",
+   "fuente": "Slide 72",
+   "enunciado": "\\(n_1=15,\\ S_1^2=1.5\\); \\(n_2=12,\\ S_2^2=1.7\\); \\(\\bar x_1-\\bar x_2=-0.7\\). If \\(\\mu_1=\\mu_2\\), what is \\(P(\\bar X_1-\\bar X_2\\le-0.7)\\)?",
+   "pasos": [
+    "\\(S_p^2=\\frac{14(1.5)+11(1.7)}{25}=1.588\\), \\(S_p=1.260\\).",
+    "\\(T=\\frac{-0.7}{1.260\\sqrt{1/15+1/12}}=-1.434\\).",
+    "\\(P(t_{25}\\le-1.434)\\approx0.082\\)."
+   ],
+   "resultado": "≈ 0.082",
+   "clave": "Erratum: the slides give T ≈ −1.48 and 7.6 %; with their data it comes out as −1.434 and 8.2 %."
+  },
+  {
+   "titulo": "Film critics (Welch)",
+   "fuente": "Slide 73",
+   "enunciado": "A: n = 20, S² = 15. B: n = 45, S² = 2. \\(\\bar x_A-\\bar x_B=-0.5\\). Is it compatible with \\(\\mu_A=\\mu_B\\)?",
+   "pasos": [
+    "\\(S_1^2/n_1=0.75\\), \\(S_2^2/n_2=0.0444\\), ν = 21.28 → 21.",
+    "T = −0.561.",
+    "\\(P(|t_{21}|\\ge0.561)\\approx0.58\\)."
+   ],
+   "resultado": "≈ 0.58",
+   "clave": "0.58 is the probability of a difference like this **if** the means are equal, not the probability that they are equal."
+  },
+  {
+   "titulo": "Blood pressure before and after",
+   "fuente": "Slide 80",
+   "enunciado": "Differences: 3, 5, 5, 2, 5, 3, 3, 3, 2, 3. If \\(\\mu_D=0\\), what is \\(P(\\bar D\\ge3.4)\\)?",
+   "pasos": [
+    "\\(\\bar d=3.4\\), \\(s_D^2=12.4/9=1.378\\), \\(s_D=1.174\\).",
+    "\\(T=\\frac{3.4}{1.174/\\sqrt{10}}=9.16\\).",
+    "\\(P(t_9\\ge9.16)\\approx4\\cdot10^{-6}\\)."
+   ],
+   "resultado": "T ≈ 9.16",
+   "clave": "Erratum: the slides give \\(S_D=1.074\\) and T = 10.03; from the table it is 1.174 and 9.16."
+  },
+  {
+   "titulo": "Variances of delivery times (F)",
+   "fuente": "Slide 76",
+   "enunciado": "\\(n_1=11,\\ S_1^2=8\\); \\(n_2=18,\\ S_2^2=4\\). If \\(\\sigma_1^2=\\sigma_2^2\\), what is \\(P(F\\ge F_{obs})\\)?",
+   "pasos": [
+    "\\(F_{10,17}\\), \\(F_{obs}=2\\).",
+    "\\(P(F_{10,17}\\ge2)\\approx0.100\\)."
+   ],
+   "resultado": "≈ 0.100"
+  },
+  {
+   "titulo": "Components in series",
+   "fuente": "Own",
+   "enunciado": "5 components in series, lifetimes Exp(1/100). What is \\(P(\\text{lasts}>50\\text{ h})\\)?",
+   "pasos": [
+    "The lifetime is the minimum.",
+    "\\(P(X_{(1)}>50)=(e^{-0.5})^5=e^{-2.5}\\approx0.082\\)."
+   ],
+   "resultado": "≈ 0.082"
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "Why does \\(S^2\\) divide by n − 1?",
+   "respuesta": "Because \\(E\\big[\\sum(X_i-\\bar X)^2\\big]=(n-1)\\sigma^2\\): using \\(\\bar X\\) instead of μ makes the deviations smaller on average. Dividing by n − 1 makes the estimator unbiased.",
+   "claves": [
+    "\\((n-1)\\sigma^2\\)",
+    "unbiased"
+   ]
+  },
+  {
+   "pregunta": "State Fisher's theorem and explain what it is for.",
+   "respuesta": "With normal samples, \\(\\bar X\\) and \\(S^2\\) are independent and \\((n-1)S^2/\\sigma^2\\sim\\chi^2_{n-1}\\). It gives the distribution of \\(S^2\\) and lets you build the t: \\(\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t_{n-1}\\).",
+   "claves": [
+    "normality",
+    "independence",
+    "χ²ₙ₋₁",
+    "t"
+   ]
+  },
+  {
+   "pregunta": "Can a biased estimator be preferable?",
+   "respuesta": "Yes, if it has lower MSE. Example: in U(0, θ), \\(X_{(n)}\\) is biased but has less than half the MSE of \\(2\\bar X\\).",
+   "claves": [
+    "MSE",
+    "bias-variance"
+   ]
+  },
+  {
+   "pregunta": "What is an efficient estimator and how do you check it?",
+   "respuesta": "Unbiased and with variance equal to the Cramér-Rao bound \\(1/(nI_1)\\). Compute \\(I_1\\), the bound and the variance of the estimator, and compare them.",
+   "claves": [
+    "unbiased",
+    "bound",
+    "\\(I_1\\)"
+   ]
+  },
+  {
+   "pregunta": "When can you not differentiate to find the MLE?",
+   "respuesta": "When the maximum is on the boundary or L is not differentiable; typically when the support depends on θ (U(0, θ): \\(\\hat\\theta=x_{(n)}\\)).",
+   "claves": [
+    "support",
+    "boundary"
+   ]
+  },
+  {
+   "pregunta": "When are two samples paired, and what do you gain?",
+   "respuesta": "When each value in one is matched with one in the other (same individual). Subtracting within pairs removes the variability between individuals: the test is more powerful.",
+   "claves": [
+    "pairs",
+    "variability between individuals"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "dificultad": 1,
+   "pregunta": "With the sample {2, 4, 9}, \\(s^2\\) equals:",
+   "opciones": [
+    "13",
+    "26/3",
+    "26",
+    "\\(\\sqrt{13}\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "\\(\\sum(x_i-5)^2=26\\) divided by n − 1 = 2.",
+   "ref": "s2"
+  },
+  {
+   "dificultad": 1,
+   "pregunta": "\\(\\operatorname{Var}(\\bar X)\\) is:",
+   "opciones": [
+    "\\(\\sigma^2/n\\)",
+    "\\(\\sigma/\\sqrt n\\)",
+    "\\(\\sigma^2\\)",
+    "\\(\\sigma^2/(n-1)\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "\\(\\sigma/\\sqrt n\\) is the standard deviation.",
+   "ref": "dmuestral"
+  },
+  {
+   "dificultad": 1,
+   "pregunta": "Normal, unknown σ, n = 12. For the mean you use:",
+   "opciones": [
+    "\\(t_{11}\\)",
+    "\\(N(0,1)\\)",
+    "\\(t_{12}\\)",
+    "\\(\\chi^2_{11}\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "Unknown σ and normal: t with n − 1 df.",
+   "ref": "fisherth"
+  },
+  {
+   "dificultad": 1,
+   "pregunta": "An estimator is unbiased if…",
+   "opciones": [
+    "\\(E_\\theta[\\hat\\theta]=\\theta\\) for every θ",
+    "\\(E_\\theta[\\hat\\theta]=\\theta\\) for some θ",
+    "\\(\\operatorname{Var}(\\hat\\theta)=0\\)",
+    "\\(\\hat\\theta=\\theta\\) always"
+   ],
+   "correcta": 0,
+   "explicacion": "For every value of the parameter.",
+   "ref": "sesgo"
+  },
+  {
+   "dificultad": 1,
+   "pregunta": "If Bias = 2 and Var = 5, the MSE is:",
+   "opciones": [
+    "9",
+    "7",
+    "25",
+    "3"
+   ],
+   "correcta": 0,
+   "explicacion": "\\(5+2^2\\).",
+   "ref": "ecm"
+  },
+  {
+   "dificultad": 2,
+   "pregunta": "\\(E[S'^2]\\) with \\(S'^2=\\frac1n\\sum(X_i-\\bar X)^2\\) is:",
+   "opciones": [
+    "\\(\\frac{n-1}{n}\\sigma^2\\)",
+    "\\(\\sigma^2\\)",
+    "\\(\\frac{n}{n-1}\\sigma^2\\)",
+    "\\(\\sigma^2/n\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "From \\(E[\\sum(X_i-\\bar X)^2]=(n-1)\\sigma^2\\).",
+   "ref": "s2"
+  },
+  {
+   "dificultad": 2,
+   "pregunta": "Which statement is correct?",
+   "opciones": [
+    "MSE → 0 implies consistency",
+    "Consistency implies unbiasedness",
+    "Unbiasedness implies consistency",
+    "MSE = variance, always"
+   ],
+   "correcta": 0,
+   "explicacion": "By Markov. \\(X_1\\) is unbiased and not consistent; \\(S'^2\\) is consistent and biased.",
+   "ref": "ecm-consist"
+  },
+  {
+   "dificultad": 2,
+   "pregunta": "\\(I_1(p)\\) for a Bernoulli is:",
+   "opciones": [
+    "\\(\\frac1{p(1-p)}\\)",
+    "\\(p(1-p)\\)",
+    "\\(\\frac1p\\)",
+    "\\(\\frac{p}{1-p}\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "\\(\\operatorname{Var}(S_1)=\\frac{p(1-p)}{p^2(1-p)^2}\\).",
+   "ref": "fisher"
+  },
+  {
+   "dificultad": 2,
+   "pregunta": "The MLE of θ in U(0, θ) is:",
+   "opciones": [
+    "\\(X_{(n)}\\)",
+    "\\(2\\bar X\\)",
+    "\\(\\bar X\\)",
+    "\\(\\frac{n+1}{n}X_{(n)}\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "L = θ⁻ⁿ is decreasing: the smallest θ compatible with the data. \\(2\\bar X\\) is the moment estimator.",
+   "ref": "mle"
+  },
+  {
+   "dificultad": 2,
+   "pregunta": "The MLE of \\(e^{-\\lambda}\\) for a Poisson is:",
+   "opciones": [
+    "\\(e^{-\\bar X}\\)",
+    "\\(\\bar X\\)",
+    "\\(1-\\bar X\\)",
+    "It cannot be obtained"
+   ],
+   "correcta": 0,
+   "explicacion": "Invariance of the MLE.",
+   "ref": "mle"
+  },
+  {
+   "dificultad": 2,
+   "pregunta": "Paired samples with 10 pairs: degrees of freedom of the t:",
+   "opciones": [
+    "9",
+    "18",
+    "19",
+    "10"
+   ],
+   "correcta": 0,
+   "explicacion": "n is the number of pairs.",
+   "ref": "dos"
+  },
+  {
+   "dificultad": 2,
+   "pregunta": "For \\(\\sigma_1^2/\\sigma_2^2\\) with \\(n_1=11,\\ n_2=18\\) the statistic follows:",
+   "opciones": [
+    "\\(F_{10,17}\\)",
+    "\\(F_{17,10}\\)",
+    "\\(F_{11,18}\\)",
+    "\\(t_{27}\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "Numerator degrees first.",
+   "ref": "dos"
+  },
+  {
+   "dificultad": 3,
+   "pregunta": "Welch is used when:",
+   "opciones": [
+    "Variances unknown and no reason to assume them equal",
+    "Variances known",
+    "Paired samples",
+    "Variances unknown and equal"
+   ],
+   "correcta": 0,
+   "explicacion": "With equal variances you use the pooled one.",
+   "ref": "dos"
+  },
+  {
+   "dificultad": 3,
+   "pregunta": "\\(P(X_{(1)}>t)\\) for n i.i.d. exponentials with parameter λ is:",
+   "opciones": [
+    "\\(e^{-n\\lambda t}\\)",
+    "\\(1-(1-e^{-\\lambda t})^n\\)",
+    "\\(e^{-\\lambda t}\\)",
+    "\\((1-e^{-\\lambda t})^n\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "\\((e^{-\\lambda t})^n\\): the minimum is Exp(nλ).",
+   "ref": "orden"
+  },
+  {
+   "dificultad": 3,
+   "pregunta": "By the delta method, the asymptotic variance of \\(\\sqrt n(\\ln\\hat p-\\ln p)\\) is:",
+   "opciones": [
+    "\\(\\frac{1-p}{p}\\)",
+    "\\(p(1-p)\\)",
+    "\\(\\frac{p}{1-p}\\)",
+    "\\(\\frac{1}{p^2}\\)"
+   ],
+   "correcta": 0,
+   "explicacion": "\\(g'=1/p\\): \\(\\frac{p(1-p)}{p^2}\\).",
+   "ref": "delta"
+  },
+  {
+   "dificultad": 3,
+   "pregunta": "Why does Cramér-Rao not apply to U(0, θ)?",
+   "opciones": [
+    "The support depends on θ",
+    "There are no unbiased estimators",
+    "The variance is infinite",
+    "I(θ) = 0"
+   ],
+   "correcta": 0,
+   "explicacion": "Regularity fails.",
+   "ref": "crlb"
+  }
+ ],
+ "vf": [
+  {
+   "afirmacion": "\\(S\\) is an unbiased estimator of σ.",
+   "valor": false,
+   "justificacion": "\\(S^2\\) is unbiased for σ²; by Jensen, \\(E[S]<\\sigma\\)."
+  },
+  {
+   "afirmacion": "An unbiased estimator always has lower MSE than a biased one.",
+   "valor": false,
+   "justificacion": "Counterexample: \\(X_{(n)}\\) against \\(2\\bar X\\) in U(0, θ)."
+  },
+  {
+   "afirmacion": "\\(S'^2\\) is consistent for σ².",
+   "valor": true,
+   "justificacion": "Bias and variance both tend to 0."
+  },
+  {
+   "afirmacion": "The bias depends on the observed sample.",
+   "valor": false,
+   "justificacion": "It is an expectation: it depends on θ and n, not on the data."
+  },
+  {
+   "afirmacion": "\\(\\bar X\\) and \\(S^2\\) are independent for any population.",
+   "valor": false,
+   "justificacion": "Only for normal populations (Fisher's theorem)."
+  },
+  {
+   "afirmacion": "Student's t has heavier tails than the normal.",
+   "valor": true,
+   "justificacion": "It accounts for the uncertainty of estimating σ."
+  },
+  {
+   "afirmacion": "For paired data, n is twice the number of pairs.",
+   "valor": false,
+   "justificacion": "n is the number of pairs."
+  },
+  {
+   "afirmacion": "The MLE is always unbiased.",
+   "valor": false,
+   "justificacion": "\\(\\hat\\sigma^2=S'^2\\) and \\(1/\\bar X\\) are biased."
+  },
+  {
+   "afirmacion": "\\(E[\\text{score}]=0\\) under regularity.",
+   "valor": true,
+   "justificacion": "\\(\\partial_\\theta\\int f=0\\)."
+  },
+  {
+   "afirmacion": "If \\(g'(\\theta)=0\\), the delta method gives asymptotic variance 0 and is exact.",
+   "valor": false,
+   "justificacion": "It does not apply: you need to go to second order."
+  }
+ ],
+ "flashcards": [
+  {
+   "tipo": "definition",
+   "frente": "Simple random sample",
+   "dorso": "\\(X_1,\\dots,X_n\\) i.i.d. with the distribution of X."
+  },
+  {
+   "tipo": "concept",
+   "frente": "Statistic vs estimator vs estimate",
+   "dorso": "Function of the sample · the one that approximates a parameter · its value with the data."
+  },
+  {
+   "tipo": "formula",
+   "frente": "\\(E[\\bar X]\\), \\(\\operatorname{Var}(\\bar X)\\)",
+   "dorso": "\\(\\mu\\), \\(\\sigma^2/n\\)"
+  },
+  {
+   "tipo": "formula",
+   "frente": "Standard error of the mean",
+   "dorso": "\\(\\sigma/\\sqrt n\\)"
+  },
+  {
+   "tipo": "formula",
+   "frente": "\\(E[S^2]\\) y \\(E[S'^2]\\)",
+   "dorso": "\\(\\sigma^2\\) and \\(\\frac{n-1}{n}\\sigma^2\\)"
+  },
+  {
+   "tipo": "proof key",
+   "frente": "Key step of \\(E[S^2]=\\sigma^2\\)",
+   "dorso": "\\(\\sum(X_i-\\bar X)^2=\\sum(X_i-\\mu)^2-n(\\bar X-\\mu)^2\\)"
+  },
+  {
+   "tipo": "teorema",
+   "frente": "Fisher's theorem",
+   "dorso": "Normal: \\(\\bar X\\perp S^2\\) and \\((n-1)S^2/\\sigma^2\\sim\\chi^2_{n-1}\\)."
+  },
+  {
+   "tipo": "definition",
+   "frente": "Construction of the t",
+   "dorso": "\\(Z/\\sqrt{\\chi^2_n/n}\\), with Z and χ² independent."
+  },
+  {
+   "tipo": "definition",
+   "frente": "Construction of the F",
+   "dorso": "\\(\\frac{\\chi^2_m/m}{\\chi^2_n/n}\\), independent."
+  },
+  {
+   "tipo": "formula",
+   "frente": "Left tail of the F",
+   "dorso": "\\(F_{m,n;\\alpha}=1/F_{n,m;1-\\alpha}\\)"
+  },
+  {
+   "tipo": "formula",
+   "frente": "Pooled variance \\(S_p^2\\)",
+   "dorso": "\\(\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\\)"
+  },
+  {
+   "tipo": "formula",
+   "frente": "Distribution of the maximum",
+   "dorso": "\\(F_{(n)}(t)=F(t)^n\\)"
+  },
+  {
+   "tipo": "formula",
+   "frente": "Distribution of the minimum",
+   "dorso": "\\(F_{(1)}(t)=1-(1-F(t))^n\\)"
+  },
+  {
+   "tipo": "definition",
+   "frente": "Bias",
+   "dorso": "\\(E[\\hat\\theta]-\\theta\\)"
+  },
+  {
+   "tipo": "formula",
+   "frente": "MSE decomposition",
+   "dorso": "\\(\\operatorname{Var}+\\operatorname{Bias}^2\\)"
+  },
+  {
+   "tipo": "teorema",
+   "frente": "Sufficient condition for consistency",
+   "dorso": "MSE → 0 (Bias → 0 and Var → 0)."
+  },
+  {
+   "tipo": "definition",
+   "frente": "Fisher information",
+   "dorso": "\\(I_1=E[S_1^2]=-E[\\partial^2_\\theta\\ln f]\\), \\(I_n=nI_1\\)"
+  },
+  {
+   "tipo": "teorema",
+   "frente": "Cramér-Rao bound",
+   "dorso": "\\(\\operatorname{Var}(\\hat\\theta)\\ge1/(nI_1)\\) for unbiased estimators."
+  },
+  {
+   "tipo": "proof key",
+   "frente": "Tool in the Cramér-Rao proof",
+   "dorso": "Cauchy-Schwarz between \\(\\hat\\theta\\) and the score."
+  },
+  {
+   "tipo": "formula",
+   "frente": "\\(I_1\\) for Bernoulli, Poisson, exponential, normal (μ)",
+   "dorso": "\\(\\frac1{p(1-p)}\\), \\(\\frac1\\lambda\\), \\(\\frac1{\\lambda^2}\\), \\(\\frac1{\\sigma^2}\\)"
+  },
+  {
+   "tipo": "recipe",
+   "frente": "How to compute an MLE",
+   "dorso": "L → ℓ = ln L → ℓ' = 0 → solve → ℓ'' < 0 and endpoints."
+  },
+  {
+   "tipo": "concept",
+   "frente": "Invariance of the MLE",
+   "dorso": "The MLE of g(θ) is \\(g(\\hat\\theta)\\)."
+  },
+  {
+   "tipo": "teorema",
+   "frente": "Delta method",
+   "dorso": "\\(\\sqrt n(g(\\hat\\theta)-g(\\theta))\\to N(0,g'(\\theta)^2\\sigma^2)\\), \\(g'\\neq0\\)."
+  },
+  {
+   "tipo": "concept",
+   "frente": "MLE and moments in U(0, θ)",
+   "dorso": "\\(X_{(n)}\\) and \\(2\\bar X\\)."
+  },
+  {
+   "tipo": "concept",
+   "frente": "Why n − 1 degrees of freedom?",
+   "dorso": "The deviations from \\(\\bar x\\) add up to 0: only n − 1 are free."
+  }
+ ],
+ "formulario": [
+  {
+   "nombre": "Mean, known σ",
+   "formula": "$$Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\sim N(0,1)$$",
+   "cuando": "Normal and σ given",
+   "ref": "xbar"
+  },
+  {
+   "nombre": "Mean, unknown σ",
+   "formula": "$$T=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t_{n-1}$$",
+   "cuando": "Normal, σ estimated by S",
+   "ref": "fisherth"
+  },
+  {
+   "nombre": "Mean, asymptotic",
+   "formula": "$$Z=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\approx N(0,1)$$",
+   "cuando": "Any population, n ≥ 30",
+   "ref": "xbar"
+  },
+  {
+   "nombre": "Proportion",
+   "formula": "$$Z=\\frac{\\hat p-p}{\\sqrt{\\hat p(1-\\hat p)/n}}\\approx N(0,1)$$",
+   "cuando": "\\(n\\hat p(1-\\hat p)\\ge18\\); if p is given, use p(1 − p)",
+   "ref": "prop"
+  },
+  {
+   "nombre": "Variance, unknown μ",
+   "formula": "$$U=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2_{n-1}$$",
+   "cuando": "Normal",
+   "ref": "fisherth"
+  },
+  {
+   "nombre": "Variance, known μ",
+   "formula": "$$U=\\frac{n\\tilde S^2}{\\sigma^2}\\sim\\chi^2_{n}$$",
+   "cuando": "Normal",
+   "ref": "fisherth"
+  },
+  {
+   "nombre": "Two means, known σ",
+   "formula": "$$Z=\\frac{(\\bar X_1-\\bar X_2)-(\\mu_1-\\mu_2)}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}$$",
+   "ref": "dos"
+  },
+  {
+   "nombre": "Two means, equal variances",
+   "formula": "$$T=\\frac{(\\bar X_1-\\bar X_2)-(\\mu_1-\\mu_2)}{S_p\\sqrt{1/n_1+1/n_2}}\\sim t_{n_1+n_2-2}$$",
+   "ref": "dos"
+  },
+  {
+   "nombre": "Welch",
+   "formula": "$$T=\\frac{(\\bar X_1-\\bar X_2)-(\\mu_1-\\mu_2)}{\\sqrt{S_1^2/n_1+S_2^2/n_2}}\\approx t_\\nu$$",
+   "cuando": "ν from the Welch formula, rounded",
+   "ref": "dos"
+  },
+  {
+   "nombre": "Paired",
+   "formula": "$$T=\\frac{\\bar D-\\mu_D}{S_D/\\sqrt n}\\sim t_{n-1}$$",
+   "cuando": "n = number of pairs",
+   "ref": "dos"
+  },
+  {
+   "nombre": "Ratio of variances",
+   "formula": "$$F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F_{n_1-1,n_2-1}$$",
+   "ref": "dos"
+  },
+  {
+   "nombre": "Two proportions",
+   "formula": "$$Z=\\frac{(\\hat p_1-\\hat p_2)-(p_1-p_2)}{\\sqrt{\\bar p(1-\\bar p)(1/n_1+1/n_2)}}$$",
+   "cuando": "\\(\\bar p=\\frac{n_1\\hat p_1+n_2\\hat p_2}{n_1+n_2}\\)",
+   "ref": "dos"
+  },
+  {
+   "nombre": "MSE",
+   "formula": "$$\\operatorname{MSE}=\\operatorname{Var}+\\operatorname{Bias}^2$$",
+   "ref": "ecm"
+  },
+  {
+   "nombre": "Fisher and Cramér-Rao",
+   "formula": "$$I_1=-E[\\partial^2_\\theta\\ln f],\\qquad \\operatorname{Var}(\\hat\\theta)\\ge\\frac{1}{nI_1}$$",
+   "ref": "crlb"
+  },
+  {
+   "nombre": "Delta method",
+   "formula": "$$\\operatorname{Var}_{as}(g(\\hat\\theta))\\approx g'(\\theta)^2\\frac{\\sigma^2}{n}$$",
+   "ref": "delta"
+  }
+ ]
+}

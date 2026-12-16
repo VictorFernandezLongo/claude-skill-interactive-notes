@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<meta name="claude:search" content="__BUSCAR__">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" id="hljs-css" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+:root{
+  --bg:#f7f6f2;--panel:#ffffff;--ink:#1d1d1f;--ink2:#55565c;--ink3:#8a8b91;--line:#e3e1da;--acc:#2f5bd3;--acc-soft:#e8eefc;
+  --def:#2f5bd3;--def-bg:#eef3ff;--teo:#7a3fc4;--teo-bg:#f5efff;--dem:#5d6470;--dem-bg:#f3f4f6;--ej:#1f8a4c;--ej-bg:#ecf8f1;
+  --obs:#b7791f;--obs-bg:#fdf6e7;--err:#c2412d;--err-bg:#fdefec;--alg:#0f7c86;--alg-bg:#e9f7f8;
+  --ok:#1f8a4c;--mid:#d49a1c;--bad:#c2412d;--shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --r:12px;--side:280px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+body.oscuro{
+  --bg:#141518;--panel:#1c1d21;--ink:#ececef;--ink2:#b3b4bb;--ink3:#7f8089;--line:#2d2e34;--acc:#7c9cff;--acc-soft:#232a40;
+  --def:#7c9cff;--def-bg:#1f2538;--teo:#b58cf0;--teo-bg:#2a2236;--dem:#a2a8b3;--dem-bg:#23252a;--ej:#5ccf8c;--ej-bg:#1b2c23;
+  --obs:#e5b35a;--obs-bg:#2e2718;--err:#f08470;--err-bg:#33201d;--alg:#5cc8d1;--alg-bg:#18292b;--shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .marca{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.top .marca small{display:block;font-weight:500;color:var(--ink3);font-size:12px}
+.top .busca{flex:1;max-width:420px;margin-left:auto}
+.top input[type=search]{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:transparent}
+.tog.on{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
+.hamb{display:none;border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 9px;color:var(--ink)}
+.wrap{display:flex;min-height:calc(100vh - 57px)}
+nav.side{width:var(--side);flex-shrink:0;border-right:1px solid var(--line);background:var(--panel);padding:14px 10px 40px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+nav.side h4{margin:18px 10px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+nav.side a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--ink2);font-size:14px}
+nav.side a:hover{background:var(--bg);text-decoration:none}
+nav.side a.act{background:var(--acc-soft);color:var(--acc);font-weight:600}
+nav.side a .num{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:12px;min-width:22px}
+nav.side a .mini{margin-left:auto;width:38px;height:5px;border-radius:3px;background:var(--line);overflow:hidden;flex-shrink:0}
+nav.side a .mini i{display:block;height:100%;background:var(--ok)}
+nav.side a .badge{margin-left:auto;font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:0 7px}
+main{flex:1;min-width:0;padding:28px 40px 120px;max-width:1040px}
+h1{font-family:var(--serif);font-size:32px;line-height:1.2;margin:0 0 6px}
+h2{font-family:var(--serif);font-size:24px;margin:34px 0 10px}
+h3{font-size:18px;margin:22px 0 8px}
+.mdh{margin:14px 0 6px}
+.sub{color:var(--ink2);margin:0 0 18px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 22px}
+.tabs a{padding:9px 14px;color:var(--ink2);font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.act{color:var(--acc);border-color:var(--acc);font-weight:600}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+.tabs a .c{color:var(--ink3);font-size:12px;margin-left:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px}
+.btn:hover{border-color:var(--ink3)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn.sel{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--ink3);font-size:13px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.pill.hot{border-color:var(--err);color:var(--err)}
+.pill.full{border-color:var(--teo);color:var(--teo)}
+/* blocks */
+.blq{position:relative;border-radius:var(--r);padding:16px 20px 14px;margin:16px 0;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));background:var(--panel);box-shadow:var(--shadow)}
+.blq .cab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.blq .tipo{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.blq .tit{font-weight:650;font-size:16.5px}
+.blq .meta{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.blq .fuente{font-size:12px;color:var(--ink3)}
+.blq.t-definicion{--c:var(--def)}.blq.t-teorema,.blq.t-proposicion,.blq.t-lema,.blq.t-corolario,.blq.t-ley,.blq.t-principio,.blq.t-modelo{--c:var(--teo)}
+.blq.t-ejemplo{--c:var(--ej);background:var(--ej-bg)}.blq.t-observacion,.blq.t-nota{--c:var(--obs);background:var(--obs-bg)}
+.blq.t-error_comun{--c:var(--err);background:var(--err-bg)}.blq.t-algoritmo{--c:var(--alg)}.blq.t-texto{--c:transparent;border:none;box-shadow:none;background:transparent;padding:4px 0}
+.blq.t-figura,.blq.t-widget{--c:var(--ink3)}
+.blq.dom-si{border-left-color:var(--ok)}
+.enun{font-family:var(--serif);font-size:17px}
+.idea-txt{margin:2px 0 10px;color:var(--ink)}
+.idea-txt .kicker{display:block;margin-bottom:2px;color:var(--ej)}
+.idea-txt p{margin:4px 0}
+.blq.t-definicion .enun{background:var(--def-bg);border-radius:8px;padding:10px 14px}
+.blq.t-teorema .enun,.blq.t-proposicion .enun,.blq.t-lema .enun,.blq.t-corolario .enun,.blq.t-ley .enun,.blq.t-principio .enun,.blq.t-modelo .enun{background:var(--teo-bg);border-radius:8px;padding:10px 14px}
+body.autoexamen .enun:not(.rev){filter:blur(7px);cursor:pointer;user-select:none}
+body.autoexamen .enun:not(.rev)::after{content:"";}
+.hint-ae{display:none;font-size:12px;color:var(--ink3);margin-top:4px}
+body.autoexamen .enun:not(.rev)+.hint-ae{display:block}
+.sec{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.sec>.sech{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none;background:none;border:none;padding:0}
+.sec>.sech::before{content:"▸";display:inline-block;transition:transform .15s;color:var(--ink3)}
+.sec.open>.sech::before{transform:rotate(90deg)}
+.sec>.secb{display:none;margin-top:8px}
+.sec.open>.secb{display:block}
+.hip{border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:6px 0;background:var(--bg)}
+.hip .q{font-size:13px;color:var(--acc);cursor:pointer;margin-top:2px;display:inline-block}
+.hip .a{display:none;margin-top:6px;font-size:14.5px}
+.hip.open .a{display:block}
+.hip .a .ce{background:var(--err-bg);border-radius:7px;padding:6px 10px;margin-top:6px}
+.pasos{counter-reset:p;margin:6px 0;padding:0;list-style:none}
+.pasos li{counter-increment:p;position:relative;padding:8px 12px 8px 40px;margin:6px 0;border-radius:9px;background:var(--dem-bg)}
+.pasos li::before{content:counter(p);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink2)}
+.pasos li.oculto{display:none}
+.idea{background:var(--acc-soft);border-radius:9px;padding:8px 12px;margin:6px 0;font-size:14.5px}
+.domin{display:flex;gap:6px;margin-top:12px}
+/* code and trace */
+.code{background:var(--bg);border:1px solid var(--line);border-radius:9px;font-family:var(--mono);font-size:13.5px;line-height:1.55;overflow:auto;padding:8px 0;margin:8px 0}
+.code .l{display:flex;padding:0 12px 0 0;white-space:pre}
+.code .l .n{width:36px;flex-shrink:0;text-align:right;padding-right:10px;color:var(--ink3);user-select:none}
+.code .l.hl{background:var(--acc-soft);box-shadow:inset 3px 0 0 var(--acc)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 14px;overflow:auto;font-size:13.5px}
+code{font-family:var(--mono);font-size:.92em}
+:not(pre)>code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 4px}
+.hljs{background:transparent!important;padding:0!important}
+.traza{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;background:var(--panel)}
+.traza .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.traza .est{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:13px}
+.traza .var{display:flex;gap:8px;align-items:flex-start}
+.traza .var>b{min-width:70px;color:var(--alg)}
+.arr{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.arr span{min-width:30px;text-align:center;padding:2px 6px;border-right:1px solid var(--line)}
+.arr span:last-child{border-right:none}
+.mat{border-collapse:collapse}
+.mat td{border:1px solid var(--line);min-width:32px;text-align:center;padding:2px 6px}
+.traza .nota{margin-top:8px;font-size:14px;color:var(--ink2);font-family:var(--font)}
+/* md tables */
+table.md{border-collapse:collapse;margin:10px 0;font-size:14.5px;width:100%;display:block;overflow:auto}
+table.md th,table.md td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.md th{background:var(--bg)}
+blockquote{margin:8px 0;padding:4px 14px;border-left:3px solid var(--line);color:var(--ink2)}
+/* map */
+.mapa{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:10px;margin:14px 0}
+.mapa svg{display:block}
+.mapa .nodo rect{fill:var(--bg);stroke:var(--line)}
+.mapa .nodo.k-def rect{stroke:var(--def)}.mapa .nodo.k-teo rect{stroke:var(--teo)}.mapa .nodo.k-alg rect{stroke:var(--alg)}
+.mapa .nodo text{fill:var(--ink);font-size:12px;font-family:var(--font)}
+.mapa .nodo{cursor:pointer}.mapa .nodo:hover rect{fill:var(--acc-soft)}
+.mapa path{stroke:var(--ink3);fill:none;stroke-width:1.2}
+/* labs */
+.blq.t-lab{--c:var(--acc)}
+.lab{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;margin:10px 0 6px;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.lab canvas{width:100%;display:block;border:1px solid var(--line);border-radius:10px;touch-action:none;margin-bottom:10px}
+.sl{display:block;margin:4px 0 12px;font-size:14.5px}
+.sl-l b{font-variant-numeric:tabular-nums;color:var(--acc);font-family:var(--mono);font-size:13.5px}
+.sl-r{display:flex;gap:6px;align-items:center;margin-top:2px}
+.sl input[type=range]{flex:1;accent-color:var(--acc);height:22px}
+.seg-w{margin:2px 0 12px}
+.seg-l{font-size:13.5px;color:var(--ink2);margin-bottom:5px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg button.on .katex{color:#fff}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.lecturas{font-size:14.5px;display:grid;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+.lecturas b{font-variant-numeric:tabular-nums;font-size:14px} .lecturas .uni{color:var(--ink3)}
+.pan-tit{font-size:13.5px;font-weight:600;color:var(--ink2);margin:2px 0 4px}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin-bottom:4px}
+.leyenda i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.retos{margin:4px 0 8px;padding-left:22px}
+.retos li{margin:4px 0}
+.retos li.hecho{color:var(--ok)}
+.retos li.hecho::marker{content:'✓  ';font-weight:700}
+.pred{background:var(--obs-bg);border-radius:9px;padding:10px 14px;margin:8px 0}
+/* problems */
+.prob .enun{font-family:var(--font);font-size:16px}
+.dif{display:inline-flex;gap:2px}.dif i{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}.dif i.on{background:var(--obs)}
+.estado-ok{border-left-color:var(--ok)!important}.estado-no{border-left-color:var(--bad)!important}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14.5px;background:var(--bg);color:var(--ink)}
+/* test */
+.qbox{max-width:760px}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:15.5px}
+.opt:hover{border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--ej-bg)}
+.opt.bad{border-color:var(--bad);background:var(--err-bg)}
+.opt[disabled]{cursor:default}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 16px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.fb{border-radius:10px;padding:10px 14px;margin-top:10px}
+.fb.ok{background:var(--ej-bg)}.fb.bad{background:var(--err-bg)}
+/* flashcards */
+.fc-area{perspective:1400px;max-width:680px;margin:10px auto}
+.fc{position:relative;width:100%;min-height:290px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc .cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.07);overflow:auto}
+.fc .cara.dorso{transform:rotateY(180deg)}
+.fc .cara .et{position:absolute;top:12px;left:18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.fc .cara .txt{font-family:var(--serif);font-size:20px;text-align:center}
+.fc .cara.dorso .txt{font-size:17px;text-align:left}
+.rate{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.rate .btn{min-width:110px;justify-content:center;flex-direction:column;gap:0;line-height:1.3}
+.rate .btn small{color:var(--ink3);font-size:11px}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink3)}
+/* formula sheet */
+.form-row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.form-row .nm{font-weight:600;font-size:14.5px}
+.form-row .cu{font-size:13px;color:var(--ink2);margin-top:2px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{margin-top:5px}
+.res{padding:10px 0;border-bottom:1px solid var(--line)}
+.res .k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+mark{background:#ffe9a8;color:inherit;border-radius:3px}
+.vacio{color:var(--ink3);font-style:italic}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:var(--shadow)}}
+@media (max-width:900px){
+  .hamb{display:inline-block}
+  nav.side{position:fixed;left:0;top:57px;z-index:30;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 20px rgba(0,0,0,.15)}
+  body.menu nav.side{transform:none}
+  main{padding:20px 16px 100px}
+  .top .marca{max-width:44vw}
+  .tog .lbl{display:none}
+  .form-row{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .top{gap:8px;padding:10px 12px}
+  .top .marca{max-width:30vw;font-size:14px}
+  .top .marca small{display:none}
+  .top .busca{min-width:0}
+  .top input[type=search]{padding:7px 9px}
+  h1{font-size:26px}
+  .rate .btn{min-width:70px}
+}
+@media print{
+  .top,nav.side,.tabs,.domin,.ctl,.btn,.noprint{display:none!important}
+  main{padding:0;max-width:none}
+  .sec>.secb,.hip .a,.pasos li.oculto{display:block!important}
+  body.autoexamen .enun{filter:none!important}
+  .blq,.card{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="hamb" data-act="menu" aria-label="Menu">☰</button>
+  <div class="marca" id="marca"></div>
+  <div class="busca"><input type="search" id="q" placeholder="Search the notes…  ( / )" aria-label="Search"></div>
+  <button class="tog" id="t-ae" data-act="autoexamen" title="Hide the statements so you can try to recall them"><span>🙈</span><span class="lbl">Self-test</span></button>
+  <button class="tog" id="t-os" data-act="oscuro" title="Dark mode"><span>◐</span></button>
+</header>
+<div class="wrap">
+  <nav class="side" id="side"></nav>
+  <main id="main"></main>
+</div>
+<script id="datos" type="application/json">__DATOS__</script>
+<script>
+(function(){
+"use strict";
+const D = JSON.parse(document.getElementById('datos').textContent);
+D.temas = D.temas || []; D.test = D.test || []; D.vf = D.vf || []; D.flashcards = D.flashcards || [];
+D.formulario = D.formulario || []; D.plan = D.plan || []; D.examen = D.examen || {};
+let ROUTE = (location.hash && location.hash.startsWith('#/')) ? location.hash : '#/inicio';
+function go(h){ ROUTE = h; render(); }
+window.__go = go;
+const KEY = 'apuntes:' + (D.codigo || D.asignatura || 'curso');
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+['sabe','fc','test','vf','prob','preg','plan','pref','ej','labs'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const TEMA = {}, BLOQ = {}, PROB = {};
+D.temas.forEach((t, ti) => {
+  t._n = ti + 1; TEMA[t.id] = t;
+  t.bloques = t.bloques || []; t.ejercicios_resueltos = t.ejercicios_resueltos || [];
+  t.problemas = t.problemas || []; t.preguntas = t.preguntas || []; t.objetivos = t.objetivos || [];
+  t.bloques.forEach(b => { b._tema = t.id; BLOQ[b.id] = b; });
+  t.problemas.forEach(p => { p._tema = t.id; PROB[p.id] = p; });
+  t.preguntas.forEach(p => { p._tema = t.id; });
+  t.ejercicios_resueltos.forEach(p => { p._tema = t.id; });
+});
+const MARCABLE = new Set(['definicion','teorema','proposicion','lema','corolario','ley','principio','modelo','algoritmo']);
+const TIPO_LBL = {definicion:'Definition',teorema:'Theorem',proposicion:'Proposition',lema:'Lemma',corolario:'Corollary',ley:'Law',principio:'Principle',modelo:'Model',ejemplo:'Example',observacion:'Remark',nota:'Note',error_comun:'Common mistake',algoritmo:'Algorithm',figura:'Figure',widget:'Interactive',lab:'Lab',texto:''};
+
+/* ---------- utilities ---------- */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pct(a, b){ return b ? Math.round(100 * a / b) : 0; }
+function hoy(){ const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+const DIA = 86400000;
+
+/* ---------- minimal markdown with protected maths ---------- */
+function inl(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>');
+  s = s.replace(/\[\[([\w\-.:]+)(?:\|([^\]]+))?\]\]/g, (m, id, txt) => {
+    const b = BLOQ[id]; if (!b) return esc(txt || id);
+    return `<a href="#/tema/${b._tema}/teoria/${id}">${txt || esc(b.titulo || id)}</a>`;
+  });
+  s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function md(src){
+  if (src == null || src === '') return '';
+  src = String(src).replace(/\r/g, '');
+  const F = [], M = [];
+  src = src.replace(/```([\w+-]*)\n([\s\S]*?)```/g, (m, l, c) => { F.push(`<pre><code class="language-${esc(l || 'plaintext')}">${esc(c.replace(/\n$/, ''))}</code></pre>`); return `\u0000F${F.length - 1}\u0000`; });
+  src = src.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\s)(?:\\\$|[^$\n])+?\$/g, m => { M.push(m); return `\u0001M${M.length - 1}\u0001`; });
+  const L = src.split('\n'), out = [];
+  let i = 0;
+  const startsBlock = l => /^\s*$/.test(l) || /^#{1,4}\s/.test(l) || /^\s*\|/.test(l) || /^\s*([-*]|\d+[.)])\s/.test(l) || /^>/.test(l) || /^\u0000F\d+\u0000$/.test(l.trim());
+  while (i < L.length) {
+    const l = L[i];
+    if (!l.trim()) { i++; continue; }
+    if (/^\u0000F\d+\u0000$/.test(l.trim())) { out.push(l.trim()); i++; continue; }
+    if (/^#{1,4}\s/.test(l)) { const n = l.match(/^#+/)[0].length; out.push(`<h${Math.min(n + 2, 6)} class="mdh">${inl(l.replace(/^#+\s/, ''))}</h${Math.min(n + 2, 6)}>`); i++; continue; }
+    if (/^\s*\|/.test(l)) {
+      const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) { rows.push(L[i]); i++; }
+      const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      let h = cells(rows[0]), body = rows.slice(1);
+      if (body.length && /^[\s|:-]+$/.test(body[0])) body = body.slice(1); else { body = rows; h = null; }
+      out.push('<table class="md">' + (h ? '<thead><tr>' + h.map(c => `<th>${inl(c)}</th>`).join('') + '</tr></thead>' : '') + '<tbody>' + body.map(r => '<tr>' + cells(r).map(c => `<td>${inl(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table>');
+      continue;
+    }
+    if (/^\s*([-*]|\d+[.)])\s/.test(l)) {
+      const ord = /^\s*\d/.test(l), items = [];
+      while (i < L.length && (/^\s*([-*]|\d+[.)])\s/.test(L[i]) || (/^\s{2,}\S/.test(L[i]) && items.length))) {
+        if (/^\s*([-*]|\d+[.)])\s/.test(L[i])) items.push(L[i].replace(/^\s*([-*]|\d+[.)])\s/, '')); else items[items.length - 1] += ' ' + L[i].trim();
+        i++;
+      }
+      out.push(`<${ord ? 'ol' : 'ul'}>` + items.map(x => `<li>${inl(x)}</li>`).join('') + `</${ord ? 'ol' : 'ul'}>`);
+      continue;
+    }
+    if (/^>/.test(l)) { const q = []; while (i < L.length && /^>/.test(L[i])) { q.push(L[i].replace(/^>\s?/, '')); i++; } out.push(`<blockquote>${inl(q.join(' '))}</blockquote>`); continue; }
+    const p = []; while (i < L.length && (p.length === 0 || !startsBlock(L[i]))) { p.push(L[i]); i++; }
+    out.push(`<p>${p.map(inl).join('<br>')}</p>`);
+  }
+  let h = out.join('\n');
+  h = h.replace(/\u0000F(\d+)\u0000/g, (m, k) => F[+k]);
+  h = h.replace(/\u0001M(\d+)\u0001/g, (m, k) => esc(M[+k]));
+  return h;
+}
+function mdi(s){ // inline, no <p>
+  const h = md(s); return h.replace(/^<p>([\s\S]*)<\/p>$/, '$1');
+}
+
+/* ---------- KaTeX and highlighting ---------- */
+function typeset(el){
+  if (window.renderMathInElement) {
+    try { renderMathInElement(el, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}], throwOnError:false, ignoredTags:['script','noscript','style','textarea','pre','code']}); } catch (e) {}
+  }
+  if (window.hljs) {
+    el.querySelectorAll('pre code').forEach(c => { if (!c.dataset.hl) { try { hljs.highlightElement(c); } catch (e) {} c.dataset.hl = 1; } });
+    el.querySelectorAll('.code[data-lang]').forEach(box => {
+      if (box.dataset.hl) return; box.dataset.hl = 1;
+      const lang = box.dataset.lang;
+      if (!hljs.getLanguage(lang)) return;
+      box.querySelectorAll('.l .t').forEach(t => { try { t.innerHTML = hljs.highlight(t.textContent, {language:lang, ignoreIllegals:true}).value; } catch (e) {} });
+    });
+  }
+}
+
+/* ---------- side navigation ---------- */
+function domTema(t){
+  const m = t.bloques.filter(b => MARCABLE.has(b.tipo));
+  const sabe = m.filter(b => S.sabe[b.id] === 'si').length;
+  const fcs = D.flashcards.filter(f => f.tema === t.id);
+  const fcd = fcs.filter(f => S.fc[f.id] && S.fc[f.id].box >= 4).length;
+  const tq = D.test.filter(q => q.tema === t.id);
+  const tqok = tq.filter(q => S.test[q.id] && S.test[q.id].ult === 1).length;
+  const pr = t.problemas.filter(p => S.prob[p.id] === 'ok').length;
+  const partes = [[sabe, m.length], [fcd, fcs.length], [tqok, tq.length], [pr, t.problemas.length]].filter(x => x[1]);
+  const tot = partes.length ? Math.round(partes.reduce((a, x) => a + x[0] / x[1], 0) / partes.length * 100) : 0;
+  return {sabe, nm:m.length, fcd, nfc:fcs.length, tqok, ntq:tq.length, pr, npr:t.problemas.length, tot};
+}
+function fcVencidas(filtro){
+  const now = Date.now();
+  return D.flashcards.filter(f => (!filtro || filtro(f)) && (!S.fc[f.id] || S.fc[f.id].due <= now));
+}
+function side(){
+  const r = ROUTE;
+  const a = (h, html) => `<a href="${h}" class="${r === h || r.startsWith(h + '/') ? 'act' : ''}">${html}</a>`;
+  let h = a('#/inicio', '🏠 Home');
+  h += '<h4>Topics</h4>';
+  D.temas.forEach(t => { const d = domTema(t); h += a('#/tema/' + t.id, `<span class="num">${t._n}</span><span>${esc(t.titulo)}</span><span class="mini" title="${d.tot}% mastered"><i style="width:${d.tot}%"></i></span>`); });
+  h += '<h4>Study guide</h4>';
+  const nLabs = D.temas.reduce((s2, t) => s2 + t.bloques.filter(b => b.tipo === 'lab' || b.tipo === 'widget').length, 0);
+  if (nLabs) h += a('#/laboratorios', `🔬 Labs<span class="num" style="margin-left:auto">${nLabs}</span>`);
+  if (D.plan.length) h += a('#/plan', '🗓️ Study plan');
+  if (D.formulario.length) h += a('#/formulario', '∑ Formula sheet');
+  if (D.flashcards.length) { const v = fcVencidas().length; h += a('#/flashcards', `🃏 Flashcards${v ? `<span class="badge">${v}</span>` : ''}`); }
+  if (D.test.length) h += a('#/test', '✅ Test');
+  if (D.vf.length) h += a('#/vf', '⚖️ True / false');
+  h += a('#/simulacro', '⏱️ Mock exam');
+  h += a('#/fallos', '🎯 My mistakes');
+  h += '<h4>More</h4>';
+  h += a('#/imprimir', '🖨️ Printable version');
+  h += a('#/progreso', '💾 Save progress');
+  $('#side').innerHTML = h;
+}
+
+/* ---------- block rendering ---------- */
+function codeBox(code, lang, hlLine){
+  const lines = String(code || '').replace(/\n$/, '').split('\n');
+  return `<div class="code" data-lang="${esc(lang || '')}">` + lines.map((x, k) => `<div class="l${hlLine === k + 1 ? ' hl' : ''}" data-ln="${k + 1}"><span class="n">${k + 1}</span><span class="t">${esc(x) || ' '}</span></div>`).join('') + '</div>';
+}
+function valHTML(v){
+  if (Array.isArray(v) && v.length && Array.isArray(v[0])) return '<table class="mat">' + v.map(r => '<tr>' + r.map(c => `<td>${esc(c === null ? '·' : c)}</td>`).join('') + '</tr>').join('') + '</table>';
+  if (Array.isArray(v)) return '<span class="arr">' + (v.length ? v.map(c => `<span>${esc(c === null ? '·' : c)}</span>`).join('') : '<span>∅</span>') + '</span>';
+  if (v && typeof v === 'object') return esc(JSON.stringify(v));
+  return esc(v);
+}
+function trazaHTML(b, k){
+  const T = b.traza, p = T.pasos[k] || {};
+  const est = Object.entries(p.estado || {}).map(([n, v]) => `<div class="var"><b>${esc(n)}</b><div>${valHTML(v)}</div></div>`).join('');
+  return `<div class="ctl"><button class="btn sm" data-act="tr" data-id="${b.id}" data-d="-1">◀ Previous</button><button class="btn sm pri" data-act="tr" data-id="${b.id}" data-d="1">Next ▶</button><button class="btn sm" data-act="tr" data-id="${b.id}" data-d="0">↺ Restart</button><span class="muted">Step ${k + 1} of ${T.pasos.length}${T.entrada ? ' · input: ' + esc(T.entrada) : ''}</span></div><div class="est">${est || '<span class="muted">—</span>'}</div>${p.nota ? `<div class="nota">${mdi(p.nota)}</div>` : ''}`;
+}
+const TRZ = {};
+function sec(titulo, body, open){ return `<div class="sec${open ? ' open' : ''}"><button class="sech" data-act="sec">${titulo}</button><div class="secb">${body}</div></div>`; }
+function bloqueHTML(b, imprimir){
+  const t = b.tipo || 'texto';
+  const lbl = TIPO_LBL[t] !== undefined ? TIPO_LBL[t] : t;
+  const marc = MARCABLE.has(t);
+  let h = `<div class="blq t-${esc(t)}${S.sabe[b.id] === 'si' ? ' dom-si' : ''}" id="b-${esc(b.id)}">`;
+  if (t !== 'texto' || b.titulo) {
+    h += `<div class="cab">${lbl ? `<span class="tipo">${esc(lbl)}${b.numero ? ' ' + esc(b.numero) : ''}</span>` : ''}${b.titulo ? `<span class="tit">${mdi(b.titulo)}</span>` : ''}<span class="meta">`;
+    if (b.peso_examen) h += `<span class="pill hot" title="Times it has come up in exams">Exam ×${esc(b.peso_examen)}</span>`;
+    if (b.demostracion && b.demostracion.se_pide_entera) h += `<span class="pill full">${esc(b.demostracion.nombre || 'Proof')} for the exam</span>`;
+    if (b.fuente) h += `<span class="fuente">${esc(b.fuente)}</span>`;
+    h += '</span></div>';
+  }
+  const cuerpo = b.enunciado || b.contenido;
+  if (b.idea) h += `<div class="idea-txt"><span class="kicker">The idea</span>${md(b.idea)}</div>`;
+  if (marc && b.enunciado) {
+    h += `<div class="enun" data-act="rev">${md(b.enunciado)}</div><div class="hint-ae">Try to state it, then click to check.</div>`;
+    if (b.contenido) h += md(b.contenido);
+  } else if (t === 'figura') {
+    h += `<div class="fig">${b.svg || b.html || ''}</div>${b.contenido ? md(b.contenido) : ''}`;
+  } else if (t === 'widget') {
+    if (b.objetivo) h += `<div class="idea-txt"><span class="kicker">What you will see</span>${md(b.objetivo)}</div>`;
+    h += `${b.contenido ? md(b.contenido) : ''}<div class="widget" data-wid="${esc(b.id)}">${b.html || ''}</div>`;
+    if (b.retos && b.retos.length) h += `<div class="kicker" style="margin-top:6px">Challenges</div><ol class="retos">${b.retos.map(r => `<li>${mdi(r.texto || r)}</li>`).join('')}</ol>`;
+    if (b.explicacion) h += sec('What is going on', md(b.explicacion), imprimir);
+  } else if (t === 'lab') {
+    if (b.objetivo) h += `<div class="idea-txt"><span class="kicker">What you will see</span>${md(b.objetivo)}</div>`;
+    if (b.contenido) h += md(b.contenido);
+    if (b.prediccion) { const pq = typeof b.prediccion === 'string' ? {pregunta:b.prediccion} : b.prediccion; h += `<div class="pred"><strong>Before touching anything, predict:</strong> ${mdi(pq.pregunta)}${pq.respuesta ? `<div class="sec"><button class="sech" data-act="sec">Check your prediction</button><div class="secb">${md(pq.respuesta)}</div></div>` : ''}</div>`; }
+    h += `<div class="lab" data-lab="${esc(b.id)}"></div>`;
+    if (b.retos && b.retos.length) h += `<div class="kicker" style="margin-top:6px">Challenges (ticked automatically when you achieve them)</div><ol class="retos" id="retos-${esc(b.id)}">${b.retos.map(r => `<li>${mdi(r.texto)}</li>`).join('')}</ol>`;
+    if (b.explicacion) h += sec('What is going on', md(b.explicacion), imprimir);
+  } else if (cuerpo) {
+    h += marc ? `<div class="enun" data-act="rev">${md(cuerpo)}</div><div class="hint-ae">Try to recall it, then click to check.</div>` : md(cuerpo);
+  }
+  if (t === 'algoritmo') {
+    if (b.pseudocodigo) h += sec('Pseudocode', codeBox(b.pseudocodigo, ''), true);
+    if (b.codigo) h += `<div class="kicker" style="margin-top:10px">Code${b.lenguaje ? ' · ' + esc(b.lenguaje) : ''}</div><div id="code-${esc(b.id)}">${codeBox(b.codigo, b.lenguaje, b.traza && b.traza.pasos[0] ? b.traza.pasos[0].linea : 0)}</div>`;
+    const info = [];
+    if (b.invariante) info.push(`<p><strong>Invariant.</strong> ${mdi(b.invariante)}</p>`);
+    if (b.correccion) info.push(`<p><strong>Correction.</strong> ${mdi(b.correccion)}</p>`);
+    if (b.complejidad) info.push(`<p><strong>Complexity.</strong> ${mdi(b.complejidad)}</p>`);
+    if (info.length) h += info.join('');
+    if (b.traza && b.traza.pasos && b.traza.pasos.length) { TRZ[b.id] = TRZ[b.id] || 0; h += `<div class="traza noprint" id="tr-${esc(b.id)}">${trazaHTML(b, TRZ[b.id])}</div>`; }
+  }
+  if (b.hipotesis && b.hipotesis.length) {
+    const lis = b.hipotesis.map((x, k) => {
+      const o = typeof x === 'string' ? {texto:x} : x;
+      const a = (o.por_que ? `<div>${mdi(o.por_que)}</div>` : '') + (o.contraejemplo ? `<div class="ce"><strong>Counterexample if dropped:</strong> ${mdi(o.contraejemplo)}</div>` : '');
+      return `<div class="hip${imprimir ? ' open' : ''}"><div>${mdi(o.texto)}</div>${a ? `<span class="q" data-act="hip">What if I drop it?</span><div class="a">${a}</div>` : ''}</div>`;
+    }).join('');
+    h += sec(`${t === 'modelo' || t === 'ley' || t === 'principio' ? 'Assumptions' : 'Hypotheses'} (${b.hipotesis.length})`, lis, imprimir);
+  }
+  if (b.demostracion) {
+    const d = b.demostracion, ps = d.pasos || [];
+    const body = (d.idea ? `<div class="idea"><strong>Idea:</strong> ${mdi(d.idea)}</div>` : '') +
+      (ps.length ? `<ol class="pasos" id="dm-${esc(b.id)}">${ps.map((p, k) => `<li class="${imprimir ? '' : 'oculto'}">${md(p)}</li>`).join('')}</ol><div class="row noprint"><button class="btn sm pri" data-act="paso" data-id="${esc(b.id)}">Next step</button><button class="btn sm" data-act="todos" data-id="${esc(b.id)}">Show all</button><span class="muted">Try to guess each step before revealing it.</span></div>` : '') +
+      (d.texto ? md(d.texto) : '');
+    h += sec((d.nombre || 'Proof') + (d.se_pide_entera ? ' · asked in full' : ''), body, imprimir);
+  }
+  [['ejemplo','Example',true],['no_ejemplo','Non-example',false],['intuicion','Why it is so',false],['error','Watch out',true]].forEach(([k, n, ab]) => { if (b[k]) h += sec(n, md(b[k]), imprimir || ab); });
+  if (marc && !imprimir) {
+    const v = S.sabe[b.id];
+    h += `<div class="domin noprint"><button class="btn sm ${v === 'si' ? 'ok sel' : ''}" data-act="sabe" data-id="${esc(b.id)}" data-v="si">✓ I know it</button><button class="btn sm ${v === 'rep' ? 'bad sel' : ''}" data-act="sabe" data-id="${esc(b.id)}" data-v="rep">↻ Review</button></div>`;
+  }
+  return h + '</div>';
+}
+
+/* ---------- concept map ---------- */
+function mapaHTML(t){
+  const ns = t.bloques.filter(b => MARCABLE.has(b.tipo));
+  const ids = new Set(ns.map(b => b.id));
+  const edges = [];
+  ns.forEach(b => (b.usa || []).forEach(u => { if (ids.has(u)) edges.push([u, b.id]); }));
+  if (!edges.length) return '';
+  const lvl = {}, vis = {};
+  const L = id => { if (lvl[id] !== undefined) return lvl[id]; if (vis[id]) return 0; vis[id] = 1; const b = BLOQ[id]; const us = (b.usa || []).filter(u => ids.has(u)); lvl[id] = us.length ? 1 + Math.max(...us.map(L)) : 0; return lvl[id]; };
+  ns.forEach(b => L(b.id));
+  const cols = {}; ns.forEach(b => { (cols[lvl[b.id]] = cols[lvl[b.id]] || []).push(b); });
+  const W = 178, H = 40, GX = 60, GY = 14, pos = {};
+  let maxR = 0;
+  Object.keys(cols).forEach(c => { cols[c].forEach((b, r) => { pos[b.id] = {x:10 + c * (W + GX), y:10 + r * (H + GY)}; }); maxR = Math.max(maxR, cols[c].length); });
+  const nc = Object.keys(cols).length, w = 20 + nc * W + (nc - 1) * GX, h = 20 + maxR * H + (maxR - 1) * GY;
+  const cut = s => { s = String(s || '').replace(/\$[^$]*\$/g, '…'); return s.length > 24 ? s.slice(0, 23) + '…' : s; };
+  let svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+  svg += '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink3);stroke:none"/></marker></defs>';
+  edges.forEach(([a, b]) => { const p = pos[a], q = pos[b]; const x1 = p.x + W, y1 = p.y + H / 2, x2 = q.x, y2 = q.y + H / 2, mx = (x1 + x2) / 2; svg += `<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2 - 2} ${y2}" marker-end="url(#ar)"/>`; });
+  ns.forEach(b => { const p = pos[b.id], k = b.tipo === 'definicion' ? 'def' : b.tipo === 'algoritmo' ? 'alg' : 'teo'; svg += `<g class="nodo k-${k}" data-act="ir" data-id="${esc(b.id)}"><rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="8"/><text x="${p.x + 10}" y="${p.y + 16}" style="font-size:10px;fill:var(--ink3)">${esc(TIPO_LBL[b.tipo])}</text><text x="${p.x + 10}" y="${p.y + 31}">${esc(cut(b.titulo || b.id))}</text><title>${esc(b.titulo || b.id)}</title></g>`; });
+  return `<div class="kicker">How the topic is built</div><div class="mapa">${svg}</svg></div>`;
+}
+
+/* ---------- labs ---------- */
+function erfA(x){ const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; }
+const MATH = {sin:Math.sin, cos:Math.cos, tan:Math.tan, asin:Math.asin, acos:Math.acos, atan:Math.atan, atan2:Math.atan2, sinh:Math.sinh, cosh:Math.cosh, tanh:Math.tanh,
+  exp:Math.exp, ln:Math.log, log:Math.log10, log2:Math.log2, sqrt:Math.sqrt, cbrt:Math.cbrt, abs:Math.abs, pow:Math.pow, min:Math.min, max:Math.max,
+  floor:Math.floor, ceil:Math.ceil, round:Math.round, sign:Math.sign, pi:Math.PI, PI:Math.PI, e:Math.E, E:Math.E,
+  fact:n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; },
+  comb:(n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; },
+  phi:x => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI), Phi:x => 0.5 * (1 + erfA(x / Math.SQRT2)),
+  clamp:(x, a, b) => Math.min(b, Math.max(a, x)), si:(c, a, b) => c ? a : b, mod:(a, b) => ((a % b) + b) % b};
+const LABCOL = {acc:'--acc', teo:'--teo', err:'--err', ej:'--ej', obs:'--obs', alg:'--alg', ink:'--ink', gris:'--ink3', def:'--def'};
+function colorCSS(c){ const v = LABCOL[c || 'acc'] || c; return v.startsWith('--') ? `var(${v})` : v; }
+function colorVar(c){ const v = LABCOL[c || 'acc'] || c; return v.startsWith('--') ? getComputedStyle(document.body).getPropertyValue(v).trim() : v; }
+function lienzo(cv, alto){ const dpr = window.devicePixelRatio || 1, w = Math.max(240, cv.clientWidth || 600); cv.width = Math.round(w * dpr); cv.height = Math.round(alto * dpr); cv.style.height = alto + 'px'; const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return {ctx, w, h:alto}; }
+function pasoEje(r, n){ const raw = r / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+function fmtN(v, d){ if (typeof v === 'string') return v; if (typeof v === 'boolean') return v ? 'yes' : 'no'; if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '—'; return (+v.toFixed(d === undefined ? 3 : d)).toString().replace('-', '−'); }
+function piTxt(k){ const m = {0:'0', 1:'π/2', 2:'π', 3:'3π/2', 4:'2π'}; if (m[Math.abs(k)] && k >= 0) return m[k]; if (k < 0 && m[-k]) return '−' + m[-k]; return k % 2 === 0 ? (k / 2) + 'π' : k + 'π/2'; }
+const LIBS = {three:'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'};
+function cargar(n){ return new Promise((res, rej) => { if (n === 'three' && window.THREE) return res(window.THREE); const s = document.createElement('script'); s.src = LIBS[n] || n; s.onload = () => res(n === 'three' ? window.THREE : true); s.onerror = () => rej(new Error('Could not load ' + n)); document.head.appendChild(s); }); }
+const LABS = [];
+window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => LABS.forEach(l => { if (l.el.isConnected) l.draw(); }), 120); });
+function deslizador(cont, p, onCambio){
+  const w = document.createElement('label'); w.className = 'sl';
+  w.innerHTML = `<span class="sl-l">${mdi(p.etiqueta || p.n)} = <b></b></span><span class="sl-r"><input type="range" min="${p.min}" max="${p.max}" step="${p.step || (p.max - p.min) / 100}" value="${p.val !== undefined ? p.val : p.min}"></span>`;
+  const inp = w.querySelector('input'), out = w.querySelector('b');
+  const upd = () => { out.textContent = fmtN(+inp.value, p.dec) + (p.unidad ? ' ' + p.unidad : ''); };
+  inp.addEventListener('input', () => { upd(); onCambio(+inp.value); });
+  upd(); cont.appendChild(w); return inp;
+}
+const KIT = {color:colorVar, lienzo, MATH, fmt:fmtN, cargar, deslizador};
+
+function crearLab(el, b){
+  const params = b.params || [];
+  S.labs[b.id] = S.labs[b.id] || {};
+  const P = {}; params.forEach(p => { P[p.n] = p.val !== undefined ? p.val : (p.tipo === 'opciones' ? (p.opciones[0] || {}).valor : p.min); });
+  const defs = b.defs || {}, defN = Object.keys(defs), baseN = Object.keys(MATH), parN = params.map(p => p.n);
+  const names = [...baseN, ...parN, ...defN, 'd', 'd2', 'x', 'y', 't'];
+  const cache = {}, avisado = {}, D = {};
+  const dd = (f, x, h) => { h = h || 1e-4; return (f(x + h) - f(x - h)) / (2 * h); };
+  const dd2 = (f, x, h) => { h = h || 1e-3; return (f(x + h) - 2 * f(x) + f(x - h)) / (h * h); };
+  const baseV = baseN.map(k => MATH[k]);
+  let PV = [];
+  function comp(expr){ const k = String(expr); if (cache[k]) return cache[k]; let fn; try { fn = new Function(...names, '"use strict";return (' + k.replace(/\^/g, '**') + ');'); } catch (e) { console.error(`Laboratorio ${b.id}: invalid expression «${k}»: ${e.message}`); fn = () => NaN; } return (cache[k] = fn); }
+  function ev(expr, x, y, t){
+    if (typeof expr === 'number' || typeof expr === 'boolean') return expr;
+    if (expr === undefined || expr === null || expr === '') return NaN;
+    try { return comp(expr)(...baseV, ...PV, ...defN.map(k => D[k]), dd, dd2, x || 0, y || 0, t || 0); }
+    catch (e) { if (!avisado[expr]) { avisado[expr] = 1; console.error(`Laboratorio ${b.id}: error al evaluar «${expr}»: ${e.message}`); } return NaN; }
+  }
+  defN.forEach(k => { D[k] = (x, y, t) => ev(defs[k], x, y, t); });
+  const vista = b.vista || {};
+  const paneles = (b.paneles || [Object.assign({}, b, {titulo: undefined})]).map(p => Object.assign({xmin:-5, xmax:5, ymin:-5, ymax:5, alto:320}, vista, p.vista || {}, p));
+  const clics = paneles.map(() => []);
+  const ctl = document.createElement('div'); ctl.className = 'lab-ctl';
+  const vis = document.createElement('div'); vis.className = 'lab-vis';
+  el.innerHTML = ''; el.appendChild(ctl); el.appendChild(vis);
+  const inputs = {}, playing = {}, segs = {}, cajas = {};
+  params.forEach(p => {
+    if (p.tipo === 'opciones') {
+      const w = document.createElement('div'); w.className = 'seg-w';
+      w.innerHTML = `${p.etiqueta ? `<div class="seg-l">${mdi(p.etiqueta)}</div>` : ''}<div class="seg">${(p.opciones || []).map(o => `<button type="button" data-v="${o.valor}">${mdi(o.etiqueta)}</button>`).join('')}</div>`;
+      w.addEventListener('click', e => { const bt = e.target.closest('button[data-v]'); if (!bt) return; ponerParam(p.n, +bt.dataset.v); });
+      ctl.appendChild(w); segs[p.n] = w; cajas[p.n] = w;
+      return;
+    }
+    const inp = deslizador(ctl, p, v => { P[p.n] = v; draw(); });
+    inputs[p.n] = inp; cajas[p.n] = inp.closest('label');
+    if (p.animar) {
+      const bt = document.createElement('button'); bt.className = 'btn sm'; bt.textContent = '▶'; bt.title = 'Animar';
+      inp.parentElement.appendChild(bt);
+      bt.addEventListener('click', () => {
+        if (playing[p.n]) { clearInterval(playing[p.n]); playing[p.n] = null; bt.textContent = '▶'; return; }
+        let dir = 1; const st = p.step || (p.max - p.min) / 100;
+        bt.textContent = '❚❚';
+        playing[p.n] = setInterval(() => {
+          if (!el.isConnected) { clearInterval(playing[p.n]); return; }
+          let v = P[p.n] + dir * st; if (p.animar === 'ciclo') { if (v > p.max) v = p.min; } else { if (v > p.max) { v = p.max; dir = -1; } if (v < p.min) { v = p.min; dir = 1; } }
+          ponerParam(p.n, v);
+        }, p.velocidad || 60);
+      });
+    }
+  });
+  function ponerParam(n, v){ const p = params.find(q => q.n === n); if (!p) return;
+    if (p.tipo === 'opciones') { P[n] = v; draw(); return; }
+    const st = p.step || 0; if (st) v = Math.round((v - p.min) / st) * st + p.min; v = Math.min(p.max, Math.max(p.min, v)); P[n] = v; const inp = inputs[n]; if (inp) { inp.value = v; inp.dispatchEvent(new Event('input')); } else draw(); }
+  if ((b.presets || []).length) {
+    const pr = document.createElement('div'); pr.className = 'presets';
+    pr.innerHTML = b.presets.map((q, i) => `<button class="btn sm" data-pre="${i}">${mdi(q.nombre)}</button>`).join('');
+    pr.addEventListener('click', e => { const bt = e.target.closest('[data-pre]'); if (!bt) return; const q = b.presets[+bt.dataset.pre]; Object.entries(q.valores || {}).forEach(([n, v]) => { P[n] = v; if (inputs[n]) { inputs[n].value = v; inputs[n].dispatchEvent(new Event('input')); } }); draw(); });
+    ctl.appendChild(pr);
+  }
+  let lecV = [];
+  if ((b.lecturas || []).length) {
+    const lc = document.createElement('div'); lc.className = 'lecturas';
+    lc.innerHTML = b.lecturas.map(r => `<div><span>${mdi(r.etiqueta)}</span> = <b></b>${r.unidad ? ' <span class="uni">' + mdi(r.unidad) + '</span>' : ''}</div>`).join('');
+    ctl.appendChild(lc); lecV = [...lc.querySelectorAll('b')];
+  }
+  paneles.forEach((p, i) => {
+    if (p.titulo) vis.insertAdjacentHTML('beforeend', `<div class="pan-tit">${mdi(p.titulo)}</div>`);
+    const ley = (p.curvas || []).filter(c => c.etiqueta);
+    if (ley.length) vis.insertAdjacentHTML('beforeend', `<div class="leyenda">${ley.map(c => `<span><i style="background:${colorCSS(c.ref ? 'gris' : c.color)}"></i>${mdi(c.etiqueta)}</span>`).join('')}</div>`);
+    const cv = document.createElement('canvas'); cv.dataset.pan = i; vis.appendChild(cv);
+    if (p.arrastrar || (p.campo && p.campo.clic !== false)) {
+      let down = false;
+      const xy = ev2 => { const r = cv.getBoundingClientRect(); const [xmin, xmax, ymin, ymax] = rango(p, r.width, r.height); return [xmin + (ev2.clientX - r.left) / r.width * (xmax - xmin), ymax - (ev2.clientY - r.top) / r.height * (ymax - ymin)]; };
+      cv.addEventListener('pointerdown', e => { const [x, y] = xy(e); if (p.arrastrar) { down = true; cv.setPointerCapture(e.pointerId); ponerParam(p.arrastrar, p.arrastrarEje === 'y' ? y : x); } else { clics[i].push([x, y]); if (clics[i].length > 12) clics[i].shift(); draw(); } });
+      cv.addEventListener('pointermove', e => { if (!down) return; const [x, y] = xy(e); ponerParam(p.arrastrar, p.arrastrarEje === 'y' ? y : x); });
+      cv.addEventListener('pointerup', () => { down = false; });
+      cv.style.cursor = p.arrastrar ? 'ew-resize' : 'crosshair';
+      if (p.campo && !p.arrastrar) vis.insertAdjacentHTML('beforeend', '<div class="muted" style="margin:-4px 0 8px">Click on the plane to draw the solution through that point.</div>');
+      if (p.arrastrar) vis.insertAdjacentHTML('beforeend', `<div class="muted" style="margin:-4px 0 8px">Drag on the graph to move ${mdi((params.find(q => q.n === p.arrastrar) || {}).etiqueta || p.arrastrar)}.</div>`);
+    }
+  });
+  const retosEl = el.parentElement ? el.parentElement.querySelector('#retos-' + CSS.escape(b.id)) : null;
+  function num(v){ return typeof v === 'string' ? ev(v) : v; }
+  function rango(p, w, h){ let xmin = num(p.xmin), xmax = num(p.xmax), ymin = num(p.ymin), ymax = num(p.ymax);
+    if (p.igual) { const sc = Math.max((xmax - xmin) / w, (ymax - ymin) / h), cx = (xmin + xmax) / 2, cy = (ymin + ymax) / 2; xmin = cx - sc * w / 2; xmax = cx + sc * w / 2; ymin = cy - sc * h / 2; ymax = cy + sc * h / 2; }
+    return [xmin, xmax, ymin, ymax]; }
+
+  function dibujaPanel(cv, p, i){
+    const {ctx, w, h} = lienzo(cv, num(p.alto) || 320);
+    const [xmin, xmax, ymin, ymax] = rango(p, w, h);
+    const X = x => (x - xmin) / (xmax - xmin) * w, Y = y => h - (y - ymin) / (ymax - ymin) * h;
+    const cs = getComputedStyle(document.body), gris = cs.getPropertyValue('--ink3').trim(), linea = cs.getPropertyValue('--line').trim();
+    ctx.fillStyle = cs.getPropertyValue('--panel').trim(); ctx.fillRect(0, 0, w, h);
+    ctx.font = '11px ' + cs.getPropertyValue('--font'); ctx.lineWidth = 1;
+    const sx = p.xpi ? Math.PI / 2 : pasoEje(xmax - xmin, Math.max(4, w / 70)), sy = pasoEje(ymax - ymin, Math.max(3, h / 55));
+    const y0 = Math.min(h - 4, Math.max(12, Y(0))), x0 = Math.min(w - 30, Math.max(3, X(0)));
+    if (p.rejilla !== false) {
+      ctx.strokeStyle = linea;
+      for (let x = Math.ceil(xmin / sx) * sx; x <= xmax + 1e-9; x += sx) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), h); ctx.stroke(); }
+      for (let y = Math.ceil(ymin / sy) * sy; y <= ymax + 1e-9; y += sy) { ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(w, Y(y)); ctx.stroke(); }
+    }
+    if (p.ejes !== false) {
+      ctx.strokeStyle = gris; ctx.lineWidth = 1.3;
+      if (ymin <= 0 && ymax >= 0) { ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(w, Y(0)); ctx.stroke(); }
+      if (xmin <= 0 && xmax >= 0) { ctx.beginPath(); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), h); ctx.stroke(); }
+      ctx.fillStyle = gris; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (let x = Math.ceil(xmin / sx) * sx; x <= xmax + 1e-9; x += sx) { if (Math.abs(x) < sx / 1000) continue; ctx.fillText(p.xpi ? piTxt(Math.round(x / sx)) : fmtN(x, 3), X(x), Math.min(h - 13, y0 + 3)); }
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      for (let y = Math.ceil(ymin / sy) * sy; y <= ymax + 1e-9; y += sy) { if (Math.abs(y) < sy / 1000) continue; ctx.fillText(fmtN(y, 3), x0 + 4, Y(y)); }
+      if (p.etiquetaX) { ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText(p.etiquetaX, w - 4, y0 - 3); }
+      if (p.etiquetaY) { ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(p.etiquetaY, x0 + 4, 3); }
+    }
+    const col = c => colorVar(c);
+    const trazo = (c, ancho, disc) => { ctx.strokeStyle = col(c); ctx.lineWidth = ancho || 2.2; ctx.setLineDash(disc ? [6, 4] : []); };
+    // areas
+    (p.areas || []).forEach(a => {
+      const f = x => ev(a.f, x), g = a.g ? (x => ev(a.g, x)) : (() => 0);
+      let A = num(a.desde), B = num(a.hasta); if (!isFinite(A)) A = xmin; if (!isFinite(B)) B = xmax; A = Math.max(A, xmin); B = Math.min(B, xmax); if (B <= A) return;
+      ctx.fillStyle = col(a.color || 'acc'); ctx.globalAlpha = a.opacidad || 0.22; ctx.beginPath();
+      const n = 200; for (let k = 0; k <= n; k++) { const x = A + (B - A) * k / n; const y = f(x); k ? ctx.lineTo(X(x), Y(isFinite(y) ? y : 0)) : ctx.moveTo(X(x), Y(isFinite(y) ? y : 0)); }
+      for (let k = n; k >= 0; k--) { const x = A + (B - A) * k / n; ctx.lineTo(X(x), Y(g(x))); }
+      ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    });
+    (p.riemann || []).forEach(r => {
+      const A = num(r.desde), B = num(r.hasta), n = Math.max(1, Math.round(num(r.n))), dx = (B - A) / n;
+      for (let k = 0; k < n; k++) { const xa = A + k * dx, xm = r.modo === 'izq' ? xa : r.modo === 'der' ? xa + dx : xa + dx / 2; const y = ev(r.f, xm); if (!isFinite(y)) continue;
+        ctx.fillStyle = col(r.color || 'obs'); ctx.globalAlpha = 0.25; ctx.fillRect(X(xa), Math.min(Y(0), Y(y)), X(xa + dx) - X(xa), Math.abs(Y(y) - Y(0))); ctx.globalAlpha = 0.8; ctx.strokeStyle = col(r.color || 'obs'); ctx.lineWidth = 1; ctx.strokeRect(X(xa), Math.min(Y(0), Y(y)), X(xa + dx) - X(xa), Math.abs(Y(y) - Y(0))); ctx.globalAlpha = 1; }
+    });
+    // contour lines (marching squares)
+    (p.nivel ? [].concat(p.nivel) : []).forEach(nv => {
+      const nx = nv.res || 110, ny = Math.round(nx * h / w), V = [];
+      for (let j = 0; j <= ny; j++) { V.push([]); for (let k = 0; k <= nx; k++) V[j].push(ev(nv.f, xmin + (xmax - xmin) * k / nx, ymin + (ymax - ymin) * j / ny)); }
+      let levels = nv.niveles ? nv.niveles.map(num) : null;
+      if (!levels) { let lo = Infinity, hi = -Infinity; V.forEach(r => r.forEach(v => { if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } })); const n = nv.n || 12; levels = []; for (let k = 1; k <= n; k++) levels.push(lo + (hi - lo) * k / (n + 1)); }
+      trazo(nv.color || 'teo', nv.ancho || 1.4, nv.discontinua);
+      const px = k => X(xmin + (xmax - xmin) * k / nx), py = j => Y(ymin + (ymax - ymin) * j / ny);
+      levels.forEach(c => {
+        ctx.beginPath();
+        for (let j = 0; j < ny; j++) for (let k = 0; k < nx; k++) {
+          const q = [[k, j, V[j][k]], [k + 1, j, V[j][k + 1]], [k + 1, j + 1, V[j + 1][k + 1]], [k, j + 1, V[j + 1][k]]];
+          const pts = [];
+          for (let e = 0; e < 4; e++) { const a = q[e], bb = q[(e + 1) % 4]; if (!isFinite(a[2]) || !isFinite(bb[2])) continue; if ((a[2] - c) * (bb[2] - c) < 0) { const tt = (c - a[2]) / (bb[2] - a[2]); pts.push([px(a[0] + (bb[0] - a[0]) * tt), py(a[1] + (bb[1] - a[1]) * tt)]); } }
+          if (pts.length >= 2) { ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); }
+          if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); }
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    });
+    // direction / vector field
+    if (p.campo) {
+      const c = p.campo, nxc = c.densidad || 22, nyc = Math.max(6, Math.round(nxc * h / w)), cw = w / nxc, ch = h / nyc, L = Math.min(cw, ch) * 0.38;
+      const vec = (x, y) => c.pendiente !== undefined ? [1, ev(c.pendiente, x, y)] : [ev(c.dx, x, y), ev(c.dy, x, y)];
+      ctx.strokeStyle = gris; ctx.lineWidth = 1.1; ctx.setLineDash([]);
+      for (let a = 0; a < nxc; a++) for (let bq = 0; bq < nyc; bq++) {
+        const px = (a + 0.5) * cw, py = (bq + 0.5) * ch, x = xmin + px / w * (xmax - xmin), y = ymax - py / h * (ymax - ymin);
+        let [vx, vy] = vec(x, y); if (!isFinite(vx) || !isFinite(vy)) continue;
+        const sxp = vx * w / (xmax - xmin), syp = -vy * h / (ymax - ymin), m = Math.hypot(sxp, syp); if (m < 1e-12) { ctx.fillStyle = gris; ctx.fillRect(px - 1, py - 1, 2, 2); continue; }
+        const ux = sxp / m * L, uy = syp / m * L;
+        ctx.beginPath(); ctx.moveTo(px - ux, py - uy); ctx.lineTo(px + ux, py + uy); ctx.stroke();
+        if (c.pendiente === undefined) { ctx.beginPath(); ctx.moveTo(px + ux, py + uy); ctx.lineTo(px + ux - (ux * 0.45 - uy * 0.3), py + uy - (uy * 0.45 + ux * 0.3)); ctx.stroke(); }
+      }
+      const ini = (c.trayectorias || []).map(q => [num(q[0]), num(q[1])]).concat(clics[i]);
+      ini.forEach((q, qi) => {
+        trazo(c.color || 'acc', 2.2, false);
+        [1, -1].forEach(dir => {
+          let [x, y] = q; ctx.beginPath(); ctx.moveTo(X(x), Y(y));
+          for (let s = 0; s < 1500; s++) {
+            const f = (xx, yy) => { const [a1, b1] = vec(xx, yy); const kx = w / (xmax - xmin), ky = h / (ymax - ymin); if (c.pendiente !== undefined) { const m = Math.hypot(kx, b1 * ky) || 1; return [2 / m, 2 * b1 / m]; } const m = Math.hypot(a1 * kx, b1 * ky); if (!m) return [0, 0]; return [2 * a1 / m, 2 * b1 / m]; };
+            const k1 = f(x, y), k2 = f(x + dir * k1[0] / 2, y + dir * k1[1] / 2), k3 = f(x + dir * k2[0] / 2, y + dir * k2[1] / 2), k4 = f(x + dir * k3[0], y + dir * k3[1]);
+            const nx2 = x + dir * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]) / 6, ny2 = y + dir * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) / 6;
+            if (!isFinite(nx2) || !isFinite(ny2) || nx2 < xmin - (xmax - xmin) || nx2 > xmax + (xmax - xmin) || ny2 < ymin - (ymax - ymin) || ny2 > ymax + (ymax - ymin)) break;
+            if (Math.hypot(nx2 - x, ny2 - y) < 1e-9) break;
+            x = nx2; y = ny2; ctx.lineTo(X(x), Y(y));
+          }
+          ctx.stroke();
+        });
+        ctx.fillStyle = col(c.color || 'acc'); ctx.beginPath(); ctx.arc(X(q[0]), Y(q[1]), 3.5, 0, 7); ctx.fill();
+      });
+    }
+    // curves y = f(x)
+    (p.curvas || []).forEach(c => {
+      trazo(c.ref ? 'gris' : (c.color || 'acc'), c.ancho || (c.ref ? 1.6 : 2.4), c.ref || c.discontinua);
+      const n = Math.max(500, Math.round(w * 1.5)); let prev = null; ctx.beginPath();
+      const A = c.desde !== undefined ? Math.max(xmin, num(c.desde)) : xmin, B = c.hasta !== undefined ? Math.min(xmax, num(c.hasta)) : xmax;
+      for (let k = 0; k <= n; k++) { const x = A + (B - A) * k / n, y = ev(c.f, x), py = Y(y);
+        if (!isFinite(y) || Math.abs(py) > h * 20) { prev = null; continue; }
+        if (prev !== null && Math.abs(py - prev) > h * 1.5) { ctx.moveTo(X(x), py); } else if (prev === null) ctx.moveTo(X(x), py); else ctx.lineTo(X(x), py); prev = py; }
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+    (p.parametricas || []).forEach(c => {
+      trazo(c.color || 'acc', c.ancho, c.discontinua);
+      const t0 = num((c.t || [0, 2 * Math.PI])[0]), t1 = num((c.t || [0, 2 * Math.PI])[1]), n = c.n || 600; ctx.beginPath(); let ok = false;
+      for (let k = 0; k <= n; k++) { const t = t0 + (t1 - t0) * k / n, x = ev(c.x, 0, 0, t), y = ev(c.y, 0, 0, t); if (!isFinite(x) || !isFinite(y)) { ok = false; continue; } ok ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); ok = true; }
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+    (p.tangentes || []).forEach(tg => {
+      const f = D[tg.f] || (x => ev(tg.f, x)), xa = num(tg.x0), ya = f(xa), m = dd(f, xa);
+      if (!isFinite(ya) || !isFinite(m)) return;
+      trazo(tg.color || 'err', tg.ancho || 2, tg.discontinua);
+      const L2 = tg.largo ? num(tg.largo) / 2 : (xmax - xmin);
+      ctx.beginPath(); ctx.moveTo(X(xa - L2), Y(ya - m * L2)); ctx.lineTo(X(xa + L2), Y(ya + m * L2)); ctx.stroke(); ctx.setLineDash([]);
+      if (tg.etiqueta !== false) { ctx.fillStyle = col(tg.color || 'err'); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = '600 12px ' + cs.getPropertyValue('--font'); ctx.fillText('pendiente = ' + fmtN(m, 2), Math.min(w - 110, X(xa) + 8), Math.max(14, Y(ya) - 8)); }
+    });
+    (p.poligonos || []).forEach(pg => {
+      const pts = (pg.puntos || []).map(q => [num(q[0]), num(q[1])]); if (pts.length < 2 || !pts.every(q => isFinite(q[0]) && isFinite(q[1]))) return;
+      ctx.beginPath(); pts.forEach((q, k) => k ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); if (pg.cerrado !== false) ctx.closePath();
+      if (pg.relleno !== false && pg.cerrado !== false) { ctx.globalAlpha = pg.opacidad !== undefined ? pg.opacidad : 0.25; ctx.fillStyle = col(pg.color || 'acc'); ctx.fill(); ctx.globalAlpha = 1; }
+      trazo(pg.color || 'acc', pg.ancho || 2, pg.discontinua); ctx.stroke(); ctx.setLineDash([]);
+    });
+    (p.circulos || []).forEach(cc => {
+      const cx = num(cc.x), cy = num(cc.y), r = num(cc.r); if (![cx, cy, r].every(isFinite) || r <= 0) return;
+      const rx = Math.abs(X(cx + r) - X(cx)), ry = Math.abs(Y(cy + r) - Y(cy));
+      ctx.beginPath(); ctx.ellipse(X(cx), Y(cy), rx, ry, 0, 0, 2 * Math.PI);
+      if (cc.relleno) { ctx.globalAlpha = cc.opacidad !== undefined ? cc.opacidad : 0.25; ctx.fillStyle = col(cc.color || 'acc'); ctx.fill(); ctx.globalAlpha = 1; }
+      trazo(cc.color || 'acc', cc.ancho || 2, cc.discontinua); ctx.stroke(); ctx.setLineDash([]);
+      if (cc.etiqueta) { ctx.fillStyle = col(cc.color || 'acc'); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(String(cc.etiqueta).replace(/\{([^}]+)\}/g, (m, e2) => fmtN(ev(e2), 2)), X(cx), Y(cy) - ry - 3); }
+    });
+    (p.muelles || []).forEach(mu => {
+      const x1 = num(mu.x1), y1 = num(mu.y1), x2 = num(mu.x2), y2 = num(mu.y2); if (![x1, y1, x2, y2].every(isFinite)) return;
+      const A = [X(x1), Y(y1)], B = [X(x2), Y(y2)], L = Math.hypot(B[0] - A[0], B[1] - A[1]); if (L < 1) return;
+      const ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, n = mu.espiras || 8, amp = mu.ancho_px || 9, ext = Math.min(12, L * 0.12);
+      trazo(mu.color || 'ink', mu.grosor || 2); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(A[0] + ux * ext, A[1] + uy * ext);
+      for (let k = 1; k <= 2 * n; k++) { const s2 = ext + (L - 2 * ext) * (k - 0.5) / (2 * n), sg2 = k % 2 ? 1 : -1; ctx.lineTo(A[0] + ux * s2 - uy * amp * sg2, A[1] + uy * s2 + ux * amp * sg2); }
+      ctx.lineTo(B[0] - ux * ext, B[1] - uy * ext); ctx.lineTo(B[0], B[1]); ctx.stroke();
+    });
+    (p.segmentos || []).forEach(sg => {
+      const a = [num(sg.x1), num(sg.y1)], bq = [num(sg.x2), num(sg.y2)]; if (![...a, ...bq].every(isFinite)) return;
+      trazo(sg.color || 'ink', sg.ancho || 2, sg.discontinua);
+      ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(bq[0]), Y(bq[1])); ctx.stroke(); ctx.setLineDash([]);
+      if (sg.flecha) { const ang = Math.atan2(Y(bq[1]) - Y(a[1]), X(bq[0]) - X(a[0])), L3 = 10; ctx.fillStyle = col(sg.color || 'ink'); ctx.beginPath(); ctx.moveTo(X(bq[0]), Y(bq[1])); ctx.lineTo(X(bq[0]) - L3 * Math.cos(ang - 0.4), Y(bq[1]) - L3 * Math.sin(ang - 0.4)); ctx.lineTo(X(bq[0]) - L3 * Math.cos(ang + 0.4), Y(bq[1]) - L3 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill(); }
+      if (sg.etiqueta) { ctx.fillStyle = col(sg.color || 'ink'); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(sg.etiqueta, X(bq[0]) + 5, Y(bq[1]) - 3); }
+    });
+    (p.marcas || []).forEach(mk => {
+      const f = D[mk.f] || (x => ev(mk.f, x)), n = 900, xs = [];
+      for (let k = 0; k <= n; k++) xs.push(xmin + (xmax - xmin) * (k + 0.3183) / (n + 1));
+      const raiz = (g, a, bb) => { let ga = g(a); for (let it = 0; it < 50; it++) { const m = (a + bb) / 2, gm = g(m); if (!isFinite(gm)) return null; if (ga * gm <= 0) bb = m; else { a = m; ga = gm; } } return (a + bb) / 2; };
+      const busca = (g, tipo) => { const out = []; let prevV = g(xs[0]); for (let k = 1; k <= n; k++) { const v = g(xs[k]); if (isFinite(v) && isFinite(prevV) && prevV * v < 0 && Math.abs(v - prevV) < 1e3) { const r = raiz(g, xs[k - 1], xs[k]); if (r !== null && isFinite(f(r))) out.push([r, tipo(r)]); } prevV = v; } return out; };
+      const marcas = [];
+      if (mk.extremos) busca(x => dd(f, x), r => dd2(f, r) < 0 ? 'max' : 'min').forEach(q => marcas.push(q));
+      if (mk.inflexion) busca(x => dd2(f, x), () => 'inflection').forEach(q => marcas.push(q));
+      if (mk.ceros) busca(f, () => 'cero').forEach(q => marcas.push(q));
+      marcas.forEach(([x, tipo]) => {
+        const y = f(x), c = tipo === 'max' ? 'err' : tipo === 'min' ? 'ej' : tipo === 'inflection' ? 'teo' : 'gris';
+        ctx.fillStyle = col(c); ctx.beginPath(); ctx.arc(X(x), Y(y), 5, 0, 7); ctx.fill();
+        ctx.font = '600 11px ' + cs.getPropertyValue('--font'); ctx.textAlign = 'center'; ctx.textBaseline = tipo === 'min' ? 'top' : 'bottom';
+        ctx.fillText(tipo, X(x), Y(y) + (tipo === 'min' ? 8 : -8));
+      });
+    });
+    if (p.cursor !== undefined) { const xc = num(p.cursor); if (isFinite(xc)) { ctx.strokeStyle = gris; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(xc), 0); ctx.lineTo(X(xc), h); ctx.stroke(); ctx.setLineDash([]); } }
+    (p.puntos || []).forEach(pt => {
+      const x = num(pt.x), y = num(pt.y); if (!isFinite(x) || !isFinite(y)) return;
+      ctx.fillStyle = col(pt.color || 'err'); ctx.beginPath(); ctx.arc(X(x), Y(y), pt.radio || 5.5, 0, 7); ctx.fill();
+      if (pt.etiqueta) { ctx.font = '600 12px ' + cs.getPropertyValue('--font'); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(pt.etiqueta.replace(/\{([^}]+)\}/g, (m, e2) => fmtN(ev(e2), 2)), X(x) + 8, Y(y) - 6); }
+    });
+    (p.textos || []).forEach(tx => {
+      const x = num(tx.x), y = num(tx.y); if (!isFinite(x) || !isFinite(y)) return;
+      ctx.fillStyle = col(tx.color || 'ink'); ctx.font = (tx.negrita ? '600 ' : '') + (tx.tam || 13) + 'px ' + cs.getPropertyValue('--font'); ctx.textAlign = tx.alinear || 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(tx.t).replace(/\{([^}]+)\}/g, (m, e2) => fmtN(ev(e2), 2)), X(x), Y(y));
+    });
+  }
+  function draw(){
+    PV = parN.map(n => P[n]);
+    Object.entries(segs).forEach(([n, w]) => w.querySelectorAll('button').forEach(bt => bt.classList.toggle('on', +bt.dataset.v === P[n])));
+    params.forEach(p => { if (p.visible !== undefined && cajas[p.n]) cajas[p.n].style.display = ev(p.visible) ? '' : 'none'; });
+    paneles.forEach((p, i) => { try { dibujaPanel(vis.querySelector(`canvas[data-pan="${i}"]`), p, i); } catch (e) { console.error(`Laboratorio ${b.id}: ${e.message}`); } });
+    (b.lecturas || []).forEach((r, k) => { if (lecV[k]) lecV[k].textContent = fmtN(ev(r.expr), r.dec); });
+    if (retosEl) (b.retos || []).forEach((r, k) => {
+      const ok = !!ev(r.cond); const li = retosEl.children[k]; if (!li) return;
+      li.classList.toggle('ok', ok);
+      S.labs[b.id].r = S.labs[b.id].r || {};
+      if (ok && !S.labs[b.id].r[k]) { S.labs[b.id].r[k] = 1; save(); }
+      li.classList.toggle('hecho', !!S.labs[b.id].r[k]);
+    });
+  }
+  draw();
+  LABS.push({el, draw});
+}
+function runLabs(m){
+  m.querySelectorAll('.lab[data-lab]').forEach(el => { const b = BLOQ[el.dataset.lab]; if (!b) return; try { crearLab(el, b); } catch (e) { console.error(`Laboratorio ${b.id}: ${e.message}`); el.innerHTML = `<p class="muted">Lab error: ${esc(e.message)}</p>`; } });
+}
+
+/* ---------- views ---------- */
+function vInicio(){
+  const ex = D.examen;
+  let dias = '';
+  if (ex.fecha) { const d = Math.ceil((new Date(ex.fecha + 'T00:00:00').getTime() - hoy()) / DIA); dias = d >= 0 ? `<div class="stat"><b>${d}</b><span>days to the exam (${esc(ex.fecha)})</span></div>` : ''; }
+  const tot = D.temas.map(domTema);
+  const g = tot.length ? Math.round(tot.reduce((a, x) => a + x.tot, 0) / tot.length) : 0;
+  const venc = fcVencidas().length;
+  const nb = D.temas.reduce((a, t) => a + t.bloques.filter(b => MARCABLE.has(b.tipo)).length, 0);
+  const np = D.temas.reduce((a, t) => a + t.problemas.length + t.ejercicios_resueltos.length, 0);
+  let h = `<div class="kicker">${esc(D.curso || '')}</div><h1>${esc(D.asignatura)}</h1>${D.descripcion ? `<p class="sub">${mdi(D.descripcion)}</p>` : ''}`;
+  h += `<div class="grid">${dias}<div class="stat"><b>${g}%</b><span>overall mastery</span></div><div class="stat"><b>${venc}</b><span>flashcards due today</span></div><div class="stat"><b>${nb}</b><span>results and definitions</span></div><div class="stat"><b>${np}</b><span>exercises and problems</span></div><div class="stat"><b>${D.test.length + D.vf.length}</b><span>test questions</span></div></div>`;
+  if (ex.formato || ex.material) h += `<div class="card"><div class="kicker">The exam</div>${ex.formato ? md(ex.formato) : ''}${ex.material ? `<p><strong>Allowed materials:</strong> ${mdi(ex.material)}</p>` : ''}</div>`;
+  h += `<div class="row" style="margin:18px 0">${venc ? `<a class="btn pri" href="#/flashcards">Review ${venc} flashcards</a>` : ''}${D.test.length ? '<a class="btn" href="#/test">Take a test</a>' : ''}<a class="btn" href="#/simulacro">Mock exam</a></div>`;
+  h += '<h2>Topics</h2>';
+  D.temas.forEach((t, k) => {
+    const d = tot[k];
+    h += `<div class="card"><div class="row" style="justify-content:space-between"><a href="#/tema/${t.id}" style="font-weight:650;font-size:17px">${t._n}. ${esc(t.titulo)}</a><span class="muted">${d.tot}% mastered</span></div><div class="prog"><i style="width:${d.tot}%"></i></div>${t.resumen ? `<div style="font-size:14.5px;color:var(--ink2)">${mdi(t.resumen)}</div>` : ''}<div class="row muted" style="margin-top:8px">${d.nm ? `<span>Theory ${d.sabe}/${d.nm}</span>` : ''}${d.nfc ? `<span>· Flashcards ${d.fcd}/${d.nfc}</span>` : ''}${d.ntq ? `<span>· Test ${d.tqok}/${d.ntq}</span>` : ''}${d.npr ? `<span>· Problems ${d.pr}/${d.npr}</span>` : ''}</div></div>`;
+  });
+  return h;
+}
+function vTema(id, tab, foco){
+  const t = TEMA[id]; if (!t) return vInicio();
+  tab = tab || 'teoria';
+  const tq = D.test.filter(q => q.tema === id).length, fc = D.flashcards.filter(f => f.tema === id).length;
+  const nlab = t.bloques.filter(b => b.tipo === 'lab' || b.tipo === 'widget').length;
+  const tabs = [['teoria','Theory',t.bloques.length],['labs','Labs',nlab],['resueltos','Worked examples',t.ejercicios_resueltos.length],['problemas','Problems',t.problemas.length],['preguntas','Questions',t.preguntas.length]];
+  let h = `<div class="kicker">Topic ${t._n}</div><h1>${esc(t.titulo)}</h1>${t.resumen ? `<p class="sub">${mdi(t.resumen)}</p>` : ''}`;
+  h += '<div class="tabs">' + tabs.filter(x => x[2] || x[0] === 'teoria').map(([k, n, c]) => `<a href="#/tema/${id}/${k}" class="${tab === k ? 'act' : ''}">${n}<span class="c">${c}</span></a>`).join('') +
+    (tq ? `<a href="#/test/tema/${id}">Topic test<span class="c">${tq}</span></a>` : '') + (fc ? `<a href="#/flashcards/tema/${id}">Flashcards<span class="c">${fc}</span></a>` : '') + '</div>';
+  if (tab === 'teoria') {
+    if (t.objetivos.length) h += `<div class="card"><div class="kicker">By the end of this topic you should be able to</div><ul>${t.objetivos.map(o => `<li>${mdi(o)}</li>`).join('')}</ul></div>`;
+    h += mapaHTML(t);
+    h += t.bloques.map(b => bloqueHTML(b)).join('') || '<p class="vacio">No content yet.</p>';
+    const i = D.temas.indexOf(t);
+    h += `<div class="row" style="margin-top:28px;justify-content:space-between">${i > 0 ? `<a class="btn" href="#/tema/${D.temas[i - 1].id}">← ${esc(D.temas[i - 1].titulo)}</a>` : '<span></span>'}${i < D.temas.length - 1 ? `<a class="btn" href="#/tema/${D.temas[i + 1].id}">${esc(D.temas[i + 1].titulo)} →</a>` : ''}</div>`;
+  } else if (tab === 'labs') {
+    h += '<p class="muted">Move the controls and watch what changes. Predict first, then check, and finally try the challenges.</p>';
+    h += t.bloques.filter(b => b.tipo === 'lab' || b.tipo === 'widget').map(b => bloqueHTML(b)).join('') || '<p class="vacio">This topic has no labs yet.</p>';
+  } else if (tab === 'resueltos') {
+    h += '<p class="muted">Read the statement, try to set it up, and reveal the solution step by step.</p>';
+    h += t.ejercicios_resueltos.map(e => resueltoHTML(e)).join('');
+  } else if (tab === 'problemas') {
+    h += problemasHTML(t);
+  } else if (tab === 'preguntas') {
+    h += '<p class="muted">Write your answer before looking at the model answer, and mark yourself honestly.</p>';
+    h += t.preguntas.map(p => preguntaHTML(p)).join('');
+  }
+  return h;
+}
+function resueltoHTML(e, imprimir){
+  const ps = e.pasos || [];
+  return `<div class="card prob" id="e-${esc(e.id)}"><div class="cab row" style="justify-content:space-between"><strong>${esc(e.titulo || 'Worked example')}</strong>${e.fuente ? `<span class="muted">${esc(e.fuente)}</span>` : ''}</div><div class="enun">${md(e.enunciado)}</div>${ps.length ? `<ol class="pasos" id="dm-${esc(e.id)}">${ps.map(p => `<li class="${imprimir ? '' : 'oculto'}">${md(p)}</li>`).join('')}</ol><div class="row noprint"><button class="btn sm pri" data-act="paso" data-id="${esc(e.id)}">Next step</button><button class="btn sm" data-act="todos" data-id="${esc(e.id)}">Show the whole solution</button></div>` : ''}${e.resultado ? sec('Result', md(e.resultado), imprimir) : ''}${e.clave ? `<div class="idea" style="margin-top:10px"><strong>Key idea:</strong> ${mdi(e.clave)}</div>` : ''}</div>`;
+}
+let FILTRO_P = 'todos';
+function problemasHTML(t){
+  const f = FILTRO_P;
+  const ps = t.problemas.filter(p => f === 'todos' || (f === 'pend' && !S.prob[p.id]) || (f === 'no' && S.prob[p.id] === 'no') || (f === 'ok' && S.prob[p.id] === 'ok') || (/^d\d$/.test(f) && String(p.dificultad) === f[1]));
+  let h = `<div class="filtros noprint">${[['todos','All'],['pend','Not done'],['no','Could not solve'],['ok','Solved'],['d1','Easy'],['d2','Medium'],['d3','Hard']].map(([k, n]) => `<button class="btn sm ${f === k ? 'sel' : ''}" data-act="fp" data-v="${k}">${n}</button>`).join('')}</div>`;
+  h += ps.map(p => probHTML(p)).join('') || '<p class="vacio">No problems match this filter.</p>';
+  return h;
+}
+function probHTML(p, imprimir){
+  const st = S.prob[p.id], d = +p.dificultad || 0;
+  const pistas = p.pistas || [];
+  let h = `<div class="card blq prob ${st === 'ok' ? 'estado-ok' : st === 'no' ? 'estado-no' : ''}" id="p-${esc(p.id)}" style="--c:var(--obs)"><div class="cab"><span class="tipo">${esc(p.tipo || 'Problem')}</span>${p.titulo ? `<span class="tit">${mdi(p.titulo)}</span>` : ''}<span class="meta">${d ? `<span class="dif" title="Difficulty">${[1,2,3].map(k => `<i class="${k <= d ? 'on' : ''}"></i>`).join('')}</span>` : ''}${p.fuente ? `<span class="fuente">${esc(p.fuente)}</span>` : ''}</span></div><div class="enun">${md(p.enunciado)}</div>`;
+  if (pistas.length) h += `<div class="sec${imprimir ? ' open' : ''}"><button class="sech" data-act="sec">Hints (${pistas.length})</button><div class="secb"><ol class="pasos" id="dm-${esc(p.id)}-pi">${pistas.map(x => `<li class="${imprimir ? '' : 'oculto'}">${md(x)}</li>`).join('')}</ol><button class="btn sm noprint" data-act="paso" data-id="${esc(p.id)}-pi">Give me a hint</button></div></div>`;
+  if (p.solucion) h += sec('Solution', md(p.solucion) + (p.respuesta ? `<div class="idea"><strong>Answer:</strong> ${mdi(p.respuesta)}</div>` : ''), imprimir);
+  else if (p.respuesta) h += sec('Answer', md(p.respuesta), imprimir);
+  if (!imprimir) h += `<div class="domin noprint"><button class="btn sm ${st === 'ok' ? 'ok sel' : ''}" data-act="prob" data-id="${esc(p.id)}" data-v="ok">✓ Got it</button><button class="btn sm ${st === 'no' ? 'bad sel' : ''}" data-act="prob" data-id="${esc(p.id)}" data-v="no">✗ Did not get it</button></div>`;
+  return h + '</div>';
+}
+function preguntaHTML(p, imprimir){
+  const st = S.preg[p.id] || {};
+  return `<div class="card" id="q-${esc(p.id)}"><div class="enun" style="font-weight:600">${md(p.pregunta)}</div>${imprimir ? '' : `<textarea class="noprint" data-act="txt" data-id="${esc(p.id)}" placeholder="Write your answer here…">${esc(st.txt || '')}</textarea>`}${sec('Model answer', md(p.respuesta) + (p.claves && p.claves.length ? `<div class="idea"><strong>Must include:</strong> ${p.claves.map(mdi).join(' · ')}</div>` : ''), imprimir)}${imprimir ? '' : `<div class="domin noprint"><button class="btn sm ${st.ok === 1 ? 'ok sel' : ''}" data-act="preg" data-id="${esc(p.id)}" data-v="1">✓ I had it right</button><button class="btn sm ${st.ok === 0 ? 'bad sel' : ''}" data-act="preg" data-id="${esc(p.id)}" data-v="0">✗ I missed something</button></div>`}</div>`;
+}
+
+/* ---------- reusable topic selector ---------- */
+let SEL_TEMAS = null;
+function selTemas(){
+  if (!SEL_TEMAS) SEL_TEMAS = new Set(D.temas.map(t => t.id));
+  return `<div class="filtros">${D.temas.map(t => `<button class="btn sm ${SEL_TEMAS.has(t.id) ? 'sel' : ''}" data-act="seltema" data-id="${t.id}">${t._n}. ${esc(t.titulo)}</button>`).join('')}<button class="btn sm" data-act="seltodos">All</button></div>`;
+}
+
+/* ---------- test ---------- */
+let TS = null;
+function vTest(modo, temaId){
+  if (temaId && (!TS || TS.tema !== temaId)) { TS = null; SEL_TEMAS = new Set([temaId]); }
+  if (!TS) {
+    const pool = D.test.filter(q => SEL_TEMAS ? SEL_TEMAS.has(q.tema) : true);
+    const fal = D.test.filter(q => S.test[q.id] && S.test[q.id].ult === 0);
+    return `<div class="kicker">Study guide</div><h1>Test</h1><p class="sub">Multiple-choice questions, from basic to hard. In practice mode you see the explanation straight away; in exam mode, at the end.</p><div class="card"><div class="kicker">Topics</div>${selTemas()}<div class="kicker" style="margin-top:12px">Number of questions</div><div class="filtros">${[10, 20, 30, 0].map(n => `<button class="btn sm ${(TCFG.n === n) ? 'sel' : ''}" data-act="tn" data-v="${n}">${n || 'All'}</button>`).join('')}</div><div class="kicker" style="margin-top:12px">Mode</div><div class="filtros"><button class="btn sm ${TCFG.modo === 'practica' ? 'sel' : ''}" data-act="tm" data-v="practica">Practice</button><button class="btn sm ${TCFG.modo === 'examen' ? 'sel' : ''}" data-act="tm" data-v="examen">Exam</button></div><div class="row" style="margin-top:16px"><button class="btn pri" data-act="tstart">Start (${pool.length} available)</button>${fal.length ? `<button class="btn bad" data-act="tstart" data-v="fallos">Only my mistakes (${fal.length})</button>` : ''}</div></div>`;
+  }
+  return testRun();
+}
+const TCFG = {n:10, modo:'practica'};
+function testStart(soloFallos){
+  let pool = soloFallos ? D.test.filter(q => S.test[q.id] && S.test[q.id].ult === 0) : D.test.filter(q => SEL_TEMAS.has(q.tema));
+  if (!pool.length) return;
+  pool = shuffle(pool);
+  if (TCFG.n && !soloFallos) pool = pool.slice(0, TCFG.n);
+  pool.sort((a, b) => (a.dificultad || 2) - (b.dificultad || 2));
+  TS = {qs:pool.map(q => ({q, ord:shuffle(q.opciones.map((o, k) => k))})), i:0, resp:[], modo:TCFG.modo, tema:SEL_TEMAS.size === 1 ? [...SEL_TEMAS][0] : null};
+}
+function testRun(){
+  const n = TS.qs.length;
+  if (TS.i >= n) {
+    const ok = TS.resp.filter(r => r.ok).length;
+    const porTema = {};
+    TS.qs.forEach((x, k) => { const t = x.q.tema; porTema[t] = porTema[t] || [0, 0]; porTema[t][1]++; if (TS.resp[k] && TS.resp[k].ok) porTema[t][0]++; });
+    let h = `<h1>Result: ${ok}/${n}</h1><div class="prog"><i style="width:${pct(ok, n)}%"></i></div><div class="grid">${Object.entries(porTema).map(([t, v]) => `<div class="stat"><b>${v[0]}/${v[1]}</b><span>${esc(TEMA[t] ? TEMA[t].titulo : t)}</span></div>`).join('')}</div>`;
+    const mal = TS.qs.map((x, k) => [x, TS.resp[k]]).filter(([x, r]) => !r.ok);
+    if (mal.length) {
+      h += '<h2>Review these</h2>' + mal.map(([x, r]) => `<div class="card"><div style="font-weight:600">${md(x.q.pregunta)}</div><p><span style="color:var(--bad)">Your answer:</span> ${mdi(x.q.opciones[r.sel])}<br><span style="color:var(--ok)">Correct:</span> ${mdi(x.q.opciones[x.q.correcta])}</p>${x.q.explicacion ? `<div class="fb bad">${md(x.q.explicacion)}</div>` : ''}${x.q.ref && BLOQ[x.q.ref] ? `<p><a href="#/tema/${BLOQ[x.q.ref]._tema}/teoria/${x.q.ref}">Go to the theory →</a></p>` : ''}</div>`).join('');
+    }
+    h += `<div class="row" style="margin-top:18px"><button class="btn pri" data-act="treset">New test</button><a class="btn" href="#/fallos">My mistakes</a></div>`;
+    return h;
+  }
+  const x = TS.qs[TS.i], r = TS.resp[TS.i];
+  const mostrar = r && TS.modo === 'practica';
+  let h = `<div class="qbox"><div class="row" style="justify-content:space-between"><span class="kicker">Question ${TS.i + 1} of ${n}${x.q.tema && TEMA[x.q.tema] ? ' · ' + esc(TEMA[x.q.tema].titulo) : ''}</span><button class="btn sm" data-act="treset">Exit</button></div><div class="prog"><i style="width:${pct(TS.i, n)}%"></i></div><div class="enun" style="font-size:18px;font-weight:600">${md(x.q.pregunta)}</div>`;
+  h += x.ord.map((k, j) => { let c = ''; if (mostrar) { if (k === x.q.correcta) c = 'ok'; else if (k === r.sel) c = 'bad'; } else if (r && k === r.sel) c = 'sel'; return `<button class="opt ${c}" data-act="tresp" data-v="${k}" ${r ? 'disabled' : ''}><span class="kbd">${j + 1}</span> ${mdi(x.q.opciones[k])}</button>`; }).join('');
+  if (mostrar) h += `<div class="fb ${r.ok ? 'ok' : 'bad'}"><strong>${r.ok ? 'Correct.' : 'Incorrect.'}</strong> ${md(x.q.explicacion || '')}${x.q.ref && BLOQ[x.q.ref] ? `<p><a href="#/tema/${BLOQ[x.q.ref]._tema}/teoria/${x.q.ref}">See it in the theory →</a></p>` : ''}</div>`;
+  if (r) h += `<div class="row" style="margin-top:14px"><button class="btn pri" data-act="tnext">${TS.i + 1 < n ? 'Next' : 'See result'} <span class="kbd">Enter</span></button></div>`;
+  return h + '</div>';
+}
+
+/* ---------- true/false ---------- */
+let VS = null;
+function vVF(){
+  if (!VS) {
+    return `<div class="kicker">Study guide</div><h1>True or false</h1><p class="sub">Decide and justify it in your head before seeing the explanation. If you got it right by luck, count it as wrong.</p><div class="card"><div class="kicker">Topics</div>${selTemas()}<div class="row" style="margin-top:14px"><button class="btn pri" data-act="vstart">Start</button></div></div>`;
+  }
+  if (VS.i >= VS.qs.length) { const ok = VS.r.filter(Boolean).length; return `<h1>Result: ${ok}/${VS.qs.length}</h1><div class="prog"><i style="width:${pct(ok, VS.qs.length)}%"></i></div><button class="btn pri" data-act="vreset">Another round</button>`; }
+  const q = VS.qs[VS.i], r = VS.r[VS.i];
+  let h = `<div class="qbox"><div class="row" style="justify-content:space-between"><span class="kicker">${VS.i + 1} of ${VS.qs.length}</span><button class="btn sm" data-act="vreset">Exit</button></div><div class="prog"><i style="width:${pct(VS.i, VS.qs.length)}%"></i></div><div class="enun" style="font-size:18px">${md(q.afirmacion)}</div>`;
+  if (r === undefined) h += `<div class="row" style="margin-top:14px"><button class="btn ok" data-act="vresp" data-v="1">True <span class="kbd">T</span></button><button class="btn bad" data-act="vresp" data-v="0">False <span class="kbd">F</span></button></div>`;
+  else h += `<div class="fb ${r ? 'ok' : 'bad'}"><strong>${r ? 'Right' : 'Wrong'}: it is ${q.valor ? 'true' : 'false'}.</strong> ${md(q.justificacion || '')}</div><div class="row" style="margin-top:14px"><button class="btn pri" data-act="vnext">Next <span class="kbd">Enter</span></button></div>`;
+  return h + '</div>';
+}
+
+/* ---------- flashcards (spaced repetition) ---------- */
+let FS = null;
+const INTERV = [0, 1, 2, 4, 8, 16, 32];
+function vFlash(temaId){
+  if (temaId && (!FS || FS.tema !== temaId)) { FS = null; SEL_TEMAS = new Set([temaId]); }
+  if (!FS) {
+    const sel = f => SEL_TEMAS ? SEL_TEMAS.has(f.tema) : true;
+    const venc = fcVencidas(sel).length, todas = D.flashcards.filter(sel).length;
+    const nuevas = D.flashcards.filter(f => sel(f) && !S.fc[f.id]).length;
+    const dom = D.flashcards.filter(f => sel(f) && S.fc[f.id] && S.fc[f.id].box >= 4).length;
+    return `<div class="kicker">Study guide</div><h1>Flashcards</h1><p class="sub">Spaced repetition: each card comes back just as you are about to forget it. Try to answer out loud before flipping it.</p><div class="grid"><div class="stat"><b>${venc}</b><span>due today</span></div><div class="stat"><b>${nuevas}</b><span>new</span></div><div class="stat"><b>${dom}/${todas}</b><span>mastered</span></div></div><div class="card"><div class="kicker">Topics</div>${selTemas()}<div class="row" style="margin-top:14px"><button class="btn pri" data-act="fstart" ${venc ? '' : 'disabled'}>Review today's cards (${venc})</button><button class="btn" data-act="fstart" data-v="todas">Review all (${todas})</button></div></div><p class="muted">Shortcuts: <span class="kbd">space</span> flip · <span class="kbd">1</span> again · <span class="kbd">2</span> hard · <span class="kbd">3</span> good · <span class="kbd">4</span> easy</p>`;
+  }
+  if (!FS.cola.length) return `<h1>Session complete!</h1><p class="sub">You reviewed ${FS.hechas} cards.</p><div class="row"><button class="btn pri" data-act="freset">Back</button><a class="btn" href="#/test">Take a test</a></div>`;
+  const f = FS.cola[0], st = S.fc[f.id];
+  return `<div class="row" style="justify-content:space-between"><span class="kicker">${esc(TEMA[f.tema] ? TEMA[f.tema].titulo : '')} · ${FS.cola.length} left</span><button class="btn sm" data-act="freset">Exit</button></div><div class="fc-area"><div class="fc ${FS.flip ? 'flip' : ''}" data-act="fflip"><div class="cara"><span class="et">${esc(f.tipo || 'Pregunta')}</span><div class="txt">${md(f.frente)}</div></div><div class="cara dorso"><span class="et">Answer</span><div class="txt">${md(f.dorso)}</div></div></div>${FS.flip ? `<div class="rate"><button class="btn bad" data-act="frate" data-v="1">Again<small>&lt; 1 min</small></button><button class="btn" data-act="frate" data-v="2">Hard<small>${prox(st, 2)}</small></button><button class="btn ok" data-act="frate" data-v="3">Good<small>${prox(st, 3)}</small></button><button class="btn" data-act="frate" data-v="4">Easy<small>${prox(st, 4)}</small></button></div>` : '<div class="rate"><button class="btn pri" data-act="fflip">Show answer <span class="kbd">space</span></button></div>'}</div>`;
+}
+function nuevoBox(st, v){ const b = st ? st.box : 0; return v === 1 ? 1 : v === 2 ? Math.max(1, b) : v === 3 ? Math.min(6, b + 1) : Math.min(6, b + 2); }
+function prox(st, v){ const nb = nuevoBox(st, v), d = v === 2 ? Math.max(1, Math.round(INTERV[nb] / 2)) : INTERV[nb]; return d <= 1 ? (d === 1 ? 'tomorrow' : 'today') : `${d} days`; }
+function fRate(v){
+  const f = FS.cola.shift(), st = S.fc[f.id];
+  const nb = nuevoBox(st, v);
+  const d = v === 1 ? 0 : v === 2 ? Math.max(1, Math.round(INTERV[nb] / 2)) : INTERV[nb];
+  S.fc[f.id] = {box:nb, due:v === 1 ? Date.now() + 60000 : hoy() + d * DIA, n:((st && st.n) || 0) + 1};
+  save();
+  if (v === 1) FS.cola.splice(Math.min(FS.cola.length, 3), 0, f); else FS.hechas++;
+  FS.flip = false;
+}
+
+/* ---------- formula sheet ---------- */
+let FQ = '';
+function vFormulario(){
+  let h = `<div class="kicker">Study guide</div><h1>Formula sheet</h1><p class="sub">Every formula in the course, with when to use it.</p><input type="search" class="noprint" data-act="fq" placeholder="Filter formulas…" value="${esc(FQ)}" style="width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;margin-bottom:10px">`;
+  D.temas.forEach(t => {
+    const fs = D.formulario.filter(f => f.tema === t.id && (!FQ || (f.nombre + ' ' + (f.cuando || '') + ' ' + f.formula).toLowerCase().includes(FQ.toLowerCase())));
+    if (!fs.length) return;
+    h += `<h2>${t._n}. ${esc(t.titulo)}</h2>` + fs.map(f => `<div class="form-row"><div><div class="nm">${mdi(f.nombre)}</div>${f.cuando ? `<div class="cu">${mdi(f.cuando)}</div>` : ''}</div><div>${md(f.formula)}${f.ref && BLOQ[f.ref] ? `<a class="muted noprint" href="#/tema/${BLOQ[f.ref]._tema}/teoria/${f.ref}">theory →</a>` : ''}</div></div>`).join('');
+  });
+  return h;
+}
+
+/* ---------- study plan ---------- */
+function vPlan(){
+  const hechas = D.plan.filter((p, k) => S.plan[k]).length;
+  let h = `<div class="kicker">Study guide</div><h1>Study plan</h1><p class="sub">${hechas}/${D.plan.length} sessions completed.</p><div class="prog"><i style="width:${pct(hechas, D.plan.length)}%"></i></div>`;
+  h += D.plan.map((p, k) => `<div class="check"><input type="checkbox" data-act="plan" data-v="${k}" ${S.plan[k] ? 'checked' : ''}><div><strong>${esc(p.titulo || 'Session ' + (k + 1))}</strong>${p.duracion ? ` <span class="muted">· ${esc(p.duracion)}</span>` : ''}${p.cuando ? ` <span class="pill">${esc(p.cuando)}</span>` : ''}${p.temas ? `<div class="muted">${p.temas.map(id => TEMA[id] ? `<a href="#/tema/${id}">${esc(TEMA[id].titulo)}</a>` : esc(id)).join(' · ')}</div>` : ''}${p.tareas ? `<ul>${p.tareas.map(x => `<li>${mdi(x)}</li>`).join('')}</ul>` : ''}</div></div>`).join('');
+  return h;
+}
+
+/* ---------- mock exam ---------- */
+let SM = null;
+const SMC = {nt:10, np:3, min:0};
+function vSimulacro(){
+  const ex = D.examen;
+  if (!SMC.min) SMC.min = ex.duracion_min || 90;
+  if (!SM) {
+    const probs = D.temas.reduce((a, t) => a + t.problemas.length, 0);
+    return `<div class="kicker">Study guide</div><h1>Mock exam</h1><p class="sub">Random test questions and problems against the clock. Do the problems on paper and mark them with the solutions at the end.</p><div class="card"><div class="kicker">Topics</div>${selTemas()}<div class="kicker" style="margin-top:12px">Test questions</div><div class="filtros">${[0, 5, 10, 20].map(n => `<button class="btn sm ${SMC.nt === n ? 'sel' : ''}" data-act="smc" data-k="nt" data-v="${n}">${n}</button>`).join('')}</div><div class="kicker" style="margin-top:12px">Problems</div><div class="filtros">${[0, 2, 3, 4, 6].map(n => `<button class="btn sm ${SMC.np === n ? 'sel' : ''}" data-act="smc" data-k="np" data-v="${n}">${n}</button>`).join('')}</div><div class="kicker" style="margin-top:12px">Duration</div><div class="filtros">${[30, 60, 90, 120, 180].map(n => `<button class="btn sm ${SMC.min === n ? 'sel' : ''}" data-act="smc" data-k="min" data-v="${n}">${n} min</button>`).join('')}</div><div class="row" style="margin-top:16px"><button class="btn pri" data-act="smstart" ${D.test.length + probs ? '' : 'disabled'}>Start mock exam</button></div></div>`;
+  }
+  const rest = Math.max(0, SM.fin - Date.now());
+  if (SM.terminado) {
+    const ok = SM.qs.filter((x, k) => SM.resp[k] === x.q.correcta).length;
+    let h = `<h1>Marking</h1><div class="grid"><div class="stat"><b>${ok}/${SM.qs.length}</b><span>test</span></div><div class="stat"><b>${Math.round((SM.terminadoEn - SM.inicio) / 60000)} min</b><span>time used</span></div></div>`;
+    h += SM.qs.map((x, k) => { const r = SM.resp[k], bien = r === x.q.correcta; return `<div class="card"><div style="font-weight:600">${k + 1}. ${md(x.q.pregunta)}</div><p>${r === undefined ? '<span class="muted">Not answered</span>' : `<span style="color:${bien ? 'var(--ok)' : 'var(--bad)'}">${bien ? '✓' : '✗'} ${mdi(x.q.opciones[r])}</span>`}${bien ? '' : `<br><span style="color:var(--ok)">Correct: ${mdi(x.q.opciones[x.q.correcta])}</span>`}</p>${!bien && x.q.explicacion ? `<div class="fb bad">${md(x.q.explicacion)}</div>` : ''}</div>`; }).join('');
+    if (SM.ps.length) h += '<h2>Problems: mark yourself</h2>' + SM.ps.map(p => probHTML(p)).join('');
+    h += `<button class="btn pri" data-act="smreset">New mock exam</button>`;
+    return h;
+  }
+  const mm = String(Math.floor(rest / 60000)).padStart(2, '0'), ss = String(Math.floor(rest / 1000) % 60).padStart(2, '0');
+  let h = `<div class="row" style="justify-content:space-between;position:sticky;top:57px;background:var(--bg);padding:8px 0;z-index:5"><span class="timer" id="timer">${mm}:${ss}</span><button class="btn pri" data-act="smfin">Hand in</button></div>`;
+  if (SM.qs.length) h += '<h2>Part 1 · Test</h2>' + SM.qs.map((x, k) => `<div class="card"><div style="font-weight:600">${k + 1}. ${md(x.q.pregunta)}</div>${x.ord.map(o => `<button class="opt ${SM.resp[k] === o ? 'sel' : ''}" style="${SM.resp[k] === o ? 'border-color:var(--acc);background:var(--acc-soft)' : ''}" data-act="smresp" data-k="${k}" data-v="${o}">${mdi(x.q.opciones[o])}</button>`).join('')}</div>`).join('');
+  if (SM.ps.length) h += '<h2>Part 2 · Problems</h2><p class="muted">Solve them on paper. The solutions appear when you hand in.</p>' + SM.ps.map((p, k) => `<div class="card"><div class="kicker">Problem ${k + 1}${p.fuente ? ' · ' + esc(p.fuente) : ''}</div>${md(p.enunciado)}</div>`).join('');
+  return h;
+}
+let TICK = null;
+function tick(){
+  clearInterval(TICK);
+  TICK = setInterval(() => {
+    if (!SM || SM.terminado || !ROUTE.startsWith('#/simulacro')) return;
+    const el = document.getElementById('timer'); const rest = Math.max(0, SM.fin - Date.now());
+    if (el) el.textContent = String(Math.floor(rest / 60000)).padStart(2, '0') + ':' + String(Math.floor(rest / 1000) % 60).padStart(2, '0');
+    if (rest <= 0) { SM.terminado = true; SM.terminadoEn = Date.now(); render(); }
+  }, 1000);
+}
+
+/* ---------- mistakes ---------- */
+function vLabs(){
+  let h = `<div class="kicker">Study guide</div><h1>Labs</h1><p class="sub">Everything that is easier to understand by seeing and touching it. Each lab has a prediction, real-time controls, challenges and an explanation of what is going on.</p>`;
+  D.temas.forEach(t => {
+    const ls = t.bloques.filter(b => b.tipo === 'lab' || b.tipo === 'widget'); if (!ls.length) return;
+    h += `<h2>${t._n}. ${esc(t.titulo)}</h2>` + ls.map(b => { const r = (S.labs[b.id] && S.labs[b.id].r) ? Object.keys(S.labs[b.id].r).length : 0, nr = (b.retos || []).length; return `<div class="res"><span class="k">${b.tipo === 'lab' ? 'Lab' : 'Interactive'}${nr ? ` · challenges ${r}/${nr}` : ''}</span><div><a href="#/tema/${t.id}/labs/${b.id}">${mdi(b.titulo || b.id)}</a></div>${b.objetivo ? `<div class="muted">${mdi(b.objetivo)}</div>` : ''}</div>`; }).join('');
+  });
+  return h;
+}
+function vFallos(){
+  const tq = D.test.filter(q => S.test[q.id] && S.test[q.id].ult === 0);
+  const rep = Object.keys(S.sabe).filter(id => S.sabe[id] === 'rep' && BLOQ[id]);
+  const pr = Object.keys(S.prob).filter(id => S.prob[id] === 'no' && PROB[id]);
+  const pg = []; D.temas.forEach(t => t.preguntas.forEach(p => { if (S.preg[p.id] && S.preg[p.id].ok === 0) pg.push(p); }));
+  const fcd = D.flashcards.filter(f => S.fc[f.id] && S.fc[f.id].box <= 1 && S.fc[f.id].n > 1);
+  let h = `<div class="kicker">Study guide</div><h1>My mistakes</h1><p class="sub">Everything you have flagged or got wrong, in one place. It is the most useful thing to review.</p>`;
+  if (!tq.length && !rep.length && !pr.length && !pg.length && !fcd.length) return h + '<p class="vacio">Nothing here yet. Take a test or flag the theory you need to review.</p>';
+  if (rep.length) h += `<h2>Theory to review (${rep.length})</h2>` + rep.map(id => `<div class="res"><span class="k">${esc(TIPO_LBL[BLOQ[id].tipo])} · ${esc(TEMA[BLOQ[id]._tema].titulo)}</span><div><a href="#/tema/${BLOQ[id]._tema}/teoria/${id}">${mdi(BLOQ[id].titulo || id)}</a></div></div>`).join('');
+  if (tq.length) h += `<h2>Test questions you got wrong (${tq.length})</h2><button class="btn pri" data-act="tfallos">Test me on my mistakes</button>` + tq.map(q => `<div class="res"><span class="k">${esc(TEMA[q.tema] ? TEMA[q.tema].titulo : '')}</span><div>${mdi(q.pregunta)}</div></div>`).join('');
+  if (pr.length) h += `<h2>Problems you could not solve (${pr.length})</h2>` + pr.map(id => `<div class="res"><span class="k">${esc(TEMA[PROB[id]._tema].titulo)}</span><div><a href="#/tema/${PROB[id]._tema}/problemas/p-${id}">${mdi(PROB[id].titulo || String(PROB[id].enunciado).slice(0, 120) + '…')}</a></div></div>`).join('');
+  if (pg.length) h += `<h2>Incomplete answers (${pg.length})</h2>` + pg.map(p => `<div class="res"><span class="k">${esc(TEMA[p._tema].titulo)}</span><div><a href="#/tema/${p._tema}/preguntas/q-${p.id}">${mdi(p.pregunta)}</a></div></div>`).join('');
+  if (fcd.length) h += `<h2>Stubborn flashcards (${fcd.length})</h2>` + fcd.map(f => `<div class="res"><div>${mdi(f.frente)}</div></div>`).join('');
+  return h;
+}
+
+/* ---------- search ---------- */
+function plano(s){ return String(s || '').toLowerCase(); }
+function vBuscar(q){
+  q = decodeURIComponent(q || '').trim();
+  let h = `<h1>Search</h1>`;
+  if (q.length < 2) return h + '<p class="muted">Type at least two letters.</p>';
+  const ql = q.toLowerCase(), res = [];
+  D.temas.forEach(t => {
+    t.bloques.forEach(b => { const txt = [b.titulo, b.enunciado, b.contenido, b.ejemplo].map(plano).join(' '); if (txt.includes(ql)) res.push({k:TIPO_LBL[b.tipo] || 'Theory', t, href:`#/tema/${t.id}/teoria/${b.id}`, tit:b.titulo || (b.contenido || '').slice(0, 90)}); });
+    t.problemas.forEach(p => { if (plano(p.enunciado + ' ' + (p.titulo || '')).includes(ql)) res.push({k:'Problem', t, href:`#/tema/${t.id}/problemas/p-${p.id}`, tit:p.titulo || String(p.enunciado).slice(0, 110)}); });
+    t.ejercicios_resueltos.forEach(p => { if (plano(p.enunciado + ' ' + (p.titulo || '')).includes(ql)) res.push({k:'Worked example', t, href:`#/tema/${t.id}/resueltos/e-${p.id}`, tit:p.titulo || String(p.enunciado).slice(0, 110)}); });
+    t.preguntas.forEach(p => { if (plano(p.pregunta + ' ' + p.respuesta).includes(ql)) res.push({k:'Question', t, href:`#/tema/${t.id}/preguntas/q-${p.id}`, tit:p.pregunta}); });
+  });
+  D.formulario.forEach(f => { if (plano(f.nombre + ' ' + f.cuando).includes(ql)) res.push({k:'Formula', t:TEMA[f.tema], href:'#/formulario', tit:f.nombre}); });
+  h += `<p class="muted">${res.length} results for «${esc(q)}»</p>` + res.map(r => `<div class="res"><span class="k">${esc(r.k)}${r.t ? ' · ' + esc(r.t.titulo) : ''}</span><div><a href="${r.href}">${mdi(r.tit)}</a></div></div>`).join('');
+  return h;
+}
+
+/* ---------- print and progress ---------- */
+function vImprimir(){
+  let h = `<div class="noprint card"><p>This view shows everything expanded: theory, proofs, exercises and solutions. To save it as a PDF, press <strong>Ctrl/Cmd + P</strong> with the page open in your browser (inside Claude, open the artifact full screen).</p><button class="btn pri" data-act="print">Print / save as PDF</button></div><h1>${esc(D.asignatura)}</h1>`;
+  D.temas.forEach(t => {
+    h += `<h2>Topic ${t._n}. ${esc(t.titulo)}</h2>${t.resumen ? `<p>${mdi(t.resumen)}</p>` : ''}` + t.bloques.map(b => bloqueHTML(b, true)).join('');
+    if (t.ejercicios_resueltos.length) h += '<h3>Worked examples</h3>' + t.ejercicios_resueltos.map(e => resueltoHTML(e, true)).join('');
+    if (t.problemas.length) h += '<h3>Problems</h3>' + t.problemas.map(p => probHTML(p, true)).join('');
+    if (t.preguntas.length) h += '<h3>Questions</h3>' + t.preguntas.map(p => preguntaHTML(p, true)).join('');
+  });
+  return h;
+}
+function vProgreso(){
+  return `<div class="kicker">More</div><h1>Save progress</h1><p class="sub">Your progress is saved in this browser. To keep it safe or move it to another device, download it and load it there.</p><div class="row"><button class="btn pri" data-act="copiar">Copy progress</button><button class="btn" data-act="exp">Download progress</button><label class="btn">Load from file<input type="file" accept=".json" data-act="imp" style="display:none"></label><button class="btn bad" data-act="borrar">Delete all progress</button></div><p class="muted" id="msg-prog"></p><div class="card"><div class="kicker">Load progress by pasting the copied text</div><textarea id="pega" placeholder="Paste here the progress you copied on another device"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="pegar">Load</button></div></div><p class="muted">Downloads are blocked inside Claude: use «Copy progress» and paste it on the other device.</p>`;
+}
+
+/* ---------- router ---------- */
+function render(){
+  const h = ROUTE.replace(/^#\/?/, '') || 'inicio';
+  const p = h.split('/');
+  let html = '', foco = null;
+  switch (p[0]) {
+    case 'tema': html = vTema(p[1], p[2], p[3]); foco = p[3]; break;
+    case 'test': html = vTest(null, p[1] === 'tema' ? p[2] : null); break;
+    case 'vf': html = vVF(); break;
+    case 'flashcards': html = vFlash(p[1] === 'tema' ? p[2] : null); break;
+    case 'formulario': html = vFormulario(); break;
+    case 'plan': html = vPlan(); break;
+    case 'simulacro': html = vSimulacro(); break;
+    case 'fallos': html = vFallos(); break;
+    case 'laboratorios': html = vLabs(); break;
+    case 'buscar': html = vBuscar(p.slice(1).join('/')); break;
+    case 'imprimir': html = vImprimir(); break;
+    case 'progreso': html = vProgreso(); break;
+    default: html = vInicio();
+  }
+  const m = $('#main');
+  m.innerHTML = html;
+  runWidgets(m);
+  runLabs(m);
+  typeset(m);
+  side();
+  document.body.classList.remove('menu');
+  if (foco) {
+    const el = document.getElementById(foco) || document.getElementById('b-' + foco);
+    if (el) { el.scrollIntoView({block:'start'}); window.scrollBy(0, -70); el.classList.add('flash'); }
+  } else if (!KEEP_SCROLL) window.scrollTo(0, 0);
+  KEEP_SCROLL = false;
+}
+let KEEP_SCROLL = false;
+function rerender(){ KEEP_SCROLL = true; const y = window.scrollY; render(); window.scrollTo(0, y); }
+function runWidgets(m){
+  m.querySelectorAll('.widget[data-wid]').forEach(el => {
+    const b = BLOQ[el.dataset.wid]; if (!b || !b.js) return;
+    try { new Function('root', 'katex', 'md', 'kit', b.js)(el, window.katex, md, KIT); } catch (e) { el.insertAdjacentHTML('beforeend', `<p class="muted">Interactive error: ${esc(e.message)}</p>`); }
+  });
+}
+
+/* ---------- events ---------- */
+function armar(el, txt){
+  if (el.dataset.armado) return true;
+  el.dataset.armado = 1; const t = el.innerHTML; el.innerHTML = txt;
+  setTimeout(() => { if (el.isConnected) { delete el.dataset.armado; el.innerHTML = t; } }, 4000);
+  return false;
+}
+function aviso(txt){ const m = document.getElementById('msg-prog'); if (m) m.textContent = txt; }
+document.addEventListener('click', e => {
+  const lk = e.target.closest('a[href^="#/"]');
+  if (lk) { e.preventDefault(); go(lk.getAttribute('href')); return; }
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
+  switch (a) {
+    case 'menu': document.body.classList.toggle('menu'); break;
+    case 'autoexamen': S.pref.ae = !S.pref.ae; save(); prefs(); break;
+    case 'oscuro': S.pref.os = !S.pref.os; save(); prefs(); LABS.forEach(l => { if (l.el.isConnected) l.draw(); }); break;
+    case 'rev': if (document.body.classList.contains('autoexamen')) el.classList.add('rev'); break;
+    case 'sec': el.parentElement.classList.toggle('open'); break;
+    case 'hip': el.parentElement.classList.toggle('open'); break;
+    case 'paso': { const ol = document.getElementById('dm-' + id); const o = ol && ol.querySelector('li.oculto'); if (o) { o.classList.remove('oculto'); typeset(o); } if (ol && !ol.querySelector('li.oculto')) el.disabled = true; break; }
+    case 'todos': { const ol = document.getElementById('dm-' + id); if (ol) ol.querySelectorAll('li.oculto').forEach(x => x.classList.remove('oculto')); break; }
+    case 'sabe': S.sabe[id] = S.sabe[id] === v ? undefined : v; if (!S.sabe[id]) delete S.sabe[id]; save(); rerender(); break;
+    case 'prob': S.prob[id] = S.prob[id] === v ? undefined : v; if (!S.prob[id]) delete S.prob[id]; save(); rerender(); break;
+    case 'preg': S.preg[id] = S.preg[id] || {}; S.preg[id].ok = +v; save(); rerender(); break;
+    case 'fp': FILTRO_P = v; rerender(); break;
+    case 'ir': { const b = BLOQ[id]; if (b) go(`#/tema/${b._tema}/teoria/${id}`); break; }
+    case 'tr': { const b = BLOQ[id]; const n = b.traza.pasos.length; const dd = el.dataset.d; TRZ[id] = dd === '0' ? 0 : Math.max(0, Math.min(n - 1, (TRZ[id] || 0) + (+dd))); const box = document.getElementById('tr-' + id); box.innerHTML = trazaHTML(b, TRZ[id]); const c = document.getElementById('code-' + id); if (c) { c.querySelectorAll('.l').forEach(l => l.classList.toggle('hl', +l.dataset.ln === b.traza.pasos[TRZ[id]].linea)); } typeset(box); break; }
+    case 'seltema': if (SEL_TEMAS.has(id) && SEL_TEMAS.size > 1) SEL_TEMAS.delete(id); else SEL_TEMAS.add(id); rerender(); break;
+    case 'seltodos': SEL_TEMAS = new Set(D.temas.map(t => t.id)); rerender(); break;
+    case 'tn': TCFG.n = +v; rerender(); break;
+    case 'tm': TCFG.modo = v; rerender(); break;
+    case 'tstart': testStart(v === 'fallos'); render(); break;
+    case 'tfallos': testStart(true); go('#/test'); break;
+    case 'treset': TS = null; render(); break;
+    case 'tresp': { const x = TS.qs[TS.i]; const ok = +v === x.q.correcta; TS.resp[TS.i] = {sel:+v, ok}; const r = S.test[x.q.id] || {n:0, ok:0}; r.n++; if (ok) r.ok++; r.ult = ok ? 1 : 0; S.test[x.q.id] = r; save(); if (TS.modo === 'examen') TS.i++; rerender(); break; }
+    case 'tnext': TS.i++; render(); break;
+    case 'vstart': VS = {qs:shuffle(D.vf.filter(q => SEL_TEMAS.has(q.tema))), i:0, r:[]}; if (!VS.qs.length) VS = null; render(); break;
+    case 'vresp': { const q = VS.qs[VS.i]; const ok = (v === '1') === !!q.valor; VS.r[VS.i] = ok; S.vf[q.id] = ok ? 1 : 0; save(); rerender(); break; }
+    case 'vnext': VS.i++; render(); break;
+    case 'vreset': VS = null; render(); break;
+    case 'fstart': { const sel = f => SEL_TEMAS.has(f.tema); const cola = v === 'todas' ? shuffle(D.flashcards.filter(sel)) : shuffle(fcVencidas(sel)); FS = {cola, hechas:0, flip:false, tema:SEL_TEMAS.size === 1 ? [...SEL_TEMAS][0] : null}; render(); break; }
+    case 'fflip': if (FS) { FS.flip = !FS.flip; rerender(); } break;
+    case 'frate': fRate(+v); rerender(); break;
+    case 'freset': FS = null; render(); break;
+    case 'plan': S.plan[v] = el.checked; save(); rerender(); break;
+    case 'smc': SMC[el.dataset.k] = +v; rerender(); break;
+    case 'smstart': { const qs = shuffle(D.test.filter(q => SEL_TEMAS.has(q.tema))).slice(0, SMC.nt).sort((a, b) => (a.dificultad || 2) - (b.dificultad || 2)); const ps = shuffle(D.temas.filter(t => SEL_TEMAS.has(t.id)).flatMap(t => t.problemas)).slice(0, SMC.np); SM = {qs:qs.map(q => ({q, ord:shuffle(q.opciones.map((o, k) => k))})), ps, resp:{}, inicio:Date.now(), fin:Date.now() + SMC.min * 60000}; render(); tick(); break; }
+    case 'smresp': SM.resp[+el.dataset.k] = +v; rerender(); break;
+    case 'smfin': if (armar(el, 'Sure? Click again to hand in')) { SM.terminado = true; SM.terminadoEn = Date.now(); SM.qs.forEach((x, k) => { const ok = SM.resp[k] === x.q.correcta; const r = S.test[x.q.id] || {n:0, ok:0}; if (SM.resp[k] !== undefined) { r.n++; if (ok) r.ok++; r.ult = ok ? 1 : 0; S.test[x.q.id] = r; } }); save(); render(); } break;
+    case 'smreset': SM = null; render(); break;
+    case 'copiar': try { navigator.clipboard.writeText(JSON.stringify(S)).then(() => aviso('Progress copied.'), () => aviso('Could not copy.')); } catch (x) { aviso('Could not copy.'); } break;
+    case 'pegar': { const t = document.getElementById('pega').value; try { const o = JSON.parse(t); S = Object.assign({sabe:{}, fc:{}, test:{}, vf:{}, prob:{}, preg:{}, plan:{}, pref:{}, ej:{}}, o); save(); prefs(); aviso('Progress loaded.'); side(); } catch (x) { aviso('That is not valid progress data.'); } break; }
+    case 'print': try { window.print(); } catch (x) {} break;
+    case 'exp': try { const blob = new Blob([JSON.stringify(S, null, 1)], {type:'application/json'}); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = `progreso-${(D.codigo || 'apuntes').replace(/[^\w-]/g, '')}.json`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); aviso('If it did not download, use «Copy progress».'); } catch (x) { aviso('Download blocked: use «Copy progress».'); } break;
+    case 'borrar': if (armar(el, 'Sure? Click again to delete everything')) { S = {sabe:{}, fc:{}, test:{}, vf:{}, prob:{}, preg:{}, plan:{}, pref:S.pref, ej:{}}; save(); render(); } break;
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.act === 'imp' && el.files[0]) { const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); S = Object.assign({sabe:{}, fc:{}, test:{}, vf:{}, prob:{}, preg:{}, plan:{}, pref:{}, ej:{}}, o); save(); prefs(); render(); aviso('Progress loaded.'); } catch (x) { aviso('That file is not valid progress data.'); } }; r.readAsText(el.files[0]); }
+});
+let TXT_T = null;
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.act === 'txt') { S.preg[el.dataset.id] = S.preg[el.dataset.id] || {}; S.preg[el.dataset.id].txt = el.value; clearTimeout(TXT_T); TXT_T = setTimeout(save, 400); }
+  if (el.dataset.act === 'fq') { FQ = el.value; const pos = el.selectionStart; rerender(); const n = document.querySelector('[data-act=fq]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
+  if (el.id === 'q') { clearTimeout(TXT_T); TXT_T = setTimeout(() => { go(el.value.trim() ? '#/buscar/' + encodeURIComponent(el.value.trim()) : '#/inicio'); }, 250); }
+});
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') { if (e.key === 'Escape') e.target.blur(); return; }
+  const r = ROUTE;
+  if (e.key === '/') { e.preventDefault(); $('#q').focus(); return; }
+  if (r.startsWith('#/flashcards') && FS && FS.cola.length) {
+    if (e.key === ' ') { e.preventDefault(); FS.flip = !FS.flip; rerender(); }
+    else if (FS.flip && /^[1-4]$/.test(e.key)) { fRate(+e.key); rerender(); }
+  } else if (r.startsWith('#/test') && TS && TS.i < TS.qs.length) {
+    const x = TS.qs[TS.i];
+    if (!TS.resp[TS.i] && /^[1-9]$/.test(e.key) && +e.key <= x.ord.length) { const btn = document.querySelectorAll('.opt')[+e.key - 1]; if (btn) btn.click(); }
+    else if (TS.resp[TS.i] && e.key === 'Enter') { TS.i++; render(); }
+  } else if (r.startsWith('#/vf') && VS && VS.i < VS.qs.length) {
+    if (VS.r[VS.i] === undefined && /^[vVtTfF]$/.test(e.key)) { const b = document.querySelector(`[data-act=vresp][data-v="${/[vt]/i.test(e.key) ? 1 : 0}"]`); if (b) b.click(); }
+    else if (VS.r[VS.i] !== undefined && e.key === 'Enter') { VS.i++; render(); }
+  }
+});
+function prefs(){
+  document.body.classList.toggle('autoexamen', !!S.pref.ae);
+  document.body.classList.toggle('oscuro', !!S.pref.os);
+  $('#t-ae').classList.toggle('on', !!S.pref.ae);
+  $('#t-os').classList.toggle('on', !!S.pref.os);
+  $('#hljs-css').href = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/' + (S.pref.os ? 'github-dark' : 'github') + '.min.css';
+}
+$('#marca').innerHTML = `${esc(D.asignatura)}<small>${esc([D.codigo, D.curso].filter(Boolean).join(' · '))}</small>`;
+document.title = D.asignatura + ' · Notes';
+prefs();
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#/')) go(location.hash); });
+render();
+window.addEventListener('load', () => typeset($('#main')));
+if (SM && !SM.terminado) tick();
+})();
+</script>
+</body>
+</html>

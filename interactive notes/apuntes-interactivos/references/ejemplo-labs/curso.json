@@ -1,0 +1,19 @@
+{
+ "asignatura": "Example labs",
+ "codigo": "demo-labs",
+ "curso": "Skill example",
+ "idioma": "en",
+ "nivel": "bachillerato y universidad",
+ "enfoque": "teoria",
+ "descripcion": "Example of the lab engine: functions and derivatives (secondary school), ODEs, statistics, contour lines and 3D.",
+ "minimos": {
+  "bloques_marcables": 0,
+  "ejercicios_resueltos": 0,
+  "problemas": 0,
+  "preguntas": 0,
+  "test": 0,
+  "vf": 0,
+  "flashcards": 0,
+  "formulario": 0
+ }
+}

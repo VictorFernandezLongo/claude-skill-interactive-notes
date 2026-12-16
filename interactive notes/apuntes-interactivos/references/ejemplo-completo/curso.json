@@ -1,0 +1,75 @@
+{
+ "asignatura": "Statistical inference (example)",
+ "codigo": "ejemplo-inferencia",
+ "curso": "Skill example",
+ "descripcion": "Complete example of one topic (point estimation) with the expected level of detail: theory with proofs, worked examples and study guide.",
+ "enfoque": "teoria",
+ "examen": {
+  "duracion_min": 120,
+  "formato": "Example: multiple-choice questions and estimation problems.",
+  "material": "Formula sheet and tables (normal, t, χ², F)"
+ },
+ "plan": [
+  {
+   "titulo": "Session 1 · Sampling distributions",
+   "duracion": "2 h",
+   "temas": [
+    "t1"
+   ],
+   "tareas": [
+    "Blocks 1.1–1.9",
+    "Worked examples of topic 1",
+    "Problem set of topic 1"
+   ]
+  },
+  {
+   "titulo": "Session 2 · Properties of estimators",
+   "duracion": "2 h",
+   "temas": [
+    "t1"
+   ],
+   "tareas": [
+    "Proofs of E[S²] = σ² and of the MSE",
+    "Problem set of topic 1",
+    "Topic 1 flashcards"
+   ]
+  },
+  {
+   "titulo": "Session 3 · Fisher, Cramér-Rao, MLE",
+   "duracion": "2 h",
+   "temas": [
+    "t1"
+   ],
+   "tareas": [
+    "Cramér-Rao proof step by step",
+    "Problem set of topic 1",
+    "Topic 1 test"
+   ]
+  },
+  {
+   "titulo": "Session 4 · Mock exam",
+   "duracion": "2 h",
+   "temas": [
+    "t1"
+   ],
+   "tareas": [
+    "120-minute mock exam",
+    "Mark it with the solutions"
+   ]
+  },
+  {
+   "titulo": "Session 5 · My mistakes",
+   "duracion": "2 h",
+   "temas": [
+    "t1"
+   ],
+   "tareas": [
+    "Review everything in \"My mistakes\"",
+    "Test with mistakes only",
+    "Flashcards due today"
+   ]
+  }
+ ],
+ "nivel": "universidad",
+ "idioma": "en"
+}

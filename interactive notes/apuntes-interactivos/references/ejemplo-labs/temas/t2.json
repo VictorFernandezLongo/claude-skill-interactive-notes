@@ -1,0 +1,337 @@
+{
+ "id": "t2",
+ "orden": 2,
+ "titulo": "University: ODEs, statistics and 3D",
+ "resumen": "Direction fields, phase portraits, contour lines, the normal distribution and a 3D scene.",
+ "bloques": [
+  {
+   "tipo": "lab",
+   "id": "lab-logistica",
+   "titulo": "Direction field of \\(y'=r\\,y\\,(1-y/K)\\)",
+   "objetivo": "See that an ODE draws a slope at every point of the plane and that each solution is a curve following those slopes. Equilibria are horizontal solutions.",
+   "prediccion": "If you start with a small population, does it grow without limit?",
+   "params": [
+    {
+     "n": "r",
+     "min": -1,
+     "max": 2,
+     "step": 0.05,
+     "val": 1,
+     "etiqueta": "\\(r\\) (rate)"
+    },
+    {
+     "n": "K",
+     "min": 1,
+     "max": 5,
+     "step": 0.1,
+     "val": 3,
+     "etiqueta": "\\(K\\) (capacity)"
+    }
+   ],
+   "vista": {
+    "xmin": 0,
+    "xmax": 10,
+    "ymin": -1,
+    "ymax": 6,
+    "alto": 360,
+    "etiquetaX": "t",
+    "etiquetaY": "y"
+   },
+   "campo": {
+    "pendiente": "r*y*(1-y/K)",
+    "trayectorias": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0,
+      5.5
+     ]
+    ]
+   },
+   "segmentos": [
+    {
+     "x1": "0",
+     "y1": "K",
+     "x2": "10",
+     "y2": "K",
+     "color": "obs",
+     "discontinua": true,
+     "etiqueta": "y = K"
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Make the equilibrium y = K **repelling** (solutions move away from it).",
+     "cond": "r<0"
+    }
+   ],
+   "explicacion": "At each point \\((t,y)\\) the segment has slope \\(r y(1-y/K)\\). If \\(0<y<K\\) the slope is positive: the population grows and slows down as it approaches \\(K\\). At \\(y=0\\) and \\(y=K\\) the slope is 0: equilibria. With \\(r>0\\), \\(K\\) attracts and 0 repels; with \\(r<0\\) it is the other way round."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-fase",
+   "titulo": "Phase portrait of \\(\\mathbf x'=A\\mathbf x\\)",
+   "objetivo": "Relate the trace and determinant of A to the shape of the orbits: node, saddle, focus or centre.",
+   "prediccion": "If the eigenvalues are complex with negative real part, what will the orbits look like?",
+   "params": [
+    {
+     "n": "a11",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": -0.5,
+     "etiqueta": "\\(a_{11}\\)"
+    },
+    {
+     "n": "a12",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": 2,
+     "etiqueta": "\\(a_{12}\\)"
+    },
+    {
+     "n": "a21",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": -2,
+     "etiqueta": "\\(a_{21}\\)"
+    },
+    {
+     "n": "a22",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": -0.5,
+     "etiqueta": "\\(a_{22}\\)"
+    }
+   ],
+   "vista": {
+    "xmin": -4,
+    "xmax": 4,
+    "ymin": -3,
+    "ymax": 3,
+    "alto": 380
+   },
+   "campo": {
+    "dx": "a11*x+a12*y",
+    "dy": "a21*x+a22*y",
+    "trayectorias": [
+     [
+      2,
+      2
+     ],
+     [
+      -2,
+      -2
+     ],
+     [
+      3,
+      -1
+     ],
+     [
+      -3,
+      1
+     ]
+    ],
+    "densidad": 20
+   },
+   "lecturas": [
+    {
+     "etiqueta": "trace",
+     "expr": "a11+a22"
+    },
+    {
+     "etiqueta": "determinant",
+     "expr": "a11*a22-a12*a21"
+    },
+    {
+     "etiqueta": "type",
+     "expr": "si(a11*a22-a12*a21<0,'saddle', si((a11+a22)^2-4*(a11*a22-a12*a21)<0, si(abs(a11+a22)<0.05,'centre', si(a11+a22<0,'stable focus','unstable focus')), si(a11+a22<0,'stable node','unstable node')))"
+    }
+   ],
+   "presets": [
+    {
+     "nombre": "Saddle",
+     "valores": {
+      "a11": 1,
+      "a12": 0,
+      "a21": 0,
+      "a22": -1
+     }
+    },
+    {
+     "nombre": "Centre",
+     "valores": {
+      "a11": 0,
+      "a12": 1,
+      "a21": -1,
+      "a22": 0
+     }
+    },
+    {
+     "nombre": "Stable node",
+     "valores": {
+      "a11": -1,
+      "a12": 0,
+      "a21": 0,
+      "a22": -2
+     }
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Get a **centre** (closed orbits).",
+     "cond": "abs(a11+a22)<0.05 && (a11+a22)^2-4*(a11*a22-a12*a21)<0"
+    }
+   ],
+   "explicacion": "The type is decided by the trace T and the determinant Δ: Δ < 0 saddle; T² − 4Δ < 0 rotation (focus or centre, depending on the sign of T); otherwise, node. Click on the plane to draw more orbits."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-nivel",
+   "titulo": "Contour lines of \\(x^2+a\\,y^2\\)",
+   "objetivo": "See how a single parameter turns ellipses (minimum) into hyperbolas (saddle point).",
+   "params": [
+    {
+     "n": "a",
+     "min": -2,
+     "max": 2,
+     "step": 0.05,
+     "val": 1,
+     "etiqueta": "\\(a\\)"
+    }
+   ],
+   "vista": {
+    "xmin": -3,
+    "xmax": 3,
+    "ymin": -2,
+    "ymax": 2,
+    "alto": 320
+   },
+   "nivel": {
+    "f": "x^2+a*y^2",
+    "niveles": [
+     -3,
+     -2,
+     -1,
+     -0.5,
+     0.5,
+     1,
+     2,
+     3,
+     4
+    ],
+    "color": "teo"
+   },
+   "retos": [
+    {
+     "texto": "Get circles.",
+     "cond": "abs(a-1)<0.03"
+    },
+    {
+     "texto": "Get a saddle point.",
+     "cond": "a<-0.05"
+    }
+   ],
+   "prediccion": "If a is negative, are the curves still closed?",
+   "explicacion": "With a > 0 the surface is a bowl: closed curves around the minimum. With a < 0 it rises in x and falls in y: a saddle, open curves."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-normal",
+   "titulo": "The normal \\(N(\\mu,\\sigma^2)\\) and area as probability",
+   "objetivo": "See that μ moves the bell curve, σ widens it (and flattens it, because the total area is still 1) and that a probability is an area.",
+   "prediccion": "If you double σ, is the bell twice as tall or half as tall?",
+   "params": [
+    {
+     "n": "mu",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": 0,
+     "etiqueta": "\\(\\mu\\)"
+    },
+    {
+     "n": "s",
+     "min": 0.3,
+     "max": 3,
+     "step": 0.05,
+     "val": 1,
+     "etiqueta": "\\(\\sigma\\)"
+    },
+    {
+     "n": "aa",
+     "min": -5,
+     "max": 5,
+     "step": 0.05,
+     "val": -1,
+     "etiqueta": "\\(a\\)"
+    },
+    {
+     "n": "bb",
+     "min": -5,
+     "max": 5,
+     "step": 0.05,
+     "val": 1,
+     "etiqueta": "\\(b\\)"
+    }
+   ],
+   "defs": {
+    "fd": "phi((x-mu)/s)/s"
+   },
+   "vista": {
+    "xmin": -6,
+    "xmax": 6,
+    "ymin": -0.05,
+    "ymax": 1.4,
+    "alto": 300
+   },
+   "areas": [
+    {
+     "f": "fd(x)",
+     "desde": "aa",
+     "hasta": "bb",
+     "color": "acc",
+     "opacidad": 0.3
+    }
+   ],
+   "curvas": [
+    {
+     "f": "phi(x)",
+     "ref": true,
+     "etiqueta": "N(0, 1)"
+    },
+    {
+     "f": "fd(x)",
+     "etiqueta": "N(μ, σ²)"
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "\\(P(a\\le X\\le b)\\)",
+     "expr": "Phi((bb-mu)/s)-Phi((aa-mu)/s)",
+     "dec": 4
+    }
+   ],
+   "retos": [
+    {
+     "texto": "With μ = 0 and σ = 1, get the central 95 %.",
+     "cond": "abs(mu)<0.05 && abs(s-1)<0.03 && abs(Phi((bb-mu)/s)-Phi((aa-mu)/s)-0.95)<0.005 && abs(aa+bb)<0.1"
+    }
+   ],
+   "explicacion": "The maximum height is \\(1/(\\sigma\\sqrt{2\\pi})\\): as it widens, it drops, because the total area must be 1. The probability between a and b is the shaded area."
+  },
+  {
+   "tipo": "widget",
+   "id": "w-3d",
+   "titulo": "Rotating a cube in 3D (kit + three.js)",
+   "objetivo": "Check that the kit loads three.js and that 3D scenes with controls can be made.",
+   "html": "<div class='ctl3' style='max-width:320px'></div><div class='sc' style='width:100%;max-width:520px;height:300px;border:1px solid var(--line);border-radius:10px'></div>",
+   "js": "kit.cargar('three').then(THREE => {\n  const cont = root.querySelector('.sc'), W = cont.clientWidth || 500, H = 300;\n  const r = new THREE.WebGLRenderer({antialias: true}); r.setSize(W, H); cont.appendChild(r.domElement);\n  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 100); cam.position.set(3, 2.5, 4); cam.lookAt(0, 0, 0);\n  const cubo = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.4, 1.4), new THREE.MeshNormalMaterial()); sc.add(cubo); sc.add(new THREE.AxesHelper(2.5));\n  let rx = 0, ry = 0; const dib = () => { cubo.rotation.set(rx, ry, 0); r.render(sc, cam); };\n  kit.deslizador(root.querySelector('.ctl3'), {n: 'rx', min: 0, max: 6.28, step: 0.01, val: 0, etiqueta: 'rotation about x'}, v => { rx = v; dib(); });\n  kit.deslizador(root.querySelector('.ctl3'), {n: 'ry', min: 0, max: 6.28, step: 0.01, val: 0, etiqueta: 'rotation about y'}, v => { ry = v; dib(); });\n  dib();\n}).catch(e => { root.insertAdjacentHTML('beforeend', '<p class=\"muted\">Could not load three.js.</p>'); });"
+  }
+ ]
+}

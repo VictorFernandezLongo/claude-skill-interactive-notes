@@ -1,0 +1,347 @@
+{
+ "id": "t3",
+ "orden": 3,
+ "titulo": "Trigonometry: three short proofs",
+ "resumen": "Where sin² + cos² = 1, the difference formula and the double angle come from, with the unit circle to play with.",
+ "bloques": [
+  {
+   "tipo": "lab",
+   "id": "lab-circulo",
+   "titulo": "The unit circle: where sine and cosine come from",
+   "objetivo": "See that \\(\\cos\\theta\\) and \\(\\sin\\theta\\) are the coordinates of a point turning on a circle of radius 1, that their graphs are the shadow of that turning, and that \\(\\sin^2\\theta+\\cos^2\\theta\\) is always 1.",
+   "prediccion": "When the angle goes from 90° to 180°, does the cosine increase or decrease? Does it change sign?",
+   "params": [
+    {
+     "n": "th",
+     "min": 0,
+     "max": 6.283,
+     "step": 0.01,
+     "val": 0.8,
+     "etiqueta": "angle \\(\\theta\\) (radians)",
+     "animar": true,
+     "velocidad": 30,
+     "dec": 2
+    }
+   ],
+   "paneles": [
+    {
+     "titulo": "Unit circle",
+     "xmin": -1.5,
+     "xmax": 1.5,
+     "ymin": -1.35,
+     "ymax": 1.35,
+     "igual": true,
+     "alto": 300,
+     "parametricas": [
+      {
+       "x": "cos(t)",
+       "y": "sin(t)",
+       "t": [
+        0,
+        6.2832
+       ],
+       "color": "gris"
+      }
+     ],
+     "segmentos": [
+      {
+       "x1": "0",
+       "y1": "0",
+       "x2": "cos(th)",
+       "y2": "sin(th)",
+       "color": "ink"
+      },
+      {
+       "x1": "0",
+       "y1": "0",
+       "x2": "cos(th)",
+       "y2": "0",
+       "color": "acc",
+       "ancho": 4
+      },
+      {
+       "x1": "cos(th)",
+       "y1": "0",
+       "x2": "cos(th)",
+       "y2": "sin(th)",
+       "color": "err",
+       "ancho": 4
+      }
+     ],
+     "textos": [
+      {
+       "x": "cos(th)/2",
+       "y": "si(sin(th)>=0, -0.13, 0.13)",
+       "t": "cos θ",
+       "color": "acc",
+       "alinear": "center",
+       "negrita": true
+      },
+      {
+       "x": "cos(th) + si(cos(th)>=0, 0.06, -0.06)",
+       "y": "sin(th)/2",
+       "t": "sen θ",
+       "color": "err",
+       "negrita": true
+      },
+      {
+       "x": "cos(th)/2 - 0.08*sin(th)",
+       "y": "sin(th)/2 + 0.08*cos(th)",
+       "t": "1",
+       "color": "ink",
+       "alinear": "center",
+       "negrita": true
+      }
+     ],
+     "puntos": [
+      {
+       "x": "cos(th)",
+       "y": "sin(th)",
+       "color": "ink",
+       "etiqueta": "P"
+      }
+     ]
+    },
+    {
+     "titulo": "The graphs of \\(\\sin\\theta\\) and \\(\\cos\\theta\\)",
+     "xmin": 0,
+     "xmax": 6.4,
+     "ymin": -1.4,
+     "ymax": 1.4,
+     "alto": 210,
+     "xpi": true,
+     "arrastrar": "th",
+     "cursor": "th",
+     "curvas": [
+      {
+       "f": "cos(x)",
+       "color": "acc",
+       "etiqueta": "\\(\\cos\\theta\\)"
+      },
+      {
+       "f": "sin(x)",
+       "color": "err",
+       "etiqueta": "\\(\\sin\\theta\\)"
+      },
+      {
+       "f": "sin(x)^2+cos(x)^2",
+       "color": "ej",
+       "discontinua": true,
+       "etiqueta": "\\(\\sin^2\\theta+\\cos^2\\theta\\)"
+      }
+     ],
+     "puntos": [
+      {
+       "x": "th",
+       "y": "cos(th)",
+       "color": "acc"
+      },
+      {
+       "x": "th",
+       "y": "sin(th)",
+       "color": "err"
+      }
+     ]
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "\\(\\cos\\theta\\)",
+     "expr": "cos(th)"
+    },
+    {
+     "etiqueta": "\\(\\sin\\theta\\)",
+     "expr": "sin(th)"
+    },
+    {
+     "etiqueta": "\\(\\cos^2\\theta+\\sin^2\\theta\\)",
+     "expr": "cos(th)^2+sin(th)^2"
+    },
+    {
+     "etiqueta": "in degrees",
+     "expr": "th*180/pi",
+     "dec": 1
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Find an angle with \\(\\sin\\theta=\\cos\\theta\\).",
+     "cond": "abs(sin(th)-cos(th))<0.02"
+    },
+    {
+     "texto": "Find the angle where \\(\\cos\\theta=-1\\).",
+     "cond": "abs(cos(th)+1)<0.001"
+    },
+    {
+     "texto": "Find an angle with negative sine and positive cosine.",
+     "cond": "sin(th)<-0.05 && cos(th)>0.05"
+    }
+   ],
+   "explicacion": "The point \\(P\\) turns on a circle of radius 1. Its horizontal coordinate is \\(\\cos\\theta\\) (blue) and its vertical one \\(\\sin\\theta\\) (red). The two legs and the radius form a right triangle with hypotenuse 1: that is why \\(\\cos^2\\theta+\\sin^2\\theta=1\\) for **any** angle, and the green line below is flat. Below, each graph is one of the coordinates as \\(\\theta\\) advances: sine and cosine are the same rotation seen from the side and from the front."
+  },
+  {
+   "tipo": "teorema",
+   "id": "teo-pitagorica",
+   "titulo": "Fundamental identity",
+   "numero": "1",
+   "idea": "A point on the circle of radius 1 is always at distance 1 from the centre.",
+   "enunciado": "For every angle \\(\\theta\\): \\[\\sin^2\\theta+\\cos^2\\theta=1.\\]",
+   "demostracion": {
+    "idea": "It is Pythagoras' theorem on the unit circle.",
+    "pasos": [
+     "Let \\(P\\) be the point on the circle of radius 1 that makes an angle \\(\\theta\\) with the x-axis. By definition, \\(P=(\\cos\\theta,\\ \\sin\\theta)\\).",
+     "The triangle with vertices \\(O\\), \\((\\cos\\theta,0)\\) and \\(P\\) is right-angled, with legs \\(|\\cos\\theta|\\) and \\(|\\sin\\theta|\\), and its hypotenuse is the radius, 1.",
+     "Pythagoras: \\(\\cos^2\\theta+\\sin^2\\theta=1^2=1\\). \\(\\blacksquare\\)"
+    ]
+   },
+   "ejemplo": "\\(\\theta=30^\\circ\\): \\(\\big(\\tfrac12\\big)^2+\\big(\\tfrac{\\sqrt3}{2}\\big)^2=\\tfrac14+\\tfrac34=1\\).",
+   "intuicion": "Dividing by \\(\\cos^2\\theta\\) gives another one that is also used: \\(1+\\tan^2\\theta=\\frac{1}{\\cos^2\\theta}\\).",
+   "usa": []
+  },
+  {
+   "tipo": "proposicion",
+   "id": "prop-cos-dif",
+   "titulo": "Cosine of a difference",
+   "numero": "2",
+   "idea": "The distance between two points on the circle does not change if you rotate both by the same angle.",
+   "enunciado": "\\[\\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta.\\]",
+   "demostracion": {
+    "idea": "Compute the same distance in two ways.",
+    "pasos": [
+     "Take \\(P=(\\cos\\alpha,\\sin\\alpha)\\) and \\(Q=(\\cos\\beta,\\sin\\beta)\\). With the fundamental identity: \\(PQ^2=(\\cos\\alpha-\\cos\\beta)^2+(\\sin\\alpha-\\sin\\beta)^2=2-2(\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta)\\).",
+     "Rotate both points by an angle \\(-\\beta\\): \\(Q\\) goes to \\((1,0)\\) and \\(P\\) to \\((\\cos(\\alpha-\\beta),\\sin(\\alpha-\\beta))\\). Rotating does not change distances.",
+     "Now \\(PQ^2=(\\cos(\\alpha-\\beta)-1)^2+\\sin^2(\\alpha-\\beta)=2-2\\cos(\\alpha-\\beta)\\).",
+     "Equating the two expressions for \\(PQ^2\\) gives the formula. \\(\\blacksquare\\)"
+    ]
+   },
+   "contenido": "Replacing \\(\\beta\\) with \\(-\\beta\\) gives \\(\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta\\), and since \\(\\sin x=\\cos(\\tfrac{\\pi}{2}-x)\\), also \\(\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta\\).",
+   "usa": [
+    "teo-pitagorica"
+   ]
+  },
+  {
+   "tipo": "corolario",
+   "id": "cor-doble",
+   "titulo": "Double angle",
+   "numero": "3",
+   "idea": "It is the sum formula with both angles equal.",
+   "enunciado": "\\[\\sin 2x=2\\sin x\\cos x,\\qquad \\cos 2x=\\cos^2x-\\sin^2x=2\\cos^2x-1=1-2\\sin^2x.\\]",
+   "demostracion": {
+    "idea": "Set \\(\\alpha=\\beta=x\\) in the sum formulas.",
+    "pasos": [
+     "\\(\\sin(x+x)=\\sin x\\cos x+\\cos x\\sin x=2\\sin x\\cos x\\).",
+     "\\(\\cos(x+x)=\\cos x\\cos x-\\sin x\\sin x=\\cos^2x-\\sin^2x\\).",
+     "Substituting \\(\\sin^2x=1-\\cos^2x\\) (or \\(\\cos^2x=1-\\sin^2x\\)) gives the other two forms. \\(\\blacksquare\\)"
+    ]
+   },
+   "error": "\\(\\sin 2x\\neq2\\sin x\\): sine is not linear. Check it in the lab below.",
+   "usa": [
+    "prop-cos-dif",
+    "teo-pitagorica"
+   ]
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-doble",
+   "titulo": "Checking the double angle (and the typical mistake)",
+   "objetivo": "See that \\(\\sin 2x\\) and \\(2\\sin x\\cos x\\) are **the same curve**, and that \\(2\\sin x\\) is a very different one.",
+   "prediccion": "Is \\(\\sin 2x\\) the same as \\(2\\sin x\\)?",
+   "params": [
+    {
+     "n": "cual",
+     "tipo": "opciones",
+     "etiqueta": "Formula",
+     "val": 0,
+     "opciones": [
+      {
+       "etiqueta": "\\(\\sin 2x\\)",
+       "valor": 0
+      },
+      {
+       "etiqueta": "\\(\\cos 2x\\)",
+       "valor": 1
+      }
+     ]
+    },
+    {
+     "n": "x0",
+     "min": 0,
+     "max": 6.28,
+     "step": 0.01,
+     "val": 1,
+     "etiqueta": "\\(x\\)",
+     "animar": true,
+     "velocidad": 30,
+     "dec": 2
+    }
+   ],
+   "defs": {
+    "izq": "si(cual==0, sin(2*x), cos(2*x))",
+    "der": "si(cual==0, 2*sin(x)*cos(x), cos(x)^2-sin(x)^2)",
+    "mal": "si(cual==0, 2*sin(x), 2*cos(x))"
+   },
+   "vista": {
+    "xmin": 0,
+    "xmax": 6.4,
+    "ymin": -2.3,
+    "ymax": 2.3,
+    "alto": 300,
+    "xpi": true
+   },
+   "arrastrar": "x0",
+   "cursor": "x0",
+   "curvas": [
+    {
+     "f": "mal(x)",
+     "ref": true,
+     "etiqueta": "typical mistake: \\(2\\sin x\\) or \\(2\\cos x\\)"
+    },
+    {
+     "f": "izq(x)",
+     "color": "acc",
+     "ancho": 5,
+     "etiqueta": "left-hand side"
+    },
+    {
+     "f": "der(x)",
+     "color": "err",
+     "discontinua": true,
+     "etiqueta": "right-hand side of the formula"
+    }
+   ],
+   "puntos": [
+    {
+     "x": "x0",
+     "y": "izq(x0)",
+     "color": "acc"
+    },
+    {
+     "x": "x0",
+     "y": "mal(x0)",
+     "color": "gris"
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "left-hand side",
+     "expr": "izq(x0)"
+    },
+    {
+     "etiqueta": "right-hand side",
+     "expr": "der(x0)"
+    },
+    {
+     "etiqueta": "typical mistake",
+     "expr": "mal(x0)"
+    }
+   ],
+   "retos": [
+    {
+     "texto": "With \\(\\sin 2x\\), find an \\(x\\) between 0 and \\(2\\pi\\), other than 0, where the typical mistake happens to be right.",
+     "cond": "cual==0 && x0>0.1 && abs(sin(2*x0)-2*sin(x0))<0.02"
+    }
+   ],
+   "explicacion": "The blue curve and the dashed red one coincide at every point: the formula is an identity. The grey one only coincides where \\(\\sin x=0\\): \\(2\\sin x\\cos x=2\\sin x\\) requires \\(\\sin x=0\\) or \\(\\cos x=1\\). Also, \\(\\sin 2x\\) never goes above 1, while \\(2\\sin x\\) reaches 2."
+  }
+ ]
+}

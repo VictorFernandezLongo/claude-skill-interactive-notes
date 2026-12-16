@@ -1,0 +1,179 @@
+{
+ "id": "t2",
+ "orden": 2,
+ "titulo": "Economics",
+ "resumen": "Incidence of a tax in a competitive market.",
+ "bloques": [
+  {
+   "tipo": "lab",
+   "id": "lab-impuesto",
+   "titulo": "Who really pays a tax",
+   "objetivo": "See that who bears a tax is decided by the **slopes** of supply and demand, not by who hands it to the tax authority.",
+   "prediccion": {
+    "pregunta": "The government charges a per-unit tax to the **producers**. Do they pay all of it?",
+    "respuesta": "Not necessarily. Whoever reacts less to the price pays more: if demand is very inelastic, almost the whole tax ends up in the price consumers pay."
+   },
+   "params": [
+    {
+     "n": "tx",
+     "min": 0,
+     "max": 6,
+     "step": 0.1,
+     "val": 2,
+     "etiqueta": "tax per unit",
+     "unidad": "€"
+    },
+    {
+     "n": "b",
+     "min": 0.2,
+     "max": 3,
+     "step": 0.1,
+     "val": 1,
+     "etiqueta": "slope of demand (how much P falls when Q rises)"
+    },
+    {
+     "n": "dd",
+     "min": 0.2,
+     "max": 3,
+     "step": 0.1,
+     "val": 1,
+     "etiqueta": "slope of supply"
+    }
+   ],
+   "vista": {
+    "xmin": 0,
+    "xmax": 10,
+    "ymin": 0,
+    "ymax": 11,
+    "alto": 340,
+    "etiquetaX": "Q",
+    "etiquetaY": "P (€)"
+   },
+   "curvas": [
+    {
+     "f": "10-b*x",
+     "color": "acc",
+     "etiqueta": "demand"
+    },
+    {
+     "f": "2+dd*x",
+     "color": "ej",
+     "etiqueta": "supply"
+    },
+    {
+     "f": "2+dd*x+tx",
+     "color": "ej",
+     "discontinua": true,
+     "etiqueta": "supply with tax"
+    }
+   ],
+   "areas": [
+    {
+     "f": "10-b*x",
+     "g": "(10-b*(8-tx)/(b+dd))",
+     "desde": 0,
+     "hasta": "(8-tx)/(b+dd)",
+     "color": "acc",
+     "opacidad": 0.18
+    },
+    {
+     "f": "((10-b*(8-tx)/(b+dd))-tx)",
+     "g": "2+dd*x",
+     "desde": 0,
+     "hasta": "(8-tx)/(b+dd)",
+     "color": "ej",
+     "opacidad": 0.18
+    }
+   ],
+   "poligonos": [
+    {
+     "puntos": [
+      [
+       0,
+       "((10-b*(8-tx)/(b+dd))-tx)"
+      ],
+      [
+       "(8-tx)/(b+dd)",
+       "((10-b*(8-tx)/(b+dd))-tx)"
+      ],
+      [
+       "(8-tx)/(b+dd)",
+       "(10-b*(8-tx)/(b+dd))"
+      ],
+      [
+       0,
+       "(10-b*(8-tx)/(b+dd))"
+      ]
+     ],
+     "color": "obs",
+     "opacidad": 0.35
+    },
+    {
+     "puntos": [
+      [
+       "(8-tx)/(b+dd)",
+       "((10-b*(8-tx)/(b+dd))-tx)"
+      ],
+      [
+       "(8-tx)/(b+dd)",
+       "(10-b*(8-tx)/(b+dd))"
+      ],
+      [
+       "8/(b+dd)",
+       "(10-b*8/(b+dd))"
+      ]
+     ],
+     "color": "err",
+     "opacidad": 0.4
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "tax revenue (orange)",
+     "expr": "tx*(8-tx)/(b+dd)",
+     "dec": 2,
+     "unidad": "€"
+    },
+    {
+     "etiqueta": "deadweight loss (red)",
+     "expr": "0.5*tx*(8/(b+dd)-(8-tx)/(b+dd))",
+     "dec": 2,
+     "unidad": "€"
+    },
+    {
+     "etiqueta": "share of the tax paid by consumers",
+     "expr": "si(tx>0, 100*((10-b*(8-tx)/(b+dd))-(10-b*8/(b+dd)))/tx, NaN)",
+     "dec": 0,
+     "unidad": "%"
+    }
+   ],
+   "presets": [
+    {
+     "nombre": "Inelastic demand (tobacco)",
+     "valores": {
+      "b": 3,
+      "dd": 0.5
+     }
+    },
+    {
+     "nombre": "Elastic demand",
+     "valores": {
+      "b": 0.2,
+      "dd": 2
+     }
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Make consumers pay more than 85 % of the tax.",
+     "cond": "tx>0.5 && ((10-b*(8-tx)/(b+dd))-(10-b*8/(b+dd)))/tx>0.85"
+    },
+    {
+     "texto": "With both slopes equal to 1, find the tax that raises the most revenue.",
+     "cond": "abs(b-1)<0.01 && abs(dd-1)<0.01 && abs(tx-4)<0.06"
+    }
+   ],
+   "explicacion": "The tax separates the price the consumer pays, \\(P_c\\), from the price the producer receives, \\(P_p=P_c-t\\). With demand \\(P=10-bQ\\) and supply \\(P=2+dQ\\), consumers bear the fraction \\(\\frac{b}{b+d}\\) of the tax: it depends only on the slopes. A steep (inelastic) demand puts almost all of it on the consumer. The quantity sold falls, and the red triangle is what is lost: sales that no longer happen and that nobody collects. Revenue \\(t\\,Q(t)\\) rises and then falls, because a very high tax leaves almost no sales (the idea behind the Laffer curve)."
+  }
+ ]
+}

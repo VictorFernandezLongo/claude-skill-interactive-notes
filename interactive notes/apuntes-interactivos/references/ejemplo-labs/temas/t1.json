@@ -1,0 +1,893 @@
+{
+ "id": "t1",
+ "orden": 1,
+ "titulo": "Functions and derivatives (secondary school)",
+ "resumen": "Transformations, trigonometric functions, derivative, extrema, inflection and integral, to play with.",
+ "bloques": [
+  {
+   "tipo": "lab",
+   "id": "lab-transf",
+   "titulo": "What each number does in \\(a\\cdot f\\big(b(x-c)\\big)+d\\)",
+   "objetivo": "Pick a function and see that what you change **outside** f moves it vertically and what you change **inside** moves it horizontally, and that inside everything works “the other way round”. The asymptotes move with the graph.",
+   "prediccion": {
+    "pregunta": "If you change \\(f(x)\\) to \\(f(x)+2\\), the graph goes up 2. What do you think \\(f(x+2)\\) does? And \\(f(2x)\\)?",
+    "respuesta": "\\(f(x+2)\\) moves 2 to the **left**, not to the right, and \\(f(2x)\\) is **squeezed** to half its width. Check it with c and b, for any function."
+   },
+   "params": [
+    {
+     "n": "base",
+     "tipo": "opciones",
+     "etiqueta": "Function",
+     "val": 0,
+     "opciones": [
+      {
+       "etiqueta": "\\(x^n\\)",
+       "valor": 0
+      },
+      {
+       "etiqueta": "\\(\\sqrt[n]{x}\\)",
+       "valor": 1
+      },
+      {
+       "etiqueta": "\\(1/x^n\\)",
+       "valor": 2
+      },
+      {
+       "etiqueta": "\\(B^{kx}\\)",
+       "valor": 3
+      },
+      {
+       "etiqueta": "\\(\\log_B x\\)",
+       "valor": 4
+      },
+      {
+       "etiqueta": "\\(\\sin x\\)",
+       "valor": 5
+      },
+      {
+       "etiqueta": "\\(|x|\\)",
+       "valor": 6
+      }
+     ]
+    },
+    {
+     "n": "np",
+     "min": 1,
+     "max": 5,
+     "step": 1,
+     "val": 2,
+     "etiqueta": "exponent \\(n\\) of \\(x^n\\)",
+     "dec": 0,
+     "visible": "base==0"
+    },
+    {
+     "n": "ri",
+     "min": 2,
+     "max": 5,
+     "step": 1,
+     "val": 2,
+     "etiqueta": "index \\(n\\) of the root",
+     "dec": 0,
+     "visible": "base==1"
+    },
+    {
+     "n": "rk",
+     "min": 1,
+     "max": 4,
+     "step": 1,
+     "val": 1,
+     "etiqueta": "exponent \\(n\\) of \\(1/x^n\\)",
+     "dec": 0,
+     "visible": "base==2"
+    },
+    {
+     "n": "B",
+     "min": 0.2,
+     "max": 5,
+     "step": 0.1,
+     "val": 2,
+     "etiqueta": "base \\(B\\)",
+     "visible": "base==3 || base==4"
+    },
+    {
+     "n": "ke",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": 1,
+     "etiqueta": "exponent \\(k\\) in \\(B^{kx}\\)",
+     "visible": "base==3"
+    },
+    {
+     "n": "a",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": 1,
+     "etiqueta": "\\(a\\) (stretch vertically)"
+    },
+    {
+     "n": "b",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": 1,
+     "etiqueta": "\\(b\\) (stretch horizontally)"
+    },
+    {
+     "n": "c",
+     "min": -4,
+     "max": 4,
+     "step": 0.1,
+     "val": 0,
+     "etiqueta": "\\(c\\) (move horizontally)"
+    },
+    {
+     "n": "dd",
+     "min": -4,
+     "max": 4,
+     "step": 0.1,
+     "val": 0,
+     "etiqueta": "\\(d\\) (move vertically)"
+    }
+   ],
+   "defs": {
+    "raiz": "si(mod(ri,2)==1, sign(x)*abs(x)^(1/ri), si(x>=0, x^(1/ri), NaN))",
+    "f": "si(base==0, x^np, si(base==1, raiz(x), si(base==2, 1/x^rk, si(base==3, B^(ke*x), si(base==4, ln(x)/ln(B), si(base==5, sin(x), abs(x)))))))",
+    "g": "a*f(b*(x-c))+dd",
+    "px": "si(base==3 || base==5 || base==6, 0, 1)"
+   },
+   "vista": {
+    "xmin": -6,
+    "xmax": 6,
+    "ymin": -5,
+    "ymax": 6,
+    "alto": 380
+   },
+   "curvas": [
+    {
+     "f": "f(x)",
+     "ref": true,
+     "etiqueta": "original \\(f(x)\\)"
+    },
+    {
+     "f": "g(x)",
+     "color": "acc",
+     "etiqueta": "\\(a\\,f(b(x-c))+d\\)"
+    }
+   ],
+   "segmentos": [
+    {
+     "x1": "si(base==2 || base==4, c, NaN)",
+     "y1": "-50",
+     "x2": "si(base==2 || base==4, c, NaN)",
+     "y2": "50",
+     "color": "obs",
+     "discontinua": true,
+     "etiqueta": "asymptote"
+    },
+    {
+     "x1": "-50",
+     "y1": "si(base==2 || base==3, dd, NaN)",
+     "x2": "50",
+     "y2": "si(base==2 || base==3, dd, NaN)",
+     "color": "obs",
+     "discontinua": true
+    }
+   ],
+   "puntos": [
+    {
+     "x": "px(0)",
+     "y": "f(px(0))",
+     "color": "gris",
+     "radio": 4
+    },
+    {
+     "x": "px(0)/b + c",
+     "y": "a*f(px(0))+dd",
+     "color": "err",
+     "etiqueta": "({px(0)/b + c}, {a*f(px(0))+dd})"
+    }
+   ],
+   "presets": [
+    {
+     "nombre": "\\(f(x)+2\\)",
+     "valores": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "dd": 2
+     }
+    },
+    {
+     "nombre": "\\(f(x+2)\\)",
+     "valores": {
+      "a": 1,
+      "b": 1,
+      "c": -2,
+      "dd": 0
+     }
+    },
+    {
+     "nombre": "\\(2f(x)\\)",
+     "valores": {
+      "a": 2,
+      "b": 1,
+      "c": 0,
+      "dd": 0
+     }
+    },
+    {
+     "nombre": "\\(f(2x)\\)",
+     "valores": {
+      "a": 1,
+      "b": 2,
+      "c": 0,
+      "dd": 0
+     }
+    },
+    {
+     "nombre": "\\(f(x)/2\\)",
+     "valores": {
+      "a": 0.5,
+      "b": 1,
+      "c": 0,
+      "dd": 0
+     }
+    },
+    {
+     "nombre": "\\(-f(x)\\)",
+     "valores": {
+      "a": -1,
+      "b": 1,
+      "c": 0,
+      "dd": 0
+     }
+    },
+    {
+     "nombre": "\\(f(-x)\\)",
+     "valores": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "dd": 0
+     }
+    },
+    {
+     "nombre": "untransformed",
+     "valores": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "dd": 0
+     }
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "the grey point ends up at the red one",
+     "expr": "'(' + px(0).toFixed(1) + ', ' + f(px(0)).toFixed(2) + ') → (' + (px(0)/b + c).toFixed(2) + ', ' + (a*f(px(0))+dd).toFixed(2) + ')'"
+    },
+    {
+     "etiqueta": "note",
+     "expr": "si(base==4 && abs(B-1)<0.05, 'with base 1 there is no logarithm', si(base==3 && abs(B-1)<0.05, 'with base 1 the exponential is constant', '—'))"
+    }
+   ],
+   "retos": [
+    {
+     "texto": "With \\(x^2\\), put the vertex at \\((2,-3)\\) without changing the shape.",
+     "cond": "base==0 && np==2 && abs(c-2)<0.05 && abs(dd+3)<0.05 && abs(a-1)<0.05 && abs(abs(b)-1)<0.05"
+    },
+    {
+     "texto": "With \\(1/x\\), move the asymptotes to \\(x=1\\) and \\(y=2\\).",
+     "cond": "base==2 && rk==1 && abs(c-1)<0.05 && abs(dd-2)<0.05"
+    },
+    {
+     "texto": "With base \\(B=2\\), get \\((1/2)^x\\) without changing the base.",
+     "cond": "base==3 && abs(B-2)<0.05 && abs(ke*b+1)<0.05 && abs(a-1)<0.05 && abs(c)<0.05 && abs(dd)<0.05"
+    },
+    {
+     "texto": "Make a logarithm cross the x-axis at \\(x=3\\).",
+     "cond": "base==4 && abs(B-1)>0.05 && abs(dd)<0.05 && abs(c+1/b-3)<0.05"
+    }
+   ],
+   "explicacion": "- **Outside f** (a and d) you act on the **output**: \\(a\\) multiplies every height (if negative, it flips it) and \\(d\\) adds to it. Horizontal asymptotes move up with \\(d\\).\n- **Inside f** (b and c) you act on the **input**. \\(f(x-c)\\) takes at \\(x\\) the value \\(f\\) had at \\(x-c\\): everything happens \\(c\\) units **later**, to the right. That is why \\(f(x+2)\\) goes left, and the vertical asymptote of \\(1/x\\) or \\(\\log x\\) moves to \\(x=c\\).\n- \\(f(2x)\\) reaches each value with **half** the x: the graph is compressed. Inside, multiplying compresses and dividing stretches, the opposite of outside.\n- A minus sign outside reflects vertically (\\(-f(x)\\)); inside, horizontally (\\(f(-x)\\)). That is why \\(B^{-x}=(1/B)^x\\).\n- The grey point \\((p, f(p))\\) ends up at \\(\\big(p/b+c,\\ a f(p)+d\\big)\\): horizontally, first divide by \\(b\\) and add \\(c\\); vertically, multiply by \\(a\\) and add \\(d\\)."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-trig",
+   "titulo": "The sinusoid \\(A\\,\\sin(Bx+C)+D\\)",
+   "objetivo": "Separate the four ideas of a trigonometric function: **amplitude** (A), **period** (B), **phase shift** (C) and **midline** (D), and see why \\(-\\cos x\\) is a shifted sine.",
+   "prediccion": {
+    "pregunta": "Is \\(\\sin(2x)\\) wider or narrower than \\(\\sin x\\)? And \\(2\\sin(2x)\\)?",
+    "respuesta": "\\(\\sin 2x\\) makes two waves where \\(\\sin x\\) makes one: period \\(\\pi\\), narrower. \\(2\\sin 2x\\) is just as narrow and also twice as tall."
+   },
+   "params": [
+    {
+     "n": "A",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": 1,
+     "etiqueta": "\\(A\\) amplitude"
+    },
+    {
+     "n": "B",
+     "min": 0.2,
+     "max": 4,
+     "step": 0.1,
+     "val": 1,
+     "etiqueta": "\\(B\\) frequency"
+    },
+    {
+     "n": "C",
+     "min": -6.3,
+     "max": 6.3,
+     "step": 0.05,
+     "val": 0,
+     "etiqueta": "\\(C\\) phase shift"
+    },
+    {
+     "n": "Dv",
+     "min": -3,
+     "max": 3,
+     "step": 0.1,
+     "val": 0,
+     "etiqueta": "\\(D\\) midline"
+    }
+   ],
+   "vista": {
+    "xmin": -6.4,
+    "xmax": 6.4,
+    "ymin": -4,
+    "ymax": 4,
+    "alto": 320,
+    "xpi": true
+   },
+   "curvas": [
+    {
+     "f": "sin(x)",
+     "ref": true,
+     "etiqueta": "\\(\\sin x\\)"
+    },
+    {
+     "f": "A*sin(B*x+C)+Dv",
+     "etiqueta": "\\(A\\sin(Bx+C)+D\\)"
+    }
+   ],
+   "segmentos": [
+    {
+     "x1": "-6.4",
+     "y1": "Dv",
+     "x2": "6.4",
+     "y2": "Dv",
+     "color": "obs",
+     "discontinua": true
+    },
+    {
+     "x1": "-C/B",
+     "y1": "Dv",
+     "x2": "-C/B+2*pi/B",
+     "y2": "Dv",
+     "color": "err",
+     "ancho": 4,
+     "etiqueta": "one period"
+    }
+   ],
+   "presets": [
+    {
+     "nombre": "\\(\\sin x\\)",
+     "valores": {
+      "A": 1,
+      "B": 1,
+      "C": 0,
+      "Dv": 0
+     }
+    },
+    {
+     "nombre": "\\(\\sin 2x\\)",
+     "valores": {
+      "A": 1,
+      "B": 2,
+      "C": 0,
+      "Dv": 0
+     }
+    },
+    {
+     "nombre": "\\(2\\sin 2x\\)",
+     "valores": {
+      "A": 2,
+      "B": 2,
+      "C": 0,
+      "Dv": 0
+     }
+    },
+    {
+     "nombre": "\\(\\sin(x/2)\\)",
+     "valores": {
+      "A": 1,
+      "B": 0.5,
+      "C": 0,
+      "Dv": 0
+     }
+    },
+    {
+     "nombre": "\\(-\\sin x\\)",
+     "valores": {
+      "A": -1,
+      "B": 1,
+      "C": 0,
+      "Dv": 0
+     }
+    },
+    {
+     "nombre": "\\(\\sin x+1\\)",
+     "valores": {
+      "A": 1,
+      "B": 1,
+      "C": 0,
+      "Dv": 1
+     }
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "amplitude \\(|A|\\)",
+     "expr": "abs(A)"
+    },
+    {
+     "etiqueta": "period \\(2\\pi/B\\)",
+     "expr": "2*pi/B"
+    },
+    {
+     "etiqueta": "the wave starts at \\(x=-C/B\\)",
+     "expr": "-C/B"
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Get a wave with period \\(\\pi\\) and amplitude 3.",
+     "cond": "abs(2*pi/B-pi)<0.05 && abs(abs(A)-3)<0.05"
+    },
+    {
+     "texto": "Draw exactly \\(-\\cos x\\) (hint: it is a shifted sine).",
+     "cond": "abs(A*sin(B*0+C)+Dv+cos(0))<0.06 && abs(A*sin(B*1+C)+Dv+cos(1))<0.06 && abs(A*sin(B*2.5+C)+Dv+cos(2.5))<0.06"
+    },
+    {
+     "texto": "Make the function oscillate between 1 and 5.",
+     "cond": "abs(Dv-3)<0.05 && abs(abs(A)-2)<0.05"
+    }
+   ],
+   "explicacion": "\\(A\\) multiplies the output: the height of the wave. \\(B\\) multiplies the input: \\(B\\) waves fit in the same stretch of axis, so the period is \\(2\\pi/B\\). The wave starts where \\(Bx+C=0\\), at \\(x=-C/B\\): that is why the real shift is \\(C/B\\), not \\(C\\). \\(D\\) raises the midline. And \\(-\\cos x=\\sin(x-\\pi/2)\\): cosine is a sine shifted a quarter of a period."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-deriv",
+   "titulo": "\\(f\\), \\(f'\\) and \\(f''\\) together: why \\(f'=0\\) at a maximum",
+   "objetivo": "See that \\(f'(x_0)\\) **is** the slope of the tangent, that at a maximum or minimum the tangent must be horizontal, and that \\(f''\\) tells you whether the slope is increasing or decreasing (whether the curve is \\(\\cup\\) or \\(\\cap\\)).",
+   "prediccion": {
+    "pregunta": "You are climbing a mountain and reach the summit. Exactly at the summit, does the tangent go up, down or is it horizontal? And what sign does the slope have just before and just after?",
+    "respuesta": "Before, it goes up (\\(f'>0\\)); after, it goes down (\\(f'<0\\)). To go from positive to negative without jumps, at the summit it must be **0**: horizontal tangent."
+   },
+   "params": [
+    {
+     "n": "x0",
+     "min": -2.5,
+     "max": 2.5,
+     "step": 0.01,
+     "val": -2,
+     "etiqueta": "\\(x_0\\)",
+     "animar": true,
+     "velocidad": 40
+    }
+   ],
+   "defs": {
+    "f": "x^3-3*x",
+    "fp": "d(f,x)",
+    "fpp": "d2(f,x)"
+   },
+   "paneles": [
+    {
+     "titulo": "\\(f(x)=x^3-3x\\) and its tangent at \\(x_0\\)",
+     "xmin": -2.6,
+     "xmax": 2.6,
+     "ymin": -4,
+     "ymax": 4,
+     "alto": 260,
+     "arrastrar": "x0",
+     "curvas": [
+      {
+       "f": "f(x)",
+       "color": "acc"
+      }
+     ],
+     "tangentes": [
+      {
+       "f": "f",
+       "x0": "x0",
+       "color": "err"
+      }
+     ],
+     "marcas": [
+      {
+       "f": "f",
+       "extremos": true,
+       "inflexion": true
+      }
+     ],
+     "puntos": [
+      {
+       "x": "x0",
+       "y": "f(x0)",
+       "color": "err"
+      }
+     ],
+     "cursor": "x0"
+    },
+    {
+     "titulo": "\\(f'(x)\\): the slope at each point",
+     "xmin": -2.6,
+     "xmax": 2.6,
+     "ymin": -4,
+     "ymax": 8,
+     "alto": 190,
+     "arrastrar": "x0",
+     "areas": [
+      {
+       "f": "max(fp(x),0)",
+       "color": "ej",
+       "opacidad": 0.18
+      },
+      {
+       "f": "min(fp(x),0)",
+       "color": "err",
+       "opacidad": 0.18
+      }
+     ],
+     "curvas": [
+      {
+       "f": "fp(x)",
+       "color": "obs"
+      }
+     ],
+     "marcas": [
+      {
+       "f": "fp",
+       "ceros": true
+      }
+     ],
+     "puntos": [
+      {
+       "x": "x0",
+       "y": "fp(x0)",
+       "color": "err",
+       "etiqueta": "f'(x₀) = {fp(x0)}"
+      }
+     ],
+     "cursor": "x0"
+    },
+    {
+     "titulo": "\\(f''(x)\\): is the slope increasing or decreasing?",
+     "xmin": -2.6,
+     "xmax": 2.6,
+     "ymin": -16,
+     "ymax": 16,
+     "alto": 170,
+     "arrastrar": "x0",
+     "areas": [
+      {
+       "f": "max(fpp(x),0)",
+       "color": "ej",
+       "opacidad": 0.18
+      },
+      {
+       "f": "min(fpp(x),0)",
+       "color": "err",
+       "opacidad": 0.18
+      }
+     ],
+     "curvas": [
+      {
+       "f": "fpp(x)",
+       "color": "teo"
+      }
+     ],
+     "puntos": [
+      {
+       "x": "x0",
+       "y": "fpp(x0)",
+       "color": "err",
+       "etiqueta": "f''(x₀) = {fpp(x0)}"
+      }
+     ],
+     "cursor": "x0"
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "\\(f'(x_0)\\) (slope)",
+     "expr": "fp(x0)"
+    },
+    {
+     "etiqueta": "\\(f''(x_0)\\)",
+     "expr": "fpp(x0)"
+    },
+    {
+     "etiqueta": "here the curve is",
+     "expr": "si(abs(fpp(x0))<0.15,'almost straight (inflection)', si(fpp(x0)>0,'∪ (concave up)','∩ (concave down)'))"
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Put the point on the **maximum**. Look at the tangent and at the sign of f''.",
+     "cond": "abs(fp(x0))<0.06 && fpp(x0)<0"
+    },
+    {
+     "texto": "Now on the **minimum**.",
+     "cond": "abs(fp(x0))<0.06 && fpp(x0)>0"
+    },
+    {
+     "texto": "Find the point where the slope is **most negative**. What happens to f'' there?",
+     "cond": "abs(fpp(x0))<0.1 && abs(x0)<0.03"
+    }
+   ],
+   "explicacion": "- The height of the graph of \\(f'\\) at \\(x_0\\) is the slope of the red tangent. Where \\(f\\) increases, \\(f'\\) is above the axis (green); where it decreases, below (red).\n- At the maximum \\(f'\\) goes from positive to negative: it **crosses 0**. That is why you solve \\(f'(x)=0\\) to find candidates.\n- \\(f''\\) is the slope of \\(f'\\). At the maximum \\(f'\\) is **decreasing** (from + to −), so \\(f''<0\\): the curve is \\(\\cap\\). At the minimum \\(f'\\) increases, \\(f''>0\\), curve \\(\\cup\\).\n- At the **inflection point** the curve changes from \\(\\cap\\) to \\(\\cup\\): \\(f''\\) changes sign and the slope reaches its extreme value (here, the most negative). The tangent **crosses** the curve."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-silla",
+   "titulo": "Is \\(f'(x)=0\\) always a maximum or a minimum?",
+   "objetivo": "See a case where \\(f'=0\\) and there is **no** extremum: the tangent is horizontal but the function keeps increasing. That is why you need to check the sign of \\(f'\\) on both sides (or \\(f''\\)).",
+   "prediccion": "With k = 0, the function is x³. At x = 0, is there a maximum, a minimum or neither?",
+   "params": [
+    {
+     "n": "k",
+     "min": -3,
+     "max": 3,
+     "step": 0.05,
+     "val": -2,
+     "etiqueta": "\\(k\\) in \\(f(x)=x^3+kx\\)",
+     "animar": true
+    }
+   ],
+   "defs": {
+    "f": "x^3+k*x"
+   },
+   "vista": {
+    "xmin": -2.5,
+    "xmax": 2.5,
+    "ymin": -4,
+    "ymax": 4,
+    "alto": 320
+   },
+   "curvas": [
+    {
+     "f": "f(x)",
+     "etiqueta": "\\(f(x)=x^3+kx\\)"
+    },
+    {
+     "f": "d(f,x)",
+     "color": "obs",
+     "discontinua": true,
+     "etiqueta": "\\(f'(x)=3x^2+k\\)"
+    }
+   ],
+   "marcas": [
+    {
+     "f": "f",
+     "extremos": true,
+     "inflexion": true
+    }
+   ],
+   "tangentes": [
+    {
+     "f": "f",
+     "x0": "0",
+     "color": "err",
+     "etiqueta": false
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "number of extrema",
+     "expr": "si(k<-0.001, 2, 0)"
+    },
+    {
+     "etiqueta": "\\(f'(0)\\)",
+     "expr": "k"
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Get a function with no extrema but with a point of horizontal tangent.",
+     "cond": "abs(k)<0.03"
+    },
+    {
+     "texto": "Put the extrema at x = ±1.",
+     "cond": "abs(k+3)<0.05"
+    }
+   ],
+   "explicacion": "With \\(k=0\\), \\(f'(x)=3x^2\\ge0\\): the slope is 0 at \\(x=0\\) but it **does not change sign**; the function increases before and after. It is an inflection point with a horizontal tangent. An extremum requires \\(f'\\) to **change sign**; \\(f'=0\\) only gives candidates. And here \\(f''(0)=0\\), so the second-derivative test does not decide."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-secante",
+   "titulo": "From secant to tangent: what a derivative is",
+   "objetivo": "See that the derivative is the **limit** of the slopes of the secants \\(\\frac{f(x_0+h)-f(x_0)}{h}\\) as \\(h\\to0\\).",
+   "prediccion": "If you bring the second point closer to the first (h → 0), what happens to the blue line?",
+   "params": [
+    {
+     "n": "x0",
+     "min": -1.5,
+     "max": 2,
+     "step": 0.05,
+     "val": 0.5,
+     "etiqueta": "\\(x_0\\)"
+    },
+    {
+     "n": "h",
+     "min": 0.01,
+     "max": 2,
+     "step": 0.01,
+     "val": 1.5,
+     "etiqueta": "\\(h\\)",
+     "animar": true
+    }
+   ],
+   "defs": {
+    "f": "0.5*x^3-x+1"
+   },
+   "vista": {
+    "xmin": -2.5,
+    "xmax": 3.5,
+    "ymin": -2,
+    "ymax": 6,
+    "alto": 330
+   },
+   "curvas": [
+    {
+     "f": "f(x)"
+    }
+   ],
+   "segmentos": [
+    {
+     "x1": "x0-3",
+     "y1": "f(x0)-3*(f(x0+h)-f(x0))/h",
+     "x2": "x0+4",
+     "y2": "f(x0)+4*(f(x0+h)-f(x0))/h",
+     "color": "acc",
+     "ancho": 1.8
+    },
+    {
+     "x1": "x0",
+     "y1": "f(x0)",
+     "x2": "x0+h",
+     "y2": "f(x0)",
+     "color": "obs",
+     "discontinua": true,
+     "etiqueta": "h"
+    },
+    {
+     "x1": "x0+h",
+     "y1": "f(x0)",
+     "x2": "x0+h",
+     "y2": "f(x0+h)",
+     "color": "obs",
+     "discontinua": true,
+     "etiqueta": "Δy"
+    }
+   ],
+   "tangentes": [
+    {
+     "f": "f",
+     "x0": "x0",
+     "color": "err",
+     "discontinua": true
+    }
+   ],
+   "puntos": [
+    {
+     "x": "x0",
+     "y": "f(x0)",
+     "color": "err"
+    },
+    {
+     "x": "x0+h",
+     "y": "f(x0+h)",
+     "color": "acc"
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "slope of the secant \\(\\frac{\\Delta y}{h}\\)",
+     "expr": "(f(x0+h)-f(x0))/h"
+    },
+    {
+     "etiqueta": "\\(f'(x_0)\\)",
+     "expr": "d(f,x0)"
+    },
+    {
+     "etiqueta": "difference",
+     "expr": "abs((f(x0+h)-f(x0))/h-d(f,x0))",
+     "dec": 4
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Make the secant and the tangent differ by less than 0.05.",
+     "cond": "abs((f(x0+h)-f(x0))/h-d(f,x0))<0.05"
+    }
+   ],
+   "explicacion": "The secant joins two points of the curve; its slope is \\(\\Delta y/h\\). As \\(h\\) shrinks, the second point approaches the first and the secant turns until it matches the tangent. The derivative is exactly that limiting value: \\(f'(x_0)=\\lim_{h\\to0}\\frac{f(x_0+h)-f(x_0)}{h}\\)."
+  },
+  {
+   "tipo": "lab",
+   "id": "lab-riemann",
+   "titulo": "The integral as a sum of rectangles",
+   "objetivo": "See that \\(\\int_a^b f\\) is the limit of sums of rectangle areas as their number grows.",
+   "prediccion": "With left-endpoint rectangles on an increasing function, do you fall short or overshoot?",
+   "params": [
+    {
+     "n": "n",
+     "min": 1,
+     "max": 60,
+     "step": 1,
+     "val": 4,
+     "etiqueta": "\\(n\\) rectangles",
+     "animar": true,
+     "dec": 0,
+     "velocidad": 120
+    },
+    {
+     "n": "b",
+     "min": 0.5,
+     "max": 3,
+     "step": 0.05,
+     "val": 2,
+     "etiqueta": "upper limit \\(b\\)"
+    }
+   ],
+   "defs": {
+    "f": "x^2/2+0.5"
+   },
+   "vista": {
+    "xmin": -0.3,
+    "xmax": 3.2,
+    "ymin": -0.3,
+    "ymax": 5.5,
+    "alto": 320
+   },
+   "riemann": [
+    {
+     "f": "f(x)",
+     "desde": "0",
+     "hasta": "b",
+     "n": "n",
+     "modo": "izq"
+    }
+   ],
+   "curvas": [
+    {
+     "f": "f(x)"
+    }
+   ],
+   "lecturas": [
+    {
+     "etiqueta": "sum of rectangles",
+     "expr": "(() => { let s2 = 0; const dx = b/n; for (let k = 0; k < n; k++) s2 += f(k*dx)*dx; return s2; })()"
+    },
+    {
+     "etiqueta": "exact integral \\(b^3/6+b/2\\)",
+     "expr": "b^3/6+b/2"
+    }
+   ],
+   "retos": [
+    {
+     "texto": "Get the error below 0.05 with b = 2.",
+     "cond": "abs(b-2)<0.03 && (b^3/6+b/2) - (() => { let s2 = 0; const dx = b/n; for (let k = 0; k < n; k++) s2 += f(k*dx)*dx; return s2; })() < 0.05"
+    }
+   ],
+   "explicacion": "Each rectangle has base \\(b/n\\) and height \\(f\\) at its left endpoint. Since \\(f\\) is increasing, it stays below: the sum underestimates. As \\(n\\) grows, the gaps shrink and the sum tends to the integral."
+  }
+ ]
+}

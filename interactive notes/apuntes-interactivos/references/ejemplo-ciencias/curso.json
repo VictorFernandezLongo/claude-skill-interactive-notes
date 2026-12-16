@@ -1,0 +1,19 @@
+{
+ "asignatura": "Labs across the sciences",
+ "codigo": "demo-ciencias",
+ "curso": "Skill example",
+ "idioma": "en",
+ "nivel": "bachillerato y universidad",
+ "enfoque": "teoria",
+ "descripcion": "Example of the lab engine beyond the usual maths: mechanics, fluids, quantum mechanics, economics and topology.",
+ "minimos": {
+  "bloques_marcables": 0,
+  "ejercicios_resueltos": 0,
+  "problemas": 0,
+  "preguntas": 0,
+  "test": 0,
+  "vf": 0,
+  "flashcards": 0,
+  "formulario": 0
+ }
+}
